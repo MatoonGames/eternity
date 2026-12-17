@@ -844,7 +844,8 @@ public final class InBetweenerDialogue {
         tell(BOON, B_STARS, END, FX_BOON, say(
                 "...Both, and neither.",
                 "Fine. That's three.",
-                "Here. Take it and go, before I change my mind."));
+                "Not the gem. Never the gem. But here: more than anyone's walked away with.",
+                "Take it and go, before I change my mind."));
 
         ask(LOST, B_BECKON, say(
                 "Wrong.",

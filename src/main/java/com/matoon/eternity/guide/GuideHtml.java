@@ -276,7 +276,7 @@ public final class GuideHtml {
         out.append("</div>\n");
     }
 
-    /** "Eternity 2.0.0 for Minecraft 1.12.2 (Forge)" as "MC 1.12.2 \u00b7 v2.0.0". */
+    /** "Eternity 2.3.0 for Minecraft 1.12.2 (Forge)" as "MC 1.12.2 \u00b7 v2.3.0". */
     private String shortEdition() {
         Matcher m = Pattern.compile("Eternity ([0-9.]+) for Minecraft ([0-9.]+)").matcher(guide.edition);
         return m.find() ? "MC " + m.group(2) + " \u00b7 v" + m.group(1) : guide.edition;

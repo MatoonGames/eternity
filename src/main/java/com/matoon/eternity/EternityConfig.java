@@ -16,6 +16,9 @@ public class EternityConfig {
             "breaking his world, a doorway opening, the board, the barrow and the garden built and taken down."})
     public static boolean destroyBlocks = true;
 
+    @Config.Comment("Whether everyone is handed the Eternity Guide, a book that opens /eternity guide, the first time they join a world.")
+    public static boolean guideBook = true;
+
     @Config.Comment("Whether the Relic Tracker points at anything. Off, its needle just spins.")
     public static boolean relicTracker = true;
 

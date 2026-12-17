@@ -530,8 +530,9 @@ final class Arena {
             return false;
         }
         StoryData data = story.data();
-        if (fighting()) {
-            // Nobody looks at him while that is going on over his head.
+        EntityAdamWarlock w = warlock;
+        if (fighting() || w != null && !w.isDead && w.world == champion.world && w.getState() != EntityAdamWarlock.State.RETREAT) {
+            // Nobody looks at him while that is going on over his head, stone or no stone.
             return true;
         }
         if (data.seen("first_loss")) {

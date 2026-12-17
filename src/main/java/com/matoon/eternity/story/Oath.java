@@ -86,6 +86,8 @@ final class Oath {
     /** Who is getting the cube's visions, until when this one lasts, and when the next comes. */
     private final Map<UUID, Long> visionUntil = new HashMap<>(), nextVision = new HashMap<>();
     private final Map<UUID, Long> lastCold = new HashMap<>();
+    /** When each player lifted the cube, so a second click of the same reach doesn't use it. */
+    private final Map<UUID, Long> liftedAt = new HashMap<>();
 
     Oath(StoryDirector story) {
         this.story = story;
@@ -174,6 +176,7 @@ final class Oath {
             case BROKEN:
                 village(world, now);
                 fight(world, now);
+                fellUnwatched(now);
                 break;
             case SEALED:
                 village(world, now);
@@ -1300,6 +1303,7 @@ final class Oath {
         d.oath = StoryData.Oath.BROKEN;
         d.lead = player.getUniqueID();
         d.markDirty();
+        liftedAt.put(player.getUniqueID(), StoryDirector.now());
         fight = blows = 0;
         swingIn = 40;
         ItemStack cube = new ItemStack(HEItems.TESSERACT);
@@ -1364,7 +1368,10 @@ final class Oath {
             return;
         }
         EntityNorse h = alive(hrafn);
-        fight++;
+        if (h != null) {
+            // Only while he is there to fight: nobody near, nothing happens to him.
+            fight++;
+        }
         // He fights where he stands; the first of them reach him soon enough.
         if (h != null) {
             EntityDraugr nearest = null;
@@ -1393,10 +1400,12 @@ final class Oath {
             }
         }
         EntityPlayerMP lead = StoryDirector.player(d.lead);
-        // Out through the door while he fights: it shuts behind them.
-        if (sealedAt < 0 && lead != null && lead.dimension == 0) {
+        // Out through the door while he fights, or away by any other means (the cube itself, a portal): it shuts behind them.
+        if (sealedAt < 0 && lead != null) {
             double[] l = b.local(lead.posX, lead.posY, lead.posZ);
-            if (l[2] < -0.8D && Math.abs(l[0]) < 4D && l[1] > -2D && !anyoneElseInside(world, b, lead)) {
+            boolean out = lead.dimension != 0 || l[2] < -0.8D && Math.abs(l[0]) < 4D && l[1] > -2D
+                    || !b.inside(lead.posX, lead.posY, lead.posZ) && lead.getDistanceSq(b.origin) > 48D * 48D;
+            if (out && !anyoneElseInside(world, b, lead)) {
                 sealOuter(world, b);
                 sealedAt = now;
                 d.oath = StoryData.Oath.SEALED;
@@ -1409,6 +1418,23 @@ final class Oath {
         if (falls) {
             hrafnFalls(world, b, watched ? lead : null);
         }
+    }
+
+    /**
+     * He fell with nobody there to see it (the one who took the cube was away, or the world was saved like that by an
+     * older version): she comes to lay him out all the same, and is by him when someone next comes down.
+     */
+    private void fellUnwatched(long now) {
+        StoryData d = data();
+        if (d.oath != StoryData.Oath.BROKEN || !d.seen("hrafn_fell") || d.seen("mourned")) {
+            return;
+        }
+        // The door never shut (it only does behind someone going out through it): nothing waits for dawn.
+        d.oath = StoryData.Oath.SEALED;
+        d.reopenAt = now;
+        d.see("never_sealed");
+        d.markDirty();
+        story.sendStateToAll();
     }
 
     @Nullable
@@ -1650,6 +1676,11 @@ final class Oath {
     boolean useItem(EntityPlayerMP player, ItemStack stack) {
         if (stack.getItem() != HEItems.TESSERACT && !aetherCalls(player)) {
             return false;
+        }
+        Long lifted = liftedAt.get(player.getUniqueID());
+        if (stack.getItem() == HEItems.TESSERACT && lifted != null && StoryDirector.now() - lifted < 60L) {
+            // Still the hand that lifted it out of the ward: not a reach for somewhere else.
+            return true;
         }
         return enterVision(player);
     }

@@ -344,8 +344,11 @@ public class RenderSynthezoid extends RenderLiving<EntitySynthezoid> {
         }
         float tilt = flightTilt(entity);
         if (tilt != 0F) {
-            step.rotX(tilt * (float) Math.PI / 180F);
+            // As applyRotations lays it out: the same way round, about the same point, or the cape flies off the body.
+            translate(m, 0F, 1.501F, 0F);
+            step.rotX(-tilt * (float) Math.PI / 180F);
             m.mul(step);
+            translate(m, 0F, -1.501F, 0F);
         }
         step.setIdentity();
         step.m00 = -1F;

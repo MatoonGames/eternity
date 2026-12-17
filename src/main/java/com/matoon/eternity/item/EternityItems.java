@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 @Mod.EventBusSubscriber(modid = Eternity.MODID)
 public final class EternityItems {
 
+    public static final ItemGuideBook GUIDE_BOOK = new ItemGuideBook();
     public static final ItemRelicTracker RELIC_TRACKER = new ItemRelicTracker();
     public static final ItemAstralRegulator ASTRAL_REGULATOR = new ItemAstralRegulator();
     public static final ItemCasket CASKET = new ItemCasket();
@@ -53,6 +54,7 @@ public final class EternityItems {
 
     @SubscribeEvent
     public static void register(RegistryEvent.Register<Item> event) {
+        event.getRegistry().register(GUIDE_BOOK);
         event.getRegistry().register(RELIC_TRACKER);
         event.getRegistry().register(ASTRAL_REGULATOR);
         event.getRegistry().register(CASKET);

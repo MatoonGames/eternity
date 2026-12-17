@@ -624,7 +624,7 @@ Hold **five stones** without the Mind Stone (`grandmaster.stonesToCome`; four on
 6. **He cheats.** Whenever your king has an open road to a corner, the board shifts under his hand. While Warlock plays, your king is never taken either: it steps aside on its own.
 7. **Warlock walks.** After the second cheat, Warlock stops: "It doesn't matter who wins. He decides who wins. That's what Mother does." He steps off the board and forfeits. The Grandmaster plays you himself, harder, and keeps cheating.
 8. **Break the board.** Strike its squares. They crack, the stone stutters and he flinches. A square struck three times falls in with whatever stands on it, and a blow on the Mind Stone's own square counts four times. Break enough (`grandmaster.boardStrength`, 16) and the whole board gives way, and him with it.
-9. **"Best game in a million years."** He comes apart into cards. Your stake comes back, and the Mind Stone lies still where its square was.
+9. **"Best game in a million years."** He comes apart into cards. Your stake comes back, and the Mind Stone goes into your inventory (or lies where its square was, if you went far from the board).
 
 ?> You can break the board at any time, even before you've made a move.
 

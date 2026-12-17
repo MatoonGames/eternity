@@ -74,6 +74,11 @@ public class TheDusted extends WorldSavedData {
         markDirty();
     }
 
+    /** Everyone waiting, as they are (not a copy: do not change it). */
+    List<NBTTagCompound> records() {
+        return records;
+    }
+
     int size() {
         return records.size();
     }

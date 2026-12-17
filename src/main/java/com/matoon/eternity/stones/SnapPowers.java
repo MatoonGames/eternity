@@ -428,6 +428,24 @@ public final class SnapPowers {
         return record;
     }
 
+    /** Everything the dusted carried, waiting in the dust with them: each stack, with the record of where they fell. */
+    public static void forEachDustedItem(MinecraftServer server, java.util.function.BiConsumer<NBTTagCompound, ItemStack> each) {
+        List<NBTTagCompound> records = new ArrayList<>(TheDusted.get(server).records());
+        records.addAll(DUSTING.values());
+        records.addAll(RETURNING.values());
+        for (NBTTagCompound record : records) {
+            NBTTagList items = record.getTagList("Items", Constants.NBT.TAG_COMPOUND);
+            for (int i = 0; i < items.tagCount(); i++) {
+                each.accept(record, new ItemStack(items.getCompoundTagAt(i)));
+            }
+        }
+    }
+
+    /** Whether someone is being dusted right now: what they carry goes into the dust with them. */
+    public static boolean dusting(UUID id) {
+        return DUSTING.containsKey(id);
+    }
+
     /** What the dusted carried goes into the dust with them, not onto the ground. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onDrops(LivingDropsEvent event) {

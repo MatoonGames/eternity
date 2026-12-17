@@ -1077,6 +1077,8 @@ public final class InBetweenerDirector {
         player.addPotionEffect(new PotionEffect(MobEffects.ABSORPTION, 2400, 3));
         voice(player, SoundEvents.ENTITY_PLAYER_LEVELUP, 1F, 0.5F);
         voice(player, EternitySounds.OMEN_SHIMMER, 1.5F, 0.7F);
+        status(player, "His gift pours into you: thirty levels, and his strength for a while. The Soul Gem stays on his brow.",
+                TextFormatting.GOLD);
     }
 
     /** The Soul Gem leaves his brow and is yours. */
@@ -1383,6 +1385,11 @@ public final class InBetweenerDirector {
      * with an Astral Regulator in hand, empty or not, he himself is.
      */
     public boolean touched(EntityPlayerMP player) {
+        if (body != null && !data().broken && !player.isSpectator() && !freeing) {
+            // Nothing reaches him through the glass but words: they come when you walk up to it.
+            status(player, "He's behind the glass. Step back, then come close, and he'll speak.", TextFormatting.GRAY);
+            return false;
+        }
         if (body == null || !data().broken || player.isSpectator() || freeing) {
             return false;
         }

@@ -72,7 +72,7 @@ All five are declared as `required-after` dependencies, so Forge stops at startu
 # Installing
 
 1. Install Forge for 1.12.2 (14.23.5.2847 or newer).
-2. Put the five required mods and the Eternity jar (`Eternity-1.12.2-2.0.0.jar`) in your `mods` folder.
+2. Put the five required mods and the Eternity jar (`Eternity-1.12.2-2.3.0.jar`) in your `mods` folder.
 3. Do the same on your server. Every mod above is needed on both sides.
 4. Start the game once to create `config/eternity.cfg`, then change anything you want. See [[config]].
 
@@ -468,6 +468,7 @@ Ranges are inclusive. "Share" means a fraction from 0 to 1 (0.5 = 50%).
 
 | Key | Type | Default | What it does |
 | `destroyBlocks` | boolean | true | Master no-grief switch. When false nothing of the mod's breaks or rewrites blocks, whatever the other settings say. Story set pieces still happen. See [[griefing]] |
+| `guideBook` | boolean | true | Whether everyone is handed the Eternity Guide (a book that opens this guide) the first time they join a world |
 | `relicTracker` | boolean | true | Whether the Relic Tracker points at anything. Off, its needle just spins |
 
 # roaming
@@ -1062,7 +1063,7 @@ order: 90
 
 | Field | Value |
 | Mod id | `eternity` |
-| Version | 2.0.0 |
+| Version | 2.3.0 |
 | Minecraft | 1.12.2 |
 | Forge | 14.23.5.2847 |
 | Author | 233Neon |

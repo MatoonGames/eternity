@@ -1,7 +1,7 @@
 # The guide's page files, in the order they are read. See docs/GUIDE_FORMAT.md.
 # Which game and mod version this guide is for, then the categories in the order the sidebar shows them.
 # A category with " / " in its name is a group inside the one before it.
-edition: Eternity 2.0.0 for Minecraft 1.12.2 (Forge)
+edition: Eternity 2.3.0 for Minecraft 1.12.2 (Forge)
 category: Start Here | minecraft:book
 category: Eternity | eternity:astral_regulator
 category: Relics | eternity:relic_tracker

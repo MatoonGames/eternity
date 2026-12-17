@@ -583,8 +583,9 @@ public final class ChampionDirector {
         if (listening && tick >= nextLine) {
             String[] lines = wearsStone() ? STRANDED : "Adam Warlock".equals(data().stoneHolder) ? STRANDED_ROBBED : STRANDED_EMPTY;
             champion.say(lines[Math.min(strandedLine, lines.length - 1)]);
+            // Once he has said it all, he only says the last of it again now and then, not on a loop.
+            nextLine = tick + (strandedLine >= lines.length - 1 ? 2400 + rand.nextInt(1200) : 160 + rand.nextInt(80));
             strandedLine = strandedLine < lines.length - 1 ? strandedLine + 1 : lines.length - 2 + (strandedLine + 1) % 2;
-            nextLine = tick + 160 + rand.nextInt(80);
         }
     }
 

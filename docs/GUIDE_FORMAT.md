@@ -9,7 +9,7 @@ read the same source, so a page is written once.
 `src/main/resources/assets/eternity/guide/`
 
 - `index.txt` lists the page files to load, one per line. Before them:
-  - `edition: Eternity 2.0.0 for Minecraft 1.12.2 (Forge)` says which version the guide is for.
+  - `edition: Eternity 2.3.0 for Minecraft 1.12.2 (Forge)` says which version the guide is for.
     Both readers show it (the in-game top bar, the HTML header, the front page).
   - `category: Name | item:id` lines fix the sidebar order and give each category its picture.
     A name with ` / ` in it is a group inside the category before the slash:

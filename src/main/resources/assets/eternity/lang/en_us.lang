@@ -24,6 +24,7 @@ death.attack.eternity.starfall.player=%1$s was struck by a falling star
 death.attack.eternity.shatter=%1$s was thrown into the sky by a breaking world
 death.attack.eternity.shatter.player=%1$s was thrown into the sky by a breaking world
 
+item.eternity.guide_book.name=Eternity Guide
 item.eternity.relic_tracker.name=Relic Tracker
 item.eternity.relic_tracker.drawn=Drawn toward: %s
 item.eternity.astral_regulator.name=Astral Regulator

@@ -15,6 +15,7 @@ import lucraft.mods.heroesexpansion.entities.EntityThorWeapon;
 import lucraft.mods.heroesexpansion.entities.EntityThrownThorWeapon;
 import lucraft.mods.heroesexpansion.items.HEItems;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -22,6 +23,7 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
@@ -34,9 +36,12 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
+import net.minecraftforge.common.util.Constants;
+import net.minecraftforge.event.entity.player.PlayerDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.ExplosionEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.PlayerEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
@@ -62,6 +67,8 @@ public final class VaultDirector {
     public static final VaultDirector INSTANCE = new VaultDirector();
 
     private static final String RETURN = "eternityVaultReturn";
+    /** Tesseracts that fell from someone who died in the vault, kept for them until they come back to life. */
+    private static final String CUBES = "eternityVaultCubes";
 
     /** Someone is inside, and since when; and whether the guards have taken their posts yet. */
     private boolean occupied;
@@ -147,6 +154,61 @@ public final class VaultDirector {
         if (event.player.dimension == OdinsVault.dimension() && event.player instanceof EntityPlayerMP) {
             send((EntityPlayerMP) event.player);
         }
+    }
+
+    /**
+     * The vault is no place to come back to life, and the cube is the only way back into it: a
+     * Tesseract that falls from someone who dies here does not stay behind on the floor, but finds
+     * them again once they are up. Late, so whatever else claims what the dead carried goes first.
+     */
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public void onDrops(PlayerDropsEvent event) {
+        EntityPlayer player = event.getEntityPlayer();
+        if (player.world.isRemote || player.dimension != OdinsVault.dimension()
+                || com.matoon.eternity.stones.SnapPowers.dusting(player.getUniqueID())) {
+            return;
+        }
+        NBTTagList cubes = null;
+        for (EntityItem drop : new ArrayList<>(event.getDrops())) {
+            if (drop.getItem().getItem() == HEItems.TESSERACT) {
+                if (cubes == null) {
+                    cubes = kept(player).getTagList(CUBES, Constants.NBT.TAG_COMPOUND);
+                }
+                cubes.appendTag(drop.getItem().writeToNBT(new NBTTagCompound()));
+                event.getDrops().remove(drop);
+            }
+        }
+        if (cubes != null) {
+            kept(player).setTag(CUBES, cubes);
+        }
+    }
+
+    @SubscribeEvent
+    public void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        EntityPlayer player = event.player;
+        NBTTagCompound kept = kept(player);
+        if (player.world.isRemote || !kept.hasKey(CUBES)) {
+            return;
+        }
+        NBTTagList cubes = kept.getTagList(CUBES, Constants.NBT.TAG_COMPOUND);
+        kept.removeTag(CUBES);
+        for (int i = 0; i < cubes.tagCount(); i++) {
+            ItemStack cube = new ItemStack(cubes.getCompoundTagAt(i));
+            if (!cube.isEmpty() && !player.inventory.addItemStackToInventory(cube)) {
+                player.dropItem(cube, false);
+            }
+        }
+        player.world.playSound(null, player.posX, player.posY, player.posZ, SoundEvents.BLOCK_PORTAL_TRAVEL, SoundCategory.PLAYERS, 0.3F, 1.8F);
+        player.sendMessage(new TextComponentString(TextFormatting.AQUA + "The Tesseract did not stay in the vault. It has found you again."));
+    }
+
+    /** What lasts through a death on someone (the clone carries it over). */
+    private static NBTTagCompound kept(EntityPlayer player) {
+        NBTTagCompound data = player.getEntityData();
+        if (!data.hasKey(EntityPlayer.PERSISTED_NBT_TAG)) {
+            data.setTag(EntityPlayer.PERSISTED_NBT_TAG, new NBTTagCompound());
+        }
+        return data.getCompoundTag(EntityPlayer.PERSISTED_NBT_TAG);
     }
 
     // ------------------------------------------------------------------ the vault, while anyone is in it

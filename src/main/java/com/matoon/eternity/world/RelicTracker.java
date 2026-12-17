@@ -234,6 +234,13 @@ public final class RelicTracker {
             }
         }
 
+        MinecraftServer server = FMLCommonHandler.instance().getMinecraftServerInstance();
+        if (server != null) {
+            // In the dust with someone the snap took, until they come back.
+            com.matoon.eternity.stones.SnapPowers.forEachDustedItem(server, (record, stack) -> RelicScanner.forEachRelic(stack,
+                    relic -> found.add(new Candidate(id(relic), record.getInteger("Dim"), record.getDouble("X"), record.getDouble("Y"), record.getDouble("Z"), null))));
+        }
+
         RelicLedger ledger = RelicLedger.get();
         Set<String> seen = new HashSet<>();
         for (Candidate c : found) {
@@ -246,10 +253,22 @@ public final class RelicTracker {
 
         candidates.clear();
         candidates.addAll(found);
-        for (Map.Entry<String, Sighting> entry : ledger.lastSeen.entrySet()) {
+        for (java.util.Iterator<Map.Entry<String, Sighting>> it = ledger.lastSeen.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<String, Sighting> entry = it.next();
             Sighting s = entry.getValue();
-            // If that spot is loaded and the relic was not found there, it has moved on.
-            if (!seen.contains(entry.getKey()) && !isLoaded(s.dimension, s.x, s.y, s.z)) {
+            if (seen.contains(entry.getKey())) {
+                continue;
+            }
+            boolean online = !s.holder.isEmpty() && server != null && server.getPlayerList().getPlayerByUsername(s.holder) != null;
+            if (!s.holder.isEmpty() && !online) {
+                // Carried by someone who is not here: it is wherever they are, even if that spot is loaded.
+                candidates.add(new Candidate(entry.getKey(), s.dimension, s.x, s.y, s.z, null));
+            } else if (online || isLoaded(s.dimension, s.x, s.y, s.z)) {
+                // Not on whoever had it, nor where it was last seen: it is gone (destroyed, or deleted), and forgotten,
+                // or a stale sighting would bring it back once that spot unloads (and empty the Champion's brow).
+                it.remove();
+                ledger.markDirty();
+            } else {
                 candidates.add(new Candidate(entry.getKey(), s.dimension, s.x, s.y, s.z, null));
             }
         }

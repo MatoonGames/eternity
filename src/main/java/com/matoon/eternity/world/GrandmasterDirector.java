@@ -1563,7 +1563,8 @@ public final class GrandmasterDirector {
                 "TAKING\n\nClose an enemy between two of yours, along a line, and it is taken.\n\nMoving between two enemies is safe.\n\nThe refuges, the empty throne and the Mind Stone's square count as an enemy of everyone. The king is armed: he takes raiders too.",
                 "THE KING\n\nHe falls like anyone else, closed between two raiders.\n\nOn the throne, or beside it, it takes raiders on all four sides of him; the throne or the stone may stand in for one.\n\nReach a refuge with him and you win.",
                 "THE STONE\n\nThe stone stays in play. After every move it leaps to an empty square. The faint one is where it goes next.\n\nNothing may enter or cross its square.\n\nThe raiders win by taking the king, or if your side cannot move, or if the game runs too long.",
-                "THE STAKES\n\nMy life and my stone, against what you laid on the table.\n\nThe stone stays in play until the game ends.\n\nMy rules.\n\n- G."};
+                "THE STAKES\n\nMy life and my stone, against what you laid on the table.\n\nThe stone stays in play until the game ends.\n\nMy rules.\n\n- G.",
+                "RULE TWELVE\n\nThe board is mine, and so is everything on it. It may shift. Pieces may come and go.\n\nNothing on my board is sacred.\n\n...Except the board itself. Please don't hit the board."};
         for (String page : text) {
             pages.appendTag(new NBTTagString("{\"text\":\"" + page.replace("\n", "\\n").replace("\"", "\\\"") + "\"}"));
         }
@@ -2102,6 +2103,11 @@ public final class GrandmasterDirector {
     private void beginCheat(int kind) {
         GrandmasterData d = data();
         d.cheats++;
+        EntityPlayerMP mover = player();
+        if (!d.magus && mover != null && d.cheats % 3 == 0 && d.integrity >= EternityConfig.grandmaster.boardStrength) {
+            // Nobody has laid a hand on the board yet: it can't be won on, but it can be broken.
+            hint(mover, "He'll never let you win on it. The board is only stone, cracked under his pieces: strike it.");
+        }
         if (d.magus && !seized) {
             d.rivalry++;
         }
@@ -3465,6 +3471,7 @@ public final class GrandmasterDirector {
         if (d.active() && d.phase == GrandmasterData.Phase.PLAYING
                 && event.getWorld().provider.getDimension() == d.dimension && event.getEntityPlayer() instanceof EntityPlayerMP
                 && isMover((EntityPlayerMP) event.getEntityPlayer())
+                && event.getItemStack().getItem() != Items.WRITTEN_BOOK
                 && onBoard(new BlockPos(event.getEntityPlayer()).down())) {
             event.setCanceled(true);
         }
@@ -3574,7 +3581,13 @@ public final class GrandmasterDirector {
         if (d.phase == GrandmasterData.Phase.STAKES) {
             stake(player, EnumHand.MAIN_HAND);
         } else if (d.phase == GrandmasterData.Phase.PLAYING && stage == Stage.WAIT && body.sinceSpoke() > 80) {
-            gm("Your move.");
+            if (d.cheats > 0 && !d.magus && player.getHeldItemMainhand().getItem() == Items.WRITTEN_BOOK) {
+                // Shown his own rules: he has an answer for that, and a glance down he can't help.
+                gm("Rule twelve. My board, my rules. If you don't like the board...");
+                hint(player, "His eyes flick to the board under his pieces.");
+            } else {
+                gm("Your move.");
+            }
         }
     }
 
@@ -3686,16 +3699,37 @@ public final class GrandmasterDirector {
         return f.lengthSquared() < 1.0E-6 ? new Vec3d(0D, 0D, 1D) : f.normalize();
     }
 
-    /** The stone stops: an Infinity Stone like any other, lying where its square was. */
+    /**
+     * The stone stops: an Infinity Stone like any other. It goes to whoever broke his board if they are still by it,
+     * or lies where its square was, and everyone hears where it is.
+     */
     private void stoneFalls(Vec3d at) {
         WorldServer world = world();
         EntityPlayerMP player = player();
-        if (world == null || anvil.infinity.items.Items.MIND_STONE == null || Relics.isClaimed(Relics.Kind.MIND_STONE)) {
+        if (world == null || anvil.infinity.items.Items.MIND_STONE == null) {
+            return;
+        }
+        if (Relics.isClaimed(Relics.Kind.MIND_STONE)) {
+            // What was on his board was only ever a copy: the true one is someone's already.
+            if (player != null) {
+                RelicLedger.Claim claim = RelicLedger.get().claim(Relics.Kind.MIND_STONE);
+                hint(player, "The stone on his board goes dark: the true Mind Stone is already held"
+                        + (claim != null ? " by " + claim.claimantName : "") + ".");
+            }
             return;
         }
         ItemStack stone = new ItemStack(anvil.infinity.items.Items.MIND_STONE);
         if (player != null) {
             Relics.claim(stone, player);
+            if (player.world == world && player.getDistanceSq(at.x, at.y, at.z) < 48D * 48D) {
+                if (!player.inventory.addItemStackToInventory(stone)) {
+                    player.dropItem(stone, false);
+                }
+                player.inventoryContainer.detectAndSendChanges();
+                sound(EternitySounds.OMEN_SHIMMER, player.getPositionVector(), 2F, 0.8F);
+                announce(player.getName() + " now holds the Mind Stone.");
+                return;
+            }
         }
         // On whatever the ground is now the board is gone.
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(MathHelper.floor(at.x), origin().getY() + 1, MathHelper.floor(at.z));
@@ -3710,6 +3744,14 @@ public final class GrandmasterDirector {
         item.setNoDespawn();
         world.spawnEntity(item);
         sound(EternitySounds.OMEN_SHIMMER, at, 2F, 0.8F);
+        announce("The Mind Stone lies where the Grandmaster's board stood, at " + MathHelper.floor(at.x) + " " + p.getY() + " "
+                + MathHelper.floor(at.z) + ".");
+    }
+
+    private static void announce(String text) {
+        TextComponentString notice = new TextComponentString(text);
+        notice.getStyle().setColor(TextFormatting.LIGHT_PURPLE);
+        net.minecraftforge.fml.common.FMLCommonHandler.instance().getMinecraftServerInstance().getPlayerList().sendMessage(notice);
     }
 
     private void finish() {

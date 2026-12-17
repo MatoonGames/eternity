@@ -223,6 +223,8 @@ final class Journal {
         boolean robbed = "Adam Warlock".equals(c.stoneHolder) || d.seen(Arena.DISARMED);
         if (Presence.unpaid(held) && !Betrayal.absent()) {
             goal = "The Champion won't be telling you where to go next. Death will: she comes when something living dies at your hand.";
+        } else if (power && c.phase == ChampionData.Phase.STRANDED) {
+            goal = "The Power Stone is yours, but the Champion is still adrift on Tamarata. Bring him a rocket (right-click him with it): he owes you a word.";
         } else if (power) {
             goal = "The Power Stone is yours. The Champion owes you a word before he goes: hear it.";
         } else if (d.seen(Arena.EMPOWERED)) {
@@ -399,6 +401,11 @@ final class Journal {
                 note("The oath: \"Whoever of us breaks it, our dead will take.\"");
                 break;
             case SEALED:
+                if (d.seen("never_sealed") || d.seen("reopened")) {
+                    goal = "Go back down into the barrow's hall.";
+                    note("The fight below is over.");
+                    break;
+                }
                 goal = "The barrow has shut. It opens again at dawn.";
                 note("Hrafn stayed below, with the cube's old place and the dead.");
                 break;

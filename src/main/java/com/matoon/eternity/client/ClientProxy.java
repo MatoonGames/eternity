@@ -102,6 +102,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(TesseractClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(WarlockClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(SynthClient.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(com.matoon.eternity.client.gui.SynthHud.INSTANCE);
         MinecraftForge.EVENT_BUS.register(com.matoon.eternity.soul.client.SoulRender.INSTANCE);
         MinecraftForge.EVENT_BUS.register(OdinClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(GauntletFightClient.INSTANCE);
@@ -134,6 +135,8 @@ public class ClientProxy extends CommonProxy {
 
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
+        ModelLoader.setCustomModelResourceLocation(EternityItems.GUIDE_BOOK, 0,
+                new ModelResourceLocation(EternityItems.GUIDE_BOOK.getRegistryName(), "inventory"));
         ModelLoader.setCustomModelResourceLocation(EternityItems.RELIC_TRACKER, 0,
                 new ModelResourceLocation(EternityItems.RELIC_TRACKER.getRegistryName(), "inventory"));
         ModelLoader.setCustomModelResourceLocation(EternityItems.ASTRAL_REGULATOR, 0,

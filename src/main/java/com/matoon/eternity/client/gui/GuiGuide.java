@@ -311,7 +311,7 @@ public class GuiGuide extends GuiScreen {
         statusTicks = 90;
     }
 
-    /** The edition, short: "Eternity 2.0.0 for Minecraft 1.12.2 (Forge)" reads "MC 1.12.2 · 2.0.0". */
+    /** The edition, short: "Eternity 2.3.0 for Minecraft 1.12.2 (Forge)" reads "MC 1.12.2 · 2.3.0". */
     private static String edition() {
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("Eternity ([0-9.]+) for Minecraft ([0-9.]+)").matcher(guide.edition);
         return m.find() ? "MC " + m.group(2) + " · v" + m.group(1) : guide.edition;
