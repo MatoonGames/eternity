@@ -15,7 +15,7 @@ import org.lwjgl.opengl.GL11;
 @SideOnly(Side.CLIENT)
 public final class GlSnapshot {
 
-    private final boolean fog, lighting, cull, texture, blend, alpha;
+    private final boolean fog, lighting, cull, texture, blend, alpha, normalize;
     private final int cullFace;
     private final float lightX, lightY;
 
@@ -26,6 +26,7 @@ public final class GlSnapshot {
         texture = GL11.glIsEnabled(GL11.GL_TEXTURE_2D);
         blend = GL11.glIsEnabled(GL11.GL_BLEND);
         alpha = GL11.glIsEnabled(GL11.GL_ALPHA_TEST);
+        normalize = GL11.glIsEnabled(GL11.GL_NORMALIZE);
         cullFace = GL11.glGetInteger(GL11.GL_CULL_FACE_MODE);
         lightX = OpenGlHelper.lastBrightnessX;
         lightY = OpenGlHelper.lastBrightnessY;
@@ -43,6 +44,7 @@ public final class GlSnapshot {
         set(texture, GlStateManager::enableTexture2D, GlStateManager::disableTexture2D);
         set(blend, GlStateManager::enableBlend, GlStateManager::disableBlend);
         set(alpha, GlStateManager::enableAlpha, GlStateManager::disableAlpha);
+        set(normalize, GlStateManager::enableNormalize, GlStateManager::disableNormalize);
         GlStateManager.cullFace(cullFace == GL11.GL_FRONT ? GlStateManager.CullFace.FRONT
                 : cullFace == GL11.GL_FRONT_AND_BACK ? GlStateManager.CullFace.FRONT_AND_BACK : GlStateManager.CullFace.BACK);
         GlStateManager.depthMask(true);

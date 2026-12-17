@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SMS", "TVT", "SMS"],
+  "key": {
+    "S": { "item": "minecraft:slime_ball" },
+    "M": { "item": "minecraft:leather" },
+    "T": { "item": "minecraft:ghast_tear" },
+    "V": { "type": "forge:ore_dict", "ore": "ingotVibranium" }
+  },
+  "result": { "item": "eternity:synthetic_tissue", "count": 2 }
+}

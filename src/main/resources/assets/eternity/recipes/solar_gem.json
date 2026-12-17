@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["GCG", "VNV", "GBG"],
+  "key": {
+    "G": { "item": "minecraft:gold_block" },
+    "C": { "item": "lucraftcore:advanced_circuit" },
+    "V": { "type": "forge:ore_dict", "ore": "blockVibranium" },
+    "N": { "item": "minecraft:nether_star" },
+    "B": { "item": "minecraft:beacon" }
+  },
+  "result": { "item": "eternity:solar_gem" }
+}

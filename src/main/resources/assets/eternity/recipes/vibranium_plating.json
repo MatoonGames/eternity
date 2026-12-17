@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["IVI", "VSV", "IVI"],
+  "key": {
+    "I": { "item": "minecraft:iron_ingot" },
+    "V": { "type": "forge:ore_dict", "ore": "ingotVibranium" },
+    "S": { "item": "minecraft:obsidian" }
+  },
+  "result": { "item": "eternity:vibranium_plating", "count": 2 }
+}

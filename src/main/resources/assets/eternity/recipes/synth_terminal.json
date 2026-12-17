@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["LLL", "PNP", "PKP"],
+  "key": {
+    "L": { "item": "eternity:holographic_lens" },
+    "P": { "item": "eternity:vibranium_plating" },
+    "N": { "item": "eternity:neural_lattice" },
+    "K": { "item": "minecraft:comparator" }
+  },
+  "result": { "item": "eternity:synth_terminal" }
+}

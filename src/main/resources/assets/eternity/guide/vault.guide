@@ -1,0 +1,890 @@
+=== page: vault
+title: Odin's Vault
+category: Places / Odin's Vault
+icon: eternity:rune_stone
+summary: Odin's Treasure Room under Valaskjalf: a sealed dimension guarded by the Einherjar and the Destroyer.
+tags: vault, odin, asgard, treasure room, dimension, destroyer, einherjar
+order: 10
+---
+Odin's Vault is a dimension of its own that holds nothing but the inside of Odin's Treasure Room. You arrive at the foot of a flight of steps. Two Einherjar guard the head of the steps, and about **20 seconds** after you come in, the **Destroyer** wakes at the far end of the hall. Beat it and you can claim its body as the [[destroyer_armor]].
+
+# Getting in
+
+| Way in | How |
+| The story | In [[story.ch1]] you take the Tesseract from the barrow. Hold it in your hand and every so often it shows you the room it was kept in. **Use it while the vision is showing** and it takes you there. |
+| Operators | `/eternity vault` (or `/eternity vault visit <player>`) puts you at the foot of the steps. |
+
+||Later in the chapter, once the Aether is in you, it calls you back the same way, even with nothing in your hand.||
+
+> The vault remembers where you came from. Walk back through the gold-grilled **doors behind you at the foot of the steps** to return there. If it has no record (you arrived by the cube and the record was lost), you come out at the overworld spawn.
+
+# What you face
+
+1. **The Einherjar.** Two palace guards wait at the head of the steps. They challenge you when you come within 13 blocks and then fight in tandem. See [[einherjar]].
+2. **The Destroyer.** It wakes `destroyerDelay` seconds after anyone enters (20 by default), or at once if you lift the Casket of Ancient Winters off its pedestal or hit it. Almost nothing hurts it. See [[destroyer]].
+3. **The hall itself.** Nothing in the vault can be built or broken outside creative mode, and explosions break no blocks here. There is no sky and the far end is dark. See [[vault.layout]].
+
+# What you can win
+
+- The **Casket of Ancient Winters**, sitting on its pedestal in the middle of the hall. See [[vault.casket]].
+- **Mjolnir** and the **Tesseract** (HeroesExpansion's), set out on their stands the first time anyone visits. See [[vault.treasures]].
+- The **Einherjar's arms**: spear, shield and pieces of their armour. See [[einherjar.gear]].
+- The **Destroyer Armor**, a walking siege engine you climb into. See [[destroyer_armor]].
+
+?> Each time the vault stands empty, everything resets. The next visitor finds two fresh guards and the Destroyer dormant in its niche at full health (unless it was beaten and is still being mended). If a fight is going badly, walking out through the doors gives you a clean restart.
+
+# The vault in the story
+
+In [[story.ch2]] the vault is where the second chapter happens. ||While the story runs, the Tesseract's stand holds the Aether instead of the cube. Fallen guards stay where they fell, and someone comes to kneel beside each one. Adam Warlock climbs the steps once the Destroyer is down.|| The full plot is on the chapter page.
+
+@see vault.layout, vault.treasures, destroyer, einherjar, destroyer_armor, vault.config, story.ch2
+
+=== page: vault.layout
+title: The Hall and Its Dangers
+category: Places / Odin's Vault
+icon: eternity:einherjar_shield
+summary: A walk through the vault from the doors to the Destroyer's niche, and the rules that hold inside it.
+tags: layout, map, hall, steps, niche, bays, braziers
+order: 20
+---
+The vault is one long, symmetrical hall, about 96 blocks from the head of the steps to the far wall, with four treasure bays down each side. The guards stand where you enter it, the Casket sits two-thirds of the way down, and the Destroyer waits in a niche at the very end.
+
+# From the doors to the niche
+
+| Part | What is there |
+| The ante-room | Where you arrive: a small chamber with a brazier on either side. The **doors** behind you (a gold grille over light) lead out. |
+| The steps | A 12-block flight climbing in half-steps up to the hall, lamps set low in the walls and a band of runes above them. |
+| Head of the steps | The **two Einherjar** posts, one on each side, about three blocks off the aisle. |
+| The hall | 19 blocks wide and 27 high, its walls stepping inward toward a lattice of light that runs the length of the roof. A black, gold-veined runner lines the aisle. Braziers and Odin's banners line the walls. |
+| The bays | Four deep alcoves on each side, each holding one treasure on a lit plinth (see [[vault.treasures]]). |
+| The Pedestal of Fimbulvetr | In the middle of the floor, about 27 blocks short of the far wall: the **Casket of Ancient Winters**. |
+| The niche | At the far end, framed in gold, with a wall of light behind it: the **Destroyer**. A cold haze fills this end of the hall. |
+
+# House rules
+
+- **Nothing built, nothing broken.** Outside creative mode, block breaking and placing are cancelled. Explosions do not break blocks.
+- **Nothing outside.** The dimension holds only the vault. There is no sky and no surface.
+- **No griefing from your gear.** The Casket and the Destroyer Armor never change terrain inside the vault, whatever the config says.
+- **The doors take you home.** Walk into them, on foot or in the Destroyer Armor, and you are sent back to where you entered from. ||During [[story.ch2]], if you try to leave carrying the Aether before the Destroyer has fallen, someone meets you on the steps instead.||
+
+# Dangers by distance
+
+| Where you stand | What reaches you |
+| Within 13 blocks of a guard, in sight | The Einherjar challenge you and attack. They chase you up to 48 blocks. |
+| Anywhere in the hall, in sight of the Destroyer | Its **ray** and **sweep**. The beam reaches 64 blocks, more than the length of the hall. |
+| Within about 4 blocks of the Destroyer | **Punch**, **backhand**, **hammer**, and **stomp** if you are closer than 2.6. |
+| Within 10 blocks of where its fists land | The **hammer's** rings of force. |
+
+?> The bays and the treasure plinths break line of sight. The Destroyer only fires its ray when it can see you, so a bay wall makes a good place to wait out the ray's cooldown.
+
++++ The vault's blocks
+The vault is built from its own blocks, which you can get in creative: **Vault Stone** (a family of basalt walls, slate, floor slabs, trim, carved Valknut tiles, gold, pillars and steps), **Vault Light** (the roof lattice, light panels, floor uplights and wall lamps), **Vault Runes**, the **Vault Gate**, the **Vault Brazier** and the **Vault Tread** (the half-steps). The banners, the brazier fire and the runes drifting in the air are visual effects.
+
+@items eternity:vault_stone, eternity:vault_light, eternity:vault_runes, eternity:vault_gate, eternity:vault_brazier, eternity:vault_tread
++++
+
+@see vault, vault.treasures, destroyer, einherjar, griefing
+
+=== page: vault.treasures
+title: The Treasures
+category: Places / Odin's Vault
+icon: heroesexpansion:mjolnir
+summary: What stands in each bay of the vault, and which treasures you can actually take home.
+tags: loot, treasure, mjolnir, tesseract, casket, eternal flame, gauntlet, warlock's eye
+order: 30
+---
+Eight treasures stand in the bays and a ninth sits in the middle of the floor. Most are displays. The ones you can take are the **Casket of Ancient Winters**, **Mjolnir** (if you are worthy), the **Tesseract**, and whatever the Einherjar and the Destroyer leave behind.
+
+# What stands where
+
+Counted from the head of the steps toward the Destroyer.
+
+| Bay | Right side | Left side |
+| 1st | The **Warlock's Eye**: a living eye in a bronze frame that turns to watch you | The **fake Infinity Gauntlet**, set with all six stones |
+| 2nd | **The Tesseract** (HeroesExpansion's), on a gold cradle | **The Tuning Fork**, its tines shivering as it rings |
+| 3rd | **The Crown of Black Fire**: Surtur's horned skull of black stone | **The Tablet of Life and Time**, carved with a ring of glowing runes |
+| 4th | **The Eternal Flame**, burning in the Chalice of Muspelheim on the Pillar of Privaldi | **Mjolnir** (HeroesExpansion's) |
+
+In the middle of the floor, past the bays, the **Casket of Ancient Winters** rests on the frosted Pedestal of Fimbulvetr.
+
+# What you can take
+
+| Treasure | How | Notes |
+| Casket of Ancient Winters | Right-click its pedestal | **Wakes the Destroyer at once.** Right-click the pedestal again with the Casket in your main hand to put it back. See [[vault.casket]]. |
+| Mjolnir | Pick it up | HeroesExpansion's hammer, and only the worthy can lift it. It is set out once, on the first visit, and is not replaced if taken (an operator's `/eternity vault restore` puts it back). It is also one of the few weapons that properly hurts the Destroyer. |
+| The Tesseract | Pick it up | Set out once, and only while nobody has claimed a Tesseract. Like a village's copy it follows the one-true-relic rules (see [[relics]]): it counts as a copy until you take it, and it vanishes if someone claims another first. While the story runs, the stand holds something else instead (see below). |
+| Einherjar arms | Defeat a guard | See [[einherjar.gear]]. |
+| The Destroyer's body | Defeat it, then use the wreck | It rises as the [[destroyer_armor]]. |
+
+> The Warlock's Eye, the Crown, the Tuning Fork, the Tablet, the fake Gauntlet and the Eternal Flame are drawn in place and cannot be picked up. Each plinth has an invisible barrier on it, so you cannot walk through the displays.
+
++++ The Eternal Flame and the Aether (story spoiler)
+||During [[story.ch2]], the Tesseract's stand holds the Aether: a sealed column of dark glass bound in iron, with something red moving inside it. Use it and the column breaks, the Aether pours into you, and the Destroyer wakes. With the Aether in you, use the chalice of the Eternal Flame: the Flame draws the Aether out and sets it into the Reality Stone, and then it never burns again.||
++++
+
+@see vault, vault.casket, relics, einherjar.gear, destroyer_armor, story.ch2
+
+=== page: vault.casket
+title: The Casket of Ancient Winters
+category: Places / Odin's Vault
+icon: eternity:casket_of_ancient_winters
+summary: The Frost Giants' source of power: a torrent of winter, a burst of ice, and when held open long enough, the Fimbulwinter.
+tags: casket, ice, frost, winter, fimbulwinter, freeze, jotunheim
+order: 35
+---
+The Casket sits on the Pedestal of Fimbulvetr in the middle of the hall. Right-click the pedestal to take it, which **wakes the Destroyer at once**. It is a real weapon: hold use to pour out freezing winter, and hold it until it is full to let out the Fimbulwinter. Like the Infinity Stones, it cannot be destroyed.
+
+@items eternity:casket_of_ancient_winters
+
+# How to use it
+
+| Input | Effect |
+| **Hold use** | The lid opens and a cone of winter pours out ahead of you for as long as you hold it. It reaches **13 blocks** at first, widening and reaching up to **34 blocks** after 4 seconds. Anything caught in it is frozen and takes **3 to 12** damage through armour, more the longer the Casket has been open. Once it is about a third full, a blizzard also surrounds you and slows everything near you. |
+| **Release when full** (held for 4 seconds) | **The Fimbulwinter** (see below). 20-second cooldown. |
+| Release early | The lid closes. Half-second cooldown. |
+| **Sneak + use** | Winter bursts out around you: everything within **12 blocks** is frozen and takes 12 damage. 7-second cooldown. |
+| **Just holding it** | Water freezes under your feet, as with Frost Walker. |
+
+**Frozen** means 5 seconds of Slowness VII, Mining Fatigue IV and Weakness II, with any fire put out. Frozen targets are encased in ice and can barely move.
+
+# The Fimbulwinter
+
+Let the full Casket go and everything inside it comes out at once. A wall of winter races outward at 2.5 blocks per tick, out to `casketWinterRadius` (**96 blocks** by default). Everything it passes over takes **24 damage plus 20% of its maximum health** and stays frozen for 10 seconds. The ground is buried in snow, water freezes, lava crusts into obsidian, fires go out, glaciers rise from the land, and a blizzard closes over the sky for 75 seconds.
+
+!> With `casketIceAge` on (the default), the land the Fimbulwinter covers **stays** in an ice age. Its biomes become their frozen versions, and snow falls there from then on. This only happens on surface worlds, and only where the Casket is allowed to change terrain.
+
+# Terrain changes
+
+What happens to the world as you use it: water ices over, still lava becomes obsidian and flowing lava becomes cobblestone, fires go out, snow layers pile up, and spikes of packed ice erupt from the ground well ahead of you. None of this happens:
+
+- inside Odin's Vault, the Star Chamber ([[tribunal]]) or the [[nexus]];
+- anywhere with `casketChangesTerrain` set to false;
+- anywhere with the master switch `destroyBlocks` set to false (see [[griefing]]).
+
+The freezing and the damage still apply in all of those places. Only the blocks are spared.
+
+?> ||In [[story.ch5]], the Casket's cold freezes through the Gardener's hedge, which otherwise only the Power Stone gets through. Frozen, the hedge shatters like glass.||
+
+@see vault.treasures, vault, griefing, config, relics
+
+=== page: einherjar
+title: The Einherjar
+category: Places / Odin's Vault
+icon: eternity:einherjar_spear
+summary: Asgard's palace guard: two shield-and-spear fighters who flank you at the head of the vault's steps.
+tags: einherjar, guards, asgard, spear, shield
+order: 40
+model: eternity:einherjar
+---
+Two Einherjar stand at the head of the steps. They challenge you when you come within **13 blocks** and can see you, then come at you from either side behind their round shields. Hits from the front land on their shields, so get around them or **use an axe**. Unlike the Destroyer, they are mortal.
+
+# Stats
+
+| Stat | Value |
+| Health | 60 (`einherjarHealth`) |
+| Armour | 10 |
+| Knockback resistance | 60% |
+| Spear thrust damage | 8 (`einherjarDamage`), reduced by armour as usual |
+| XP | 12 |
+| Gives up the chase | Beyond 48 blocks |
+
+# How they fight
+
+Each guard keeps to its own side of you, about a spear's length out, so the two attack from roughly 30 degrees either side. When one is within 3.6 blocks, it picks a move:
+
+| Move | Damage | What it does |
+| **Thrust** | 8 (full) | The spear drawn back past the hip and driven in. Reach about 3.9 blocks. The most common move. |
+| **Jabs** | 2 x 4.4 | Two quick stabs from behind the shield, reach 3.4. |
+| **Sweep** | 6 | The shaft swung flat across the front, throwing you sideways. Hits within 3.5 blocks. |
+| **Shield bash** | 3.6 | Only when you are closer than 2.2 blocks. The shield slammed into you, with heavy knockback. |
+| **Guard** | none | A crouch behind the shield with the spear levelled over it, for 2 seconds. **Hit the shield now and he counters at once with a thrust.** |
+
+# Getting past the shield
+
+- While a guard is at his post, advancing, challenging or guarding, his **shield is up**. Any melee hit or projectile from in front of him is blocked, unless it is unblockable or an explosion.
+- **Axes knock the shield aside.** Strike the shield with an axe in your main hand and the guard staggers for about a second, open to follow-ups.
+- Strikes from the side or behind land normally. Fight them so that one guard's attack swings you behind the other.
+- A hit of 6 or more while he is not mid-thrust or mid-sweep has a 1 in 3 chance to stagger him.
+
+?> Wearing the [[destroyer_armor]], their blows take the same share of its integrity as they would of your health. Its fists also knock them flat.
+
+# When one falls
+
+He drops to his knees, then falls, with one last line ("For... Asgard..."). If you fought him, he leaves his arms behind where he lies. See [[einherjar.gear]] for the drop chances.
+
+> ||While the story runs, fallen guards stay where they fell, and a woman in mourning comes and kneels by each one in turn. See [[story.ch2]].||
+
+@see einherjar.gear, vault, vault.layout, destroyer, story.ch2
+
+=== page: einherjar.gear
+title: Einherjar Arms
+category: Places / Odin's Vault
+icon: eternity:einherjar_helm
+summary: The Einherjar's armour, spear and shield: what drops, the stats, and how the spear lunge works.
+tags: einherjar, armour, armor, spear, shield, loot, gold
+order: 45
+model: eternity:einherjar
+---
+A guard you bring down always leaves his **spear** and **shield**, and each piece of his armour has a **50%** chance to drop. The gear is harder than diamond, steadies you against knockback, mends with gold ingots, and looks just as it did on him, cloak included.
+
+@items eternity:einherjar_helm, eternity:einherjar_cuirass, eternity:einherjar_greaves, eternity:einherjar_boots, eternity:einherjar_spear, eternity:einherjar_shield
+
+# Drops
+
+| Drop | Chance | Config |
+| Spear | 100% | `einherjarWeaponDrop` (1.0) |
+| Shield | 100%, rolled separately | `einherjarWeaponDrop` |
+| Each armour piece | 50%, **+25% of that per Looting level** (Looting III: 87.5%) | `einherjarArmourDrop` (0.5) |
+
+> You only get his arms if you hit him recently, so a guard killed by something else drops nothing. Dropped pieces come slightly worn, with up to a quarter of their durability gone. There are no crafting recipes: the vault is the only source.
+
+# The armour
+
+| Piece | Armour | Durability |
+| Einherjar Helm | 4 | 462 |
+| Einherjar Cuirass | 9 | 672 |
+| Einherjar Greaves | 7 | 630 |
+| Einherjar Boots | 4 | 546 |
+
+- **Toughness** 3.5 per piece (diamond is 2). Enchantability 18.
+- **Steadiness:** each piece adds 15% knockback resistance, so a full set gives 60%.
+- Repaired with **gold ingots** in an anvil.
+- Worn, it shows the ring of gold horns on the helm, steel and gold over mail, swinging tassets, and the mustard cloak, which lifts behind you as you move.
+
+# The Einherjar Spear
+
+| Stat | Value |
+| Attack damage | 9 |
+| Attack speed | 1.1 |
+| Reach | **5 blocks** (a sword reaches 3) |
+| Durability | 1,200 (mends with gold) |
+| Enchantments | Takes weapon enchantments at the table |
+
+**The lunge:** hold use to draw the spear back, then let go.
+
+1. It must be drawn for at least 0.3 seconds, and reaches full strength at 0.9 seconds.
+2. You lunge forward if you are on the ground.
+3. **Everything along the spear's line** is run through and knocked back, not just the first target.
+4. At full draw it deals **up to 16.2** damage (9 x 1.8, plus Sharpness) and reaches **6.5 blocks**.
+5. Then there is a 0.8-second cooldown.
+
+# The Einherjar Shield
+
+| Stat | Value |
+| Durability | 672 (twice a vanilla shield) |
+| Blocks | Like any shield |
+| Repair | Gold ingots |
+
+**Thrown back:** while you hold it raised, anyone who hits it in melee from within 3.5 blocks in front of you is knocked back off it, just as the guards answer a blow on theirs.
+
+@see einherjar, vault.treasures, vault
+
+=== page: destroyer
+title: The Destroyer
+category: Places / Odin's Vault
+summary: Odin's enchanted automaton of banded Uru: every attack, its numbers, and what it takes to bring it down.
+tags: destroyer, boss, uru, ray, worthy, mjolnir, power stone
+order: 50
+model: eternity:destroyer
+---
+The Destroyer stands dormant in its niche until it wakes: `destroyerDelay` seconds after anyone enters (**20**), the moment you lift the Casket, or the moment you hit it. It has **800 health**, and **every blow it lands takes a fixed share of your maximum health, through armour**. Ordinary weapons barely scratch it. You need something **worthy**.
+
+# Stats
+
+| Stat | Value |
+| Health | 800 (`destroyerHealth`) |
+| Size | About 4.3 blocks tall |
+| Immune to | Fire, explosions, potion effects, knockback, fall damage |
+| Can be hurt by | **Players only**. Mobs, turrets and other non-player damage do nothing. |
+| Targets | The nearest player within 96 blocks, and switches to whoever hit it last |
+| Creative mode | It cannot hurt you |
+| Boss bar | "The Destroyer", white, notched |
+
+# What counts as worthy
+
+A blow is **worthy** if it comes from any of these:
+
+- the **Power Stone**, held in either hand on its own or set in a gauntlet in hand (see [[stones.power]]);
+- **Mjolnir**, **Ultimate Mjolnir** or **Stormbreaker**, held or thrown;
+- a **charged Astral Regulator** in hand (see [[regulator]]);
+- the fists, slam or ray of the [[destroyer_armor]]. Its own body turned against it.
+
+| | Damage that gets through | Most one blow can take |
+| Worthy | **All of it** | 48 (6% of its health, `destroyerMaxHitFraction`) |
+| Not worthy | **12%** (`destroyerArmour`) | 4.8 (a tenth of that) |
+
+So a worthy fight takes at least 17 heavy hits, and an unworthy one at least 167.
+
+?> A worthy hit that deals at least 80% of the per-hit cap, landed while it is walking or stomping, has a 1 in 3 chance to **stagger** it for 1.5 seconds.
+
+# Its attacks
+
+Damage is a share of **your maximum health**, ignores armour, and is multiplied by `destroyerDamageScale` (1.0). A punch takes nearly a fifth of your health bar no matter what you wear.
+
+| Attack | When | Share of your max health | What it does |
+| **Punch** | You are within 4.2 blocks | **18%** | Right fist drawn back to its ear, then a step and a straight blow. Reach 4.2. Heavy knockback. |
+| **Backhand** | Within 4.2 blocks | **15%** | The left arm swung back across its body, sending you sideways across the hall. Reach 4.4. |
+| **Hammer** | Within 4.2 blocks (rarely out to 9) | **26%** within 2.8 blocks of impact, falling to 0 at 10 | Both fists locked overhead and brought down 2.4 blocks in front of it. Rings of force race 10 blocks across the floor, throwing you. Only hits you if you are less than 3 blocks above its feet. |
+| **Stomp** | You are closer than 2.6 blocks | **10%** | A foot driven down at anything near its feet, 4.5-block radius. **Only hits you if you are on the ground.** |
+| **Ray** | You are beyond 4.2 blocks and it can see you | **7% every 0.2 s** (35% per second) and sets you on fire for 3 s | Its face plates open (0.7 s), the furnace gathers (1.1 s more), then a beam follows you for **3 seconds**. It turns slowly, so keep moving sideways. Range 64 blocks. |
+| **Sweep** | As the ray | As the ray | The same beam swung through a 130-degree arc at chest height over 2.2 seconds, from a random side. |
+
+**Choosing:** up close it rolls stomp (22% when very near), punch, backhand or hammer. At range it fires the ray (65%) or the sweep (35%), then waits **7.5 to 11.5 seconds** before either beam again. Between attacks it recovers for about 0.5 to 1.7 seconds.
+
++++ Exact timings (ticks, 20 per second)
+| Move | Lands at | Total length | Recovery after |
+| Wake | first step at 52 | 74 | 0.5 s |
+| Punch | 17 | 34 | 14 + up to 13 |
+| Backhand | 16 | 34 | 14 + up to 13 |
+| Hammer | 25 | 48 | 20 + up to 13 |
+| Stomp | 14 | 30 | 10 + up to 13 |
+| Ray | fires 36 to 96 | 118 | 18 + up to 13 |
+| Sweep | fires 32 to 76 | 96 | 18 + up to 13 |
+| Stagger | | 30 | |
+| Fall | knees at 22 | 70 | |
+
+The beam is 1.4 blocks wide and stops at the first wall. A successful hit freezes it for a couple of ticks (the hammer for three).
++++
+
+# How to beat it
+
+- **Bring a worthy weapon.** Without one, the fight is a war of attrition you will almost certainly lose.
+- **Stay mid-range only briefly.** At range it beams you; inside 4.2 blocks it punches. Close in right after a ray ends, while the beam is on cooldown.
+- **Jump the stomp.** It only hits targets standing on the ground.
+- **Break line of sight.** The ray needs to see you. Duck into a treasure bay.
+- **More health means bigger hits.** Shares scale with your maximum, so extra hearts do not make you tougher against it. Healing and absorption still help.
+- **In the Destroyer Armor**, its blows land on the armour instead, at the same share of the armour's integrity, and its knockback moves the heavy armour less than half as far.
+
+# When it falls
+
+At 1 health it never dies: it drops to its knees, falls on its face, and the fire in it goes out (3.5 seconds). Everyone in the vault is told that **its back has split open**. Use the wreck to claim it, and it rises as the empty [[destroyer_armor]], at 10% integrity with one bucket of lava.
+
+Odin's smiths have a new Destroyer standing in the niche **20 minutes** later (`destroyerRepairMinutes`, counted in overworld time), whether or not you claimed the old one.
+
+> ||In [[story.ch2]], Adam Warlock comes up the steps once the Destroyer has fallen.||
+
+@see destroyer_armor, vault, stones.power, regulator, vault.config, einherjar
+
+=== page: destroyer_armor
+title: The Destroyer Armor
+category: Places / Odin's Vault
+summary: The Destroyer's own body, claimed from the vault: a walking siege engine you climb inside, upgrade and power.
+tags: destroyer armor, mech, power armor, suit, pilot, ride
+order: 60
+model: eternity:destroyer_armor
+---
+Beat the [[destroyer]], then use its wreck: it rises, empty, with its back open, and it is yours to climb into. Inside, **nothing touches you**. Every blow lands on the armour instead. It walks, charges, leaps, punches, slams and fires the Destroyer's ray, and it can be forged into far more.
+
+!> When claimed it is barely holding together: **10% integrity** (Critical) and **one bucket** of lava. At Critical it cannot charge, leap, slam or fire its ray. Before anything else, give it **Uru plate** to mend it and **lava** to burn. See [[destroyer_armor.integrity]] and [[destroyer_armor.power]].
+
+# At a glance
+
+| Stat | Base | Fully forged |
+| Integrity (health) | 400 (`armorHealth`) | 640 (Uru Plating + Banded Hull) |
+| Armour / toughness | 20 / 12 | 28 / 16 |
+| Punch | 24 (`armorPunchDamage`) | 36 (Uru Knuckles) |
+| Slam | 30 at the centre (`armorSlamDamage`) | wider, and harder with Overcharge |
+| Ray | 5 per hit, 5 hits a second (`armorRayDamage`) | 8 per hit (Disintegrator) |
+| Furnace | 8 buckets of lava | 16 buckets, or 1.6M FE with the Dynamo |
+| Step height | 1.6 blocks | |
+
+# Getting in and out
+
+1. **Get in:** use it (right-click) with an empty or ordinary hand. You step up into its back, it lifts you into its chest, the plates shut and the fire behind its face kindles. It takes about 2 seconds.
+2. You see out through its face: the slats of its face plates at the edges, its fists in front of you, and its integrity and furnace heat along the bottom.
+3. **Get out:** **hold sneak for 0.8 seconds.** Its back opens and it sets you down behind it. It stays standing where you left it. Sneaking never tips you out by accident, and it will not let you out while it is flying or mid-slam.
+
+The full key list is on [[destroyer_armor.controls]].
+
+# What protects you inside
+
+- Every attack aimed at you hits the armour instead. Explosions hit it at **half** damage (a quarter with Banded Hull).
+- It ignores fire, lava, falling, drowning, suffocation, cactus and cramming. You get endless air and cannot burn.
+- Only falling out of the world and starvation still reach you directly.
+- Beaten to nothing, it **goes down on its knees**, lets you out, and smoulders until it is mended.
+
+# Taking it with you
+
+Walk out of the vault's doors in it and it comes along. The same goes for **any** change of dimension while you are inside: commands, portals, other mods' teleporters. It is lifted out with you and set down around you on the other side, with all its upgrades, fuel and stones. Log out inside it and you are still inside when you log back in.
+
+# Against the mod's bosses
+
+Every boss and creature in the mod fights the armour, not around it.
+
+- Their blows take the same **share** of its integrity as they would of your health, multiplied by `armorBossShare` (**0.6**). So against bosses it is worth about two-thirds more than your own body, and Uru Plating makes that real protection.
+- The [[champion]] can hoist the whole armour overhead and throw it, with you inside.
+- Big blows and blasts send it tumbling out of your control until it lands.
+- Whatever would pin, cage, scatter or teleport you moves the armour instead. Slowness on you slows how you drive it.
+- The [[nexus]] abyss swallows it like anything else, spilling out what it carried. Stones and the Regulator survive that.
+
+# Terrain
+
+Its fists break soft blocks they hit, its ray sets fires, its landings and Molten Heart's bursts can blast terrain. All of this needs `armorChangesTerrain` (true), the `mobGriefing` game rule, and `destroyBlocks` (see [[griefing]]), and never happens inside the vault, the Star Chamber or the Nexus.
+
+# Getting one without the fight
+
+Operators can stand one in front of themselves:
+
+@cmd /eternity vault armor broken
+
+@cmd /eternity vault armor full
+
+@cmd /eternity vault armor forged
+
+`broken` is as claimed (10% integrity, one bucket). `full` (the default) is whole and fuelled. `forged` has every upgrade, including the Dynamo, so it runs on Forge Energy.
+
+@see destroyer_armor.controls, destroyer_armor.integrity, destroyer_armor.power, destroyer_armor.upgrades, destroyer_armor.cradle, destroyer_armor.overcharge, destroyer_armor.paint, destroyer
+
+=== page: destroyer_armor.controls
+title: Destroyer Armor: Controls
+category: Places / Odin's Vault
+summary: Every key the Destroyer Armor answers to, inside and out, with movement speeds and what each action costs.
+tags: controls, keys, keybinds, slam, ray, punch, fly, overcharge, absorb
+order: 61
+model: eternity:destroyer_armor
+---
+Inside the armour, your normal keys drive it: move to walk, sprint to charge, jump to leap, attack to punch, use to fire the ray. It adds a **Slam** key (R) and a handful of optional keys, all under **Controls > Eternity** where you can rebind them.
+
+# Inside
+
+| Key (default) | Action |
+| Move (WASD) | Walk. Slow, heavy strides: it takes a few steps to get going and a few to stop. It turns toward where you look at a limited rate. |
+| Sprint | **Charge.** About twice walking speed. Anything in front of it takes 8 damage (16 with Thunderstep) and is thrown aside. Not when cold or Critical. |
+| Jump | **Leap.** Landing from 2.5 blocks or more shakes the ground in rings. With Leap Jets, **hold jump while falling** to glide down on jets of fire. |
+| Jump, double-tap | With **Ascension**: take off, or stop flying. |
+| Attack (left mouse), hold | **Punch**, alternating fists for as long as you hold it. Breaks soft blocks if it hits no creature. |
+| Use (right mouse), hold | **The ray.** Face plates open, then the beam pours out where you look until you let go or the furnace overheats. |
+| **R** | **Slam.** Both fists down together, rings of force racing out across the ground. Must be on the ground. |
+| Inventory (E) | Open its **systems menu** (see [[destroyer_armor.upgrades]]). |
+| Sneak, hold 0.8 s | **Get out.** When flying, sneak sinks instead; land first. |
+| **G** | Raise the Astral Regulator in its chest at what you look at (needs the Cradle; see [[destroyer_armor.cradle]]). |
+| **Left / Right arrows** | Pick an overcharge part. |
+| **Up / Down arrows** | Turn the selected part up or down. Hold to change faster. |
+| **Backspace** | Cut all overcharge to zero. |
+| Mouse wheel | Page through your Lucraft ability bar (stone powers). SHIFT belongs to the suit in here, so the wheel works alone. |
+
+> The hotbar does nothing inside. Stone powers lent by the Cradle appear on your ability bar and are paged with the wheel alone.
+
+# Outside
+
+| Action | Result |
+| Use it | Climb in. |
+| Sneak + use it | Open its systems menu without getting in (within 8 blocks while you work). |
+| Use a lava bucket or lava container on it | Pour it into the furnace (not with the Dynamo). The empty container comes back. |
+| Use **Uru plate** on it | Mend 10% of its base integrity per plate. |
+
+# Movement numbers
+
+| Movement | Speed / height |
+| Walk | 0.17 blocks per tick (3.4 blocks/s) |
+| Charge | 0.34 (6.8 blocks/s), 0.44 with Thunderstep |
+| Walking backward | 60% speed |
+| Hydraulic Pistons | +25% to all of the above, faster turning |
+| Strained / Failing / Critical | 85% / 70% / 50% speed |
+| Furnace cold | 35% speed |
+| Leap | 0.72 upward (0.95 with Leap Jets, 85% when Failing). 0.8 s between leaps. |
+| Flight | Faster sprinting; climbs or dives with your look. Jump climbs, sneak sinks. |
+| Water | It walks along the bottom. Nothing slows it and you never run out of air. |
+
+While punching it moves at 55% speed, while firing the ray at 25% (and turns slowly), and while venting at 45%.
+
+# What each action costs
+
+| Action | Lava used | Furnace heat |
+| Standing, someone inside | 0.15 mb per tick | |
+| Walking | up to 0.5 mb per tick | |
+| Charging | +0.6 mb per tick | |
+| Leap | 50 mb | |
+| Gliding | +1.2 mb per tick | |
+| Jet flight | +2.5 to 4 mb per tick | |
+| Ray | 5 mb per tick | +1.1 per tick (0.75 with Disintegrator) |
+| Slam | 120 mb | +12 (+6 with Shockwave Slam) |
+
+Lava use is multiplied by `armorLavaBurn` (1.0) and by 0.65 with the Bellows. With the Dynamo, each millibucket is 100 FE instead.
+
+@see destroyer_armor, destroyer_armor.power, destroyer_armor.overcharge, destroyer_armor.cradle
+
+=== page: destroyer_armor.integrity
+title: Destroyer Armor: Integrity and Repair
+category: Places / Odin's Vault
+summary: How damage wears the Destroyer Armor down, what each condition takes away, and how to mend it with Uru.
+tags: integrity, health, repair, uru, plate, condition, critical, broken
+order: 62
+---
+The armour's health is its **integrity**. The lower it falls, the slower it moves and the more of its systems fail. Only **Uru plate** mends it: each plate restores **10% of its base integrity** (40 by default).
+
+# Conditions
+
+| Condition | Integrity | Effects |
+| **Nominal** | 50% and up | Full performance. |
+| **Strained** | 25% to 50% | 15% slower. Dented and gouged, with sparks from a wounded joint now and then. |
+| **Failing** | 10% to 25% | 30% slower. Leaps 15% lower. The ray **sputters** (cuts out about one tick in six) and deals 75% damage. Scorched and cracked, smoking, dripping molten metal, favouring a leg. |
+| **Critical** | under 10% | Half speed. **No charge, leap, glide, flight, slam or ray.** Punches at 70%. Plate burst open, black smoke, flames, and things bursting inside it. |
+| **Down** | 0 | It kneels, puts you out and smoulders. It cannot be entered until mended to **25%**. |
+
+Every hit throws sparks and shards of plate from where it landed, more the harder it was.
+
+# Mending
+
+- **Uru plate**: anything the ore dictionary calls `plateUru`. Lucraft Core's Uru plate is hammered from an Uru ingot.
+- **From outside:** use a plate on it while it stands empty or lies down. Each use mends 10%.
+- **From the systems menu:** put plates in the **Uru** slot on its Supply page. It works one in every half-second until it is whole. The page tells you how many plates it still needs.
+- From 10% (as claimed) to full takes **9 plates** at base integrity. Plating upgrades add room for integrity, not integrity itself, so they need more plates.
+
+| Other ways it mends | Rate |
+| **Odin's Wards** upgrade | 1% of max integrity every 2 seconds while it has lava, burning 25 mb each time. Works inside or out, and stands a downed armour back up at 25%. |
+| **The Infinite Destroyer** (all six stones) | 1% of max every second, free. |
+| **Soul Stone** in its chest | Each kill mends 5% (10% with Stone Conduits). |
+| Your own **healing** power (a stone ability) | Mends it by the same share it heals you. |
+| **More life** (Soul Stone ability) | Doubles its integrity while you are inside. |
+
+!> An overcharged core held at 75% heat or above for more than 5 seconds tears at its own frame. See [[destroyer_armor.overcharge]].
+
+@see destroyer_armor, destroyer_armor.power, destroyer_armor.upgrades, destroyer_armor.cradle
+
+=== page: destroyer_armor.power
+title: Destroyer Armor: Lava and Forge Energy
+category: Places / Odin's Vault
+summary: Fuelling the Destroyer Armor's furnace with lava, or tearing it out for a Dynamo that runs on Forge Energy.
+tags: lava, fuel, furnace, forge energy, fe, rf, dynamo, battery, power
+order: 63
+---
+The armour's furnace burns **lava**: 8 buckets when full, 16 with the Deep Furnace. Once you forge the **Dynamo**, it runs on **Forge Energy** instead: 800k FE, or 1.6M with the Deep Furnace. Cold, it barely walks, punches weakly, and nothing else works.
+
+# Lava
+
+| How to fill it | Details |
+| **Feed slot** (Supply page) | Lava buckets, or any tank or container that holds lava. One container every quarter-second; the emptied ones collect in the **Spent** slot beside it. |
+| **From outside** | Use a lava bucket or container on it while it stands empty. |
+| **Wade into lava** | It drinks 25 mb per tick (half a bucket a second) while standing in lava. It does not burn. |
+
+A full 8-bucket furnace lasts roughly **10 minutes of walking** at the default burn rate. Standing still with someone inside burns 0.15 mb per tick (about 45 minutes per 8 buckets). The ray burns 5 mb per tick, so a 4-second burst costs a full bucket. See [[destroyer_armor.controls]] for every cost.
+
+`armorLavaBurn` scales all of it: 1 is normal, 0.5 is half, 0 never burns. The Bellows burns a third less.
+
+# Furnace heat
+
+Heat is separate from fuel. The ray and the slam heat the furnace; it cools on its own.
+
+| | Value |
+| Maximum | 100 |
+| Ray | +1.1 per tick (0.75 with Disintegrator). It can only start below 90. |
+| Slam | +12 (6 with Shockwave Slam) |
+| Cooling | 0.5 per tick normally, 1.4 while venting. Twice as fast with Bellows; 1.5x with the Time Stone (2x with Conduits). |
+| Overheat | The ray stops at 100 and the furnace **vents for 4 seconds** (2 with Molten Heart), during which it cannot fire. |
+
+From cold, one continuous ray lasts about 4.5 seconds before it must vent.
+
+# The Dynamo (Forge Energy)
+
+Forge the **Dynamo** (Energy line; see [[destroyer_armor.upgrades]]) and the furnace is torn out for good. From then on:
+
+- It stores **100 FE per millibucket** of furnace room: **800,000 FE**, or **1,600,000** with the Deep Furnace. It burns FE exactly as it would have burned lava (100 FE per mb), so a walk costs up to 50 FE per tick.
+- **Feed slot:** anything that holds Forge Energy (batteries, capacitors, energy cells, blocks that keep their charge). It drinks up to **50,000 FE per tick**, and moves each drained item to the Spent slot.
+- **The Astral Regulator** in its chest feeds it and never runs dry (needs the Cradle; see [[destroyer_armor.cradle]] and [[regulator]]).
+- **Each Infinity Stone** set in its chest gives what it would give an Infinity Generator, every tick.
+- Chargers that charge entities can fill it too. It exposes a standard Forge Energy capability.
+- It can no longer drink lava, from buckets or by wading.
+
+?> The Dynamo is the gateway to the **Overcharge** upgrade, which pushes its beam, jets, fists and plating past their limits. See [[destroyer_armor.overcharge]].
+
+# Running dry
+
+If the furnace or dynamo is empty, you get a red message in the action bar and:
+
+- it moves at 35% speed and cannot charge or leap;
+- punches deal 60% damage and Hammerfall does nothing;
+- the ray, the slam, gliding and flight are offline.
+
+**The Infinite Destroyer** (all six stones set) never burns fuel at all.
+
+@see destroyer_armor, destroyer_armor.controls, destroyer_armor.upgrades, destroyer_armor.overcharge, regulator
+
+=== page: destroyer_armor.upgrades
+title: Destroyer Armor: Systems and the Forge
+category: Places / Odin's Vault
+summary: The armour's six-page systems menu and the full tree of 19 upgrades, with every cost and effect.
+tags: upgrades, forge, systems, menu, status, supply, costs, uru
+order: 64
+model: eternity:destroyer_armor
+---
+Press **Inventory (E)** inside the armour, or **sneak + use** it from outside, to open its systems menu. The **Forge** page holds **19 upgrades in six lines**. Each line is forged in order, paid for out of your own inventory. Costs use the ore dictionary, so any mod's Uru, iron or diamond counts.
+
+# The systems menu
+
+The pages sit on a rail of tabs down the left. Click a tab, press **1** to **6**, or scroll the wheel over the rail. A padlock marks a page whose upgrade is not forged yet. Integrity, fuel, furnace heat and core heat show along the top of every page.
+
+| # | Page | What it does |
+| 1 | **Status** | The armour, its vital signs, each system's state, and what it needs next. |
+| 2 | **Supply** | The **feed** slot (lava, or FE items with the Dynamo), the **spent** slot, and the **Uru plate** slot. See [[destroyer_armor.power]] and [[destroyer_armor.integrity]]. |
+| 3 | **Forge** | The upgrade tree. Hover an upgrade to see its cost and what blocks it, click to forge. |
+| 4 | **Cradle** | The Astral Regulator slot and six stone sockets. Locked until the Infinity Cradle is forged. See [[destroyer_armor.cradle]]. |
+| 5 | **Overcharge** | Turn its four parts past their limits. Locked until Overcharge is forged. See [[destroyer_armor.overcharge]]. |
+| 6 | **Paint** | Its nine finishes. See [[destroyer_armor.paint]]. |
+
+> In creative mode, forging and painting cost nothing.
+
+# Frame
+
+| Upgrade | Needs | Cost | Effect |
+| **Uru Plating** | | 6 Uru ingots, 16 iron ingots | +30% max integrity |
+| **Banded Hull** | Uru Plating | 2 Uru blocks, 8 obsidian | Another +30% max integrity; armour 28 and toughness 16 (from 20/12); explosions deal a **quarter** instead of half |
+| **Odin's Wards** | Banded Hull | 3 Uru blocks, 4 diamonds, 4 ender pearls | Mends 1% of max integrity every 2 seconds from its fuel, inside or out |
+
+# Furnace
+
+| Upgrade | Needs | Cost | Effect |
+| **Deep Furnace** | | 8 magma blocks, 1 cauldron, 16 iron ingots | 16 buckets of lava (or 1.6M FE) instead of 8 |
+| **Bellows** | Deep Furnace | 6 blaze rods, 2 gold blocks | Burns 35% less fuel; furnace and core cool twice as fast |
+| **Disintegrator** | Bellows | 4 Uru ingots, 16 blaze powder, 4 ghast tears | Ray +60% damage, 1.5x range (72 blocks), heats slower |
+| **Molten Heart** | Disintegrator | 1 nether star, 8 magma cream | The ray **explodes** where it hits a block every half-second; venting takes half as long |
+
+# Energy
+
+| Upgrade | Needs | Cost | Effect |
+| **Dynamo** | | 8 redstone blocks, 4 Uru plates, 12 gold ingots, 4 comparators | Runs on Forge Energy instead of lava. **Permanent.** |
+| **Overcharge** | Dynamo | 16 redstone blocks, 8 Uru plates, 1 nether star, 16 glowstone dust | Unlocks the Overcharge page and keys |
+
+# Legs
+
+| Upgrade | Needs | Cost | Effect |
+| **Hydraulic Pistons** | | 12 pistons, 4 redstone blocks | +25% speed, turns faster (14 degrees a tick instead of 10) |
+| **Leap Jets** | Pistons | 4 slime blocks, 16 fire charges | Higher leaps; hold jump in the air to glide |
+| **Thunderstep** | Leap Jets | 4 Uru ingots, 8 TNT | Charge about 30% faster and hits for 16 instead of 8; landing quakes 1.5x wider |
+
+# Fists
+
+| Upgrade | Needs | Cost | Effect |
+| **Uru Knuckles** | | 6 Uru ingots, 4 diamonds | Punch +50% (36); breaks any block up to hardness 25 (anything short of obsidian) instead of 3 |
+| **Shockwave Slam** | Uru Knuckles | 4 iron blocks, 12 gunpowder | Slam radius 10.5 instead of 7, flings 40% harder, half the heat |
+| **Hammerfall** | Shockwave Slam | 2 Uru blocks, 8 blaze rods | Every punch sets its target on fire and bursts outward (40% of the punch to everything within 2.5 blocks) |
+
+# Infinity
+
+| Upgrade | Needs | Cost | Effect |
+| **Infinity Cradle** | **6 other upgrades** forged | 2 Uru blocks, 1 nether star, 8 diamonds | Hollows its chest for the Astral Regulator and six stone sockets |
+| **Stone Conduits** | Cradle + **2 stones** set | 4 Uru blocks, 8 eyes of ender | Every stone's gift to the armour is stronger |
+| **Ascension** | Conduits + **4 stones** set | 4 Uru blocks, 1 elytra, 1 nether star | **Flight** on its jets |
+| **The Infinite Destroyer** | Ascension + **all 6 stones** set | 8 Uru blocks, 2 nether stars | Never burns fuel, mends 1% a second, and every blow lands **1.5x** harder |
+
+See [[destroyer_armor.cradle]] for the stones and the Regulator.
+
++++ Shopping list for everything
+Totals across all 19 upgrades: 20 Uru ingots, 35 Uru blocks, 12 Uru plates, 32 iron ingots, 4 iron blocks, 12 diamonds, 5 nether stars, 28 redstone blocks, 12 gold ingots, 2 gold blocks, 14 blaze rods, 16 blaze powder, 4 ghast tears, 8 magma blocks, 8 magma cream, 8 obsidian, 1 cauldron, 4 ender pearls, 8 eyes of ender, 12 pistons, 4 slime blocks, 16 fire charges, 8 TNT, 12 gunpowder, 4 comparators, 16 glowstone dust, 1 elytra. Plus six Infinity Stones for the last two.
++++
+
+# Flight (Ascension)
+
+Double-tap jump to take off. It flies where you look, faster while sprinting; jump climbs, sneak sinks, and sneaking onto the ground lands it. Jet flight burns fuel hard (2.5 to 4 mb per tick on top of the base). It cannot fly when cold or Critical, and it will not let you out in the air. Your own stone flight carries it too, for free (see [[destroyer_armor.cradle]]).
+
+@see destroyer_armor, destroyer_armor.controls, destroyer_armor.power, destroyer_armor.cradle, destroyer_armor.overcharge, destroyer_armor.paint
+
+=== page: destroyer_armor.overcharge
+title: Destroyer Armor: Overcharge
+category: Places / Odin's Vault
+summary: Driving the Dynamo past its limits into the beam, jets, fists and plating, and how not to make it implode.
+tags: overcharge, core, heat, breach, implode, dynamo, beam, jets, fists, plating
+order: 65
+model: eternity:destroyer_armor
+---
+With the **Dynamo** and **Overcharge** forged, you can drive four parts of the armour past what they were built for, with no upper limit. Every level costs Forge Energy every tick and heats the armour's **core**. Run it too hot and it tears itself apart. Hold it at its limit for 10 seconds and it **implodes, gone for good**.
+
+# The four parts
+
+| Part | Each level | Example |
+| **Beam** | +15% ray damage; range +1% per level up to 2.5x; Molten Heart bursts grow | Level 10: x2.5 damage, x1.1 range |
+| **Jets** | Faster jet flight, levelling off toward x4 | Level 30: about x2.9 speed. A stone's own flight is never overcharged. |
+| **Fists** | +15% punch and slam damage | Level 20: x4 |
+| **Plating** | Less of every blow gets through: 1 / (1 + 0.05 x level) | Level 20: half. Level 100: a sixth. |
+
+# Setting levels
+
+| Where | How |
+| **Overcharge page** | Click **-** or **+** for one level, with **SHIFT** for 10, **CTRL** for 100, or scroll over a part. Right-click a level to turn that part off. |
+| **Inside** | **Left/Right arrows** pick a part, **Up/Down** turn it (hold to go faster), **Backspace** cuts everything to zero. |
+
+The bottom of your view shows each part's level (the selected one underlined), the draw, what feeds it, and the core.
+
+# The cost
+
+**FE draw:** a part at level L draws **20L + L²** FE per tick, every tick you are inside.
+
+| Level | FE per tick |
+| 10 | 300 |
+| 20 | 800 |
+| 50 | 3,500 |
+| 100 | 12,000 |
+
+**Core heat:** the total of all levels heats the core by 0.6 x (total / 100)² per tick, and the core sheds 0.4% of its heat every tick. So at a steady total it settles at a fixed temperature:
+
+| Total levels across all parts | Core settles at (no cooling upgrades) | With Bellows |
+| 40 | 24% | 12% |
+| 60 | 54% | 27% |
+| 70 | 74% | 37% |
+| 80 | 96% | 48% |
+| 100 | over the limit | 75% |
+| 115 | over the limit | about 100% |
+
+The Time Stone in its chest adds more cooling (1.5x, or 2x with Stone Conduits).
+
+# The danger thresholds
+
+| Condition | Result |
+| Core at **75% or hotter for more than 5 seconds** | **Scorching:** it loses **1%** of max integrity per second at 75%, rising to **4%** at 100%, until it cools below 75%. Beaten to nothing this way, it goes down like any wreck and can be mended. |
+| Store runs **dry** while drawing more than it is fed | The dynamo **starves**: everything goes offline and the core heats fast. |
+| Core at **100%** (and still heating) | **Core breach.** An alarm, a red chat warning, and a large countdown with the key that stops it. Cool it below the limit and the breach count drains back. |
+| Breach held for **10 seconds** | **Implosion.** |
+
+!> **The implosion is permanent.** It throws you clear, collapses over 1.2 seconds, pulling in everything within 10 blocks, then bursts, dealing up to **24 damage** through armour to everything within 8 blocks. The armour is **gone**: no wreck, nothing to mend, every upgrade with it. Its inventory is scattered. The Infinity Stones and the Astral Regulator cannot be harmed and never despawn.
+
+?> Watch the **Overcharge page**. It shows supply against draw, how long the store will last, the core temperature, and where the core will settle at your current levels. From outside, the plate glows dull red, then orange, then white as the core heats. Nothing on screen flashes.
+
+@see destroyer_armor.power, destroyer_armor.upgrades, destroyer_armor.controls, destroyer_armor.integrity
+
+=== page: destroyer_armor.cradle
+title: Destroyer Armor: The Infinity Cradle
+category: Places / Odin's Vault
+summary: Setting the Astral Regulator and the Infinity Stones in the armour's chest: their gifts to it and the powers they lend you.
+tags: cradle, infinity stones, regulator, sockets, conduits, snap, abilities, lucraft
+order: 66
+---
+Forging the **Infinity Cradle** hollows out the armour's chest. On the **Cradle** page you can set an **Astral Regulator** and up to **six Infinity Stones** there. Each stone gives the armour a permanent gift and lends **you** its own Lucraft powers while you are inside. Stones set in it count as carried by whoever is inside.
+
+> The Cradle needs six other upgrades forged first. Stone Conduits, Ascension and The Infinite Destroyer also need 2, 4 and 6 stones set. Only real stones count (see [[relics]]).
+
+# Each stone's gift to the armour
+
+| Stone | Gift | With Stone Conduits |
+| Space | Fists reach 1.5 blocks further (base 4.8) | 3 blocks further |
+| Soul | Every kill mends 5% of max integrity | 10% |
+| Reality | Its blows **ignore armour** | same |
+| Time | Furnace and core cool 1.5x faster | 2x |
+| Power | Everything it strikes lands **1.5x** harder | 2x |
+| Mind | Hostile creatures within 10 blocks get Weakness II every second | 16 blocks, Weakness III |
+
+**All six plus The Infinite Destroyer:** no fuel burned ever, 1% integrity mended every second, and another 1.5x on every blow.
+
+# The stones' powers, lent to you
+
+Inside, each stone also gives you the same abilities it would give you set in an Infinity Gauntlet (see [[stones]] and [[gauntlet]]). They appear on your Lucraft ability bar. **Page them with the mouse wheel alone**, since SHIFT is the suit's. The armour carries them out with you:
+
+| Power | Through the armour |
+| **Flight** (Mind Stone) | Flies the whole armour, rising clear of the ground first, at no fuel cost. |
+| **Force field** (Space Stone) | Surrounds the whole armour. Nothing gets through. |
+| **Invisibility** (Reality Stone) | The armour turns invisible too. |
+| **Size changing** (Reality Stone, if its config allows) | The armour shrinks or grows with you. |
+| **Strength** and **punch** (Power Stone) | Added to its fists and slam. **Resistance** plates it. |
+| **More life** (Soul Stone) | Doubles its integrity while you are inside. |
+| **Healing** | Mends it by the same share it heals you. |
+| **Grip** and **telekinesis** (Space, Mind) | Reach out past its face and never grab the armour itself. Swing (attack) to throw what you hold. |
+| **Energy blasts**, the **black hole**, other projectiles | Pass through the armour instead of bursting on it. |
+| **The snap** | Works with all six stones in its chest. See [[snap]]. |
+
+Portals, locating, killing, stopping and speeding time, saturation and choosing the snap all work just as they do in a gauntlet. ||If the snap turns on its maker, it is the armour's stones that are spent.||
+
+# The Astral Regulator, set in it
+
+A Regulator in the Cradle counts as **held in your hand** while you are inside (see [[regulator]]):
+
+- Its Lucraft powers (Eternity's, the Living Tribunal's, Master Order's, Lord Chaos's, the In-Betweener's, whichever it holds) join the stones' on your ability bar.
+- **Holding Eternity:** his health is added to yours, and no single blow takes more than a sliver of the armour's integrity.
+- The cosmic beings treat you as its bearer.
+- It keeps everything you carry that runs on Forge Energy charged, and it **feeds the Dynamo** endlessly.
+- Press **G** to raise it at what you look at, as you would in your hand. It drinks in a beaten [[tribunal|Living Tribunal]], Master Order or Lord Chaos (see [[order_chaos]]), or a fallen [[inbetweener|In-Betweener]]. A prompt under your crosshair says when one is in reach.
+- Rift Step carries the armour with you.
+
+?> A charged Regulator in the chest, plus a few stones, makes the Dynamo self-sufficient. That is the safest way to run a heavy [[destroyer_armor.overcharge|overcharge]].
+
+@see destroyer_armor.upgrades, stones, gauntlet, regulator, snap, relics, destroyer_armor.overcharge
+
+=== page: destroyer_armor.paint
+title: Destroyer Armor: Paint
+category: Places / Odin's Vault
+summary: The nine finishes for the Destroyer Armor and what each costs to make.
+tags: paint, skins, finishes, colours, cosmetic, dyes
+order: 67
+model: eternity:destroyer_armor
+---
+The **Paint** page (the sixth tab) offers nine finishes. Each one is made **once**, out of dyes and materials from your inventory, and from then on the armour can switch to it for free whenever you like. Paint is purely cosmetic.
+
+| Finish | Look | Cost to make |
+| **Uru Gunmetal** | Dark banded Uru, as Odin's smiths made it | Free (its own) |
+| **Asgardian Gold** | Gilded like the palace, every band catching the light | 2 gold blocks, 8 yellow dye |
+| **Burnished Steel** | Polished bright and pale | 24 iron ingots, 8 white dye, 8 light gray dye |
+| **Royal Guard** | Deep Asgardian blue, picked out in gold | 12 gold ingots, 12 blue dye, 4 cyan dye |
+| **Jotunheim Frost** | Rimed in ice, pale blue to white | 8 packed ice, 8 light blue dye, 8 white dye |
+| **Muspelheim** | Burnt black with molten cracks that **glow** with its furnace | 8 magma blocks, 8 black dye, 4 red dye, 8 blaze powder |
+| **Bifrost** | Every band in the colours of the Rainbow Bridge | 4 each of red, orange, yellow, lime, light blue and purple dye, 8 glowstone dust |
+| **Celestial** | Violet scattered with **glowing** golden stars | 12 purple dye, 8 black dye, 16 gold nuggets, 4 ender pearls |
+| **Warpaint** | Dark Uru daubed with crimson war-stripes | 12 red dye, 6 black dye, 4 bones |
+
+> Dyes are matched through the ore dictionary, so any mod's dyes work. In creative mode every finish is free. Finishes you have made stay with that armour, including through dimension travel.
+
+@see destroyer_armor, destroyer_armor.upgrades
+
+=== page: vault.config
+title: Vault Config and Commands
+category: Places / Odin's Vault
+summary: Every config option for the vault, its guards, the Destroyer, the Casket and the Destroyer Armor, plus the operator commands.
+tags: config, commands, op, vault, settings, admin
+order: 90
+---
+All of these live in the `vault` section of Eternity's config (see [[config]]). The master switch `destroyBlocks` overrides every terrain setting here (see [[griefing]]).
+
+# Config: the vault and its guardians
+
+| Key | Default | What it does |
+| `dimension` | -1934 | Dimension id of Odin's Vault. Change it if another mod uses it. |
+| `destroyerDelay` | 20 | Seconds after someone enters before the Destroyer wakes (0 to 3600). |
+| `destroyerHealth` | 800.0 | The Destroyer's health. |
+| `destroyerArmour` | 0.12 | Share of a blow that gets through from anyone not wielding something worthy. |
+| `destroyerMaxHitFraction` | 0.06 | Most of its health one blow can take; a tenth of that without something worthy. |
+| `destroyerDamageScale` | 1.0 | Scales everything the Destroyer does to you (its shares of your max health). |
+| `destroyerRepairMinutes` | 20 | Minutes after it falls before a new Destroyer stands in the niche. |
+| `einherjarHealth` | 60.0 | Each guard's health. |
+| `einherjarDamage` | 8.0 | Damage of a full spear thrust. |
+| `einherjarArmourDrop` | 0.5 | Chance each armour piece drops (Looting raises it). |
+| `einherjarWeaponDrop` | 1.0 | Chance the spear, and separately the shield, drops. |
+
+# Config: the Casket
+
+| Key | Default | What it does |
+| `casketChangesTerrain` | true | Whether the Casket freezes water, lays snow and raises ice. Never inside the vault. |
+| `casketWinterRadius` | 96 | How far the Fimbulwinter reaches, in blocks (16 to 256). |
+| `casketIceAge` | true | Whether land the Fimbulwinter covers stays frozen for good (surface worlds only). |
+
+# Config: the Destroyer Armor
+
+| Key | Default | What it does |
+| `armorHealth` | 400.0 | Base integrity, before upgrades. Uru plate mends 10% of this. |
+| `armorPunchDamage` | 24.0 | Damage of a punch. |
+| `armorSlamDamage` | 30.0 | Damage at the centre of a slam, less toward the edge. Also caps landing quakes. |
+| `armorRayDamage` | 5.0 | Ray damage, five times a second. |
+| `armorChangesTerrain` | true | Fists break soft blocks and the ray lights fires. Never in the vault; needs `mobGriefing`. |
+| `armorLavaBurn` | 1.0 | Fuel hunger: 1 normal, 0.5 half, 0 never. |
+| `armorClaimedIntegrity` | 0.1 | Integrity left when claimed from the fallen Destroyer (0.01 to 1). |
+| `armorBossShare` | 0.6 | How hard the mod's bosses hit the armour, as a share of its base integrity. |
+
+# Operator commands
+
+`/eternity vault` with no argument is the same as `visit`.
+
+| Command | Effect |
+| `/eternity vault [visit] [player]` | Sends them into the vault, at the foot of the steps. |
+| `/eternity vault leave [player]` | Sends them back out to where they came from. |
+| `/eternity vault status` | Who is inside, the wake countdown, the Destroyer's state and health (or its repair time), guards standing, the Casket, Mjolnir and the Tesseract. |
+| `/eternity vault wake` | The Destroyer wakes now. |
+| `/eternity vault guards` | Two fresh Einherjar take their posts. |
+| `/eternity vault calm` | Everything in the vault pulls its blows (for watching moves safely). |
+| `/eternity vault fight` | Back to fighting for real. |
+| `/eternity vault move <punch/backhand/hammer/stomp/ray/sweep>` | The Destroyer wakes if needed and does that next. |
+| `/eternity vault guard <thrust/jab/sweep/bash/guard>` | The Einherjar do that next. |
+| `/eternity vault wound <percent>` | Takes that share off the Destroyer's health, to test its fall. |
+| `/eternity vault restore` | Casket back on its pedestal, Mjolnir and the Tesseract back on their stands if gone, the Destroyer mended and back in its niche. |
+| `/eternity vault armor [broken/full/forged]` | An empty Destroyer Armor in front of you, anywhere. |
+
+@cmd /eternity vault status
+
+> The story's own vault beats (`/eternity story vault`, `aether`, `flame`, `warlock`, `relight`) are listed on [[commands]] and [[story.ch2]].
+
+@see config, commands, griefing, vault, destroyer, destroyer_armor

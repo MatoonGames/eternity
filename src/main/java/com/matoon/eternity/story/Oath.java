@@ -141,7 +141,7 @@ final class Oath {
         }
         StoryData d = data();
         long now = world.getTotalWorldTime();
-        if (!StoryDirector.enabled() && d.oath == StoryData.Oath.DORMANT) {
+        if (!StoryDirector.enabled()) {
             return;
         }
         switch (d.oath) {

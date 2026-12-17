@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["ACA", "GSG", "AEA"],
+  "key": {
+    "A": { "item": "minecraft:dye", "data": 4 },
+    "C": { "item": "lucraftcore:advanced_circuit" },
+    "G": { "item": "minecraft:glowstone_dust" },
+    "S": { "item": "minecraft:observer" },
+    "E": { "item": "minecraft:ender_eye" }
+  },
+  "result": { "item": "eternity:neural_lattice" }
+}

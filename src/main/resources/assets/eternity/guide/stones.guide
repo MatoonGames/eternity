@@ -1,0 +1,669 @@
+=== page: stones
+title: The Infinity Stones
+category: Infinity Stones
+icon: infinity:soul_stone
+summary: The six Infinity Stones, where they come from in Eternity, and what carrying them sets in motion.
+tags: infinity stones, gems, relics, infinitycraft, lucraft
+order: 0
+---
+Six stones, each lending its own powers the moment you hold it. Eternity takes the stones from InfinityCraft and Heroes Expansion, finishes what those mods left undone, and adds new powers, new costs and a world that notices who carries them. Gather all six in an Infinity Gauntlet and you can snap, but every stone you carry also draws the attention of beings who want them, or want you gone.
+
+# The six
+
+| Stone | Colour | What it is best at | Eternity adds |
+| [[stones.space]] | Blue | Portals, grabbing, force fields, black holes | Comes as the Tesseract, a relic to break open |
+| [[stones.mind]] | Yellow | Flight, telekinesis, choosing the snap | Mind Control, the finished snap modes |
+| [[stones.reality]] | Red | Invisibility | Nothing new; fixes and story |
+| [[stones.power]] | Purple | Raw strength, energy blasts, resistance | Pierces the Destroyer's armour; leftover strength stripped |
+| [[stones.time]] | Green | Fast-forwarding and stopping the day | Bends the tick rate of a whole dimension |
+| [[stones.soul]] | Orange | Immortal health, healing, the Kill, the snap | The finished snap; leftover health stripped |
+
+@items heroesexpansion:space_stone, infinity:mind_stone, infinity:reality_stone, infinity:power_stone, infinity:time_stone, infinity:soul_stone
+
+# How a stone's power works
+
+A stone lends its powers while it is **in your main hand or off hand**, loose or set in an [[gauntlet|Infinity Gauntlet]]. Carried in your inventory it lends nothing, though it still counts toward the stones you "hold" for the purposes of Eternity and other beings (they scan your whole inventory). Each power appears on Lucraft's ability bar on the right of your screen and is used with the ability keys; see [[stones.controls]].
+
+One more way to wield a stone: set it in the chest of the [[destroyer_armor]] and pilot the armour. Every stone in its chest lends you its powers as though it were in your hand.
+
+> A stone is never just an item. Stones are indestructible items: they do not burn, explode or despawn when dropped.
+
+# Where to find them
+
+InfinityCraft normally scatters stone temples more than a thousand chunks from spawn. **Eternity switches those temples off.** Here every stone is a relic, earned in the story and tracked across the world:
+
+- Each stone appears once, in a particular chapter of [[story]]. Hover to reveal which: Space ||Chapter 1, the Oath under the mound||, Reality ||Chapter 2, Odin's Vault||, Power ||Chapter 3, the Champion||, Soul ||Chapter 4, the Nexus and the In-Betweener||, Time ||Chapter 5, the Garden||, Mind ||Chapter 6, the Grandmaster||.
+- The first player to take a relic **claims** it. From then on only that exact stack counts as the stone; copies made in creative or by other means are just items. See [[relics]].
+- The [[tracker|Relic Tracker]] points toward relics and remembers who carried them last.
+
+@cmd /eternity stones [player]
+@cmd /eternity relics
+@cmd /eternity relics release <tesseract|soul_stone|power_stone|mind_stone|reality_stone|time_stone>
+
+`/eternity stones` lists the stone types a player carries anywhere on them. `/eternity relics` lists every claim and last sighting; `release` frees a claim so the next copy someone takes becomes the true one.
+
+# What carrying them sets in motion
+
+- **Eternity.** The living universe can only be hurt by someone holding stones, and the more you hold the harder you hit (`combat.stoneDamageScale`). Hold all six and he comes for you, `roaming.encounterDelaySeconds` (default 100) seconds later, and again every `roaming.repeatEncounterMinutes` (default 30) while you keep them. See [[eternity]] and [[eternity.fight]].
+- **The Grandmaster** comes to anyone holding `grandmaster.stonesToCome` stones (default 5). See [[grandmaster]].
+- **Adam Warlock** wants the stones for himself. See [[warlock]].
+- **The snap** reshapes the world and leaves its mark on you. See [[snap]] and [[stones.burns]].
+
+!> If the mod **Beyonder** (`herosmp`) is installed, Eternity steps aside: none of the stone powers, fixes, burns or snap modes on these pages run, because Beyonder brings its own.
+
+@see gauntlet, snap, stones.burns, stones.controls, relics, tracker, eternity
+
+=== page: stones.space
+title: The Space Stone
+category: Infinity Stones
+icon: heroesexpansion:space_stone
+summary: Portals, grabbing, force fields and black holes; it arrives in the world sealed inside the Tesseract.
+tags: space, tesseract, portal, black hole, forcefield
+order: 10
+---
+The Space Stone bends distance. Held, it lets you open portals, seize creatures at range, raise a force field, and with the Power Stone beside it, open a black hole. In Eternity it first appears sealed inside the **Tesseract**, and only becomes the Space Stone once the cube is broken open.
+
+@items heroesexpansion:tesseract, heroesexpansion:space_stone
+
+# The Tesseract
+
+The Tesseract is the relic, not the stone. As a cube it cannot be set into a gauntlet. When a claimed Tesseract is broken open (as Heroes Expansion does it), the Space Stone that falls out inherits its claim: from then on the loose stone is the true relic, and `/eternity relics` shows the Tesseract as "broken open: it is the Space Stone now". The [[tracker|Relic Tracker]] stops leading people back to the empty cube.
+
+?> Story spoiler: ||the Tesseract is the first relic you meet, under the mound in Chapter 1|| ([[story.ch1]]).
+
+# Powers
+
+These come from Heroes Expansion through InfinityCraft and need Heroes Expansion installed.
+
+| Power | Type | What it does |
+| Portal | Action | Opens a portal to somewhere else (Heroes Expansion's portal) |
+| Grab Entity | Held | Lifts and carries a creature or player you look at |
+| Force Field | Toggle | A protective field around you; 3 second cooldown |
+| Black Hole | Action | Only while the Power Stone is also in hand; 5 minute cooldown |
+
++++ Numbers
+- Force Field cooldown: 60 ticks (3 seconds).
+- Black Hole cooldown: 6000 ticks (5 minutes). It is only granted when the Power Stone is in your hands too.
+- InfinityCraft also lists a "Locate" power for this stone; it does nothing.
++++
+
+# In the Destroyer Armor
+
+Set in the [[destroyer_armor]]'s chest, the Space Stone's grab reaches out past the armour's face instead of grabbing the armour itself, and Space plus Power in the chest still grants the black hole.
+
+@see stones, stones.power, gauntlet, relics, tracker, destroyer_armor
+
+=== page: stones.mind
+title: The Mind Stone
+category: Infinity Stones
+icon: infinity:mind_stone
+summary: Flight, telekinesis, the power to take minds, and the choice of what the snap will do.
+tags: mind, flight, telekinesis, mind control, change snap
+order: 20
+---
+The Mind Stone lets you fly, move things with your thoughts and, in Eternity, take over the mind of any creature or player you look at. It also decides what the [[snap]] will do. Holding it is enough for all of this; you do not need the full gauntlet except to actually snap.
+
+# Powers
+
+| Power | From | Type | What it does |
+| Flight | InfinityCraft | Toggle | Fly at speed 1.0 |
+| Telekinesis | Heroes Expansion | Held | Grab and carry a creature you look at |
+| Mind Control | Eternity | Action | Take the first creature or player within 32 blocks of your gaze |
+| Change Snap | Eternity | Action | Cycle what the snap will do |
+
+Telekinesis needs Heroes Expansion and its InfinityCraft option "HeroesExpansion Abilities" (on by default).
+
+# Mind Control
+
+Aim at a creature or player up to **32 blocks** away and press the ability. A creature is yours at once; a player gets a split second to resist. Control lasts `stones.mindControlSeconds` (default **120** seconds) and has a **3 second** cooldown. Everyone can see who is controlled: three slow violet and blue rings turn around them.
+
+The full workings (resisting, breaking free, draining, commanding a thrall's powers) are on [[stones.mind_control]].
+
+# Change Snap
+
+Each press moves the snap to its next setting and tells you on the action bar: "The snap will: ..." The order is:
+
+1. Kill half (the default)
+2. Destroy the Stones
+3. Bring back the dusted
+4. Recreate the Universe
+5. Kill evil entities
+6. Change to Creative (only if InfinityCraft's "Can Snap change Gamemode" option is on; off by default)
+
+InfinityCraft marked "Bring back the dusted" and "Recreate the Universe" as unfinished; Eternity finishes both. What each does is on [[snap]].
+
+?> Story spoiler: ||the Mind Stone sits on the Grandmaster's board in Chapter 6|| ([[story.ch6]], [[grandmaster]]).
+
+@see stones.mind_control, snap, gauntlet, stones.controls, grandmaster
+
+=== page: stones.mind_control
+title: Mind Control
+category: Infinity Stones
+icon: infinity:mind_stone
+summary: Taking a mind with the Mind Stone: how to aim it, how players resist, what thralls do, and the window into them.
+tags: mind control, thrall, resist, drain, autopilot, puppet
+order: 21
+---
+Mind Control is the Mind Stone power Eternity adds. Look at a creature or player, press the ability, and for two minutes they fight for you. Players get a quick reaction test to resist, and another chance to break free every twenty seconds.
+
+# Taking a mind
+
+1. Hold the Mind Stone (loose or in a gauntlet) in either hand.
+2. Look at your target. The power reaches **32 blocks** along your gaze, stops at blocks, and takes the first creature or player it meets. Armour stands and the thing you are riding are skipped.
+3. Press Mind Control on your ability bar. A trail of violet light marks the reach.
+
+| Target | What happens |
+| Creature | Controlled at once |
+| Player | Gets a resistance test first (below) |
+| Already controlled by someone else | Taken from them |
+
+Only creatures that walk and fight (any `EntityCreature`) and players can be taken. You cannot take yourself.
+
++++ Numbers
+- Range: 32 blocks.
+- Cooldown: 60 ticks (3 seconds), only when a target was found.
+- Duration: `stones.mindControlSeconds`, default 120 seconds (range 1 to 3600).
+- Thralls defend you from anything within 18 blocks of you.
++++
+
+# Resisting (for players)
+
+When someone tries to take you, a bar appears with a green window and a moving marker. Press **Space** while the marker is in the green to resist.
+
+- You have **2 seconds** (40 ticks). The first window is only 4 ticks wide, somewhere between 0.5 and 1.5 seconds in.
+- Press too early, too late, or not at all and you are taken. Missing the test entirely is not resisting.
+- Every **20 seconds** under control you get another test, this time to break free. Each later window is 2 ticks wider than the last, up to 14 ticks (0.7 seconds): a mind gets harder to hold the longer it is held.
+
+If the controller dies, leaves, or lets go of the Mind Stone during your test, the attempt simply fails.
+
+# What thralls do
+
+**Creatures** follow you and turn on anyone who strikes you. They never attack you or each other, even if their own AI tries.
+
+**Players** become bodyguards:
+- They are walked beside you (and route around obstacles), and attack whoever threatens you with the hardest-hitting weapon on their hotbar.
+- They eat from their inventory when their food drops to 16 or below or their health below half.
+- They can still look around, but every other control is taken from them: no moving, attacking, using items, breaking blocks, opening the inventory or using their own ability keys. A pulsing overlay shows the time left.
+- If they have Lucraft superpowers, a **combat autopilot** uses a random one every 4 to 7 seconds in a fight, and turns on flight when the way calls for it.
+
+# When control ends
+
+- The time runs out.
+- The thrall falls to **one heart** or less (if they started above it), dies, or changes dimension.
+- You die, log out, or stop holding the Mind Stone.
+- You drain or release them (below).
+
+# The window into a thrall
+
+Hold the **Soul Stone as well** and everyone you control appears on your ability bar, each shown by their face. Press their slot to open the Mind Stone's window into them:
+
+| Part | What it shows or does |
+| Portrait | The thrall, live, with distance (or OUT OF RANGE) |
+| Inventory | A player's inventory and hotbar, or a creature's equipment |
+| Stats | Health, armour, distance and seconds left |
+| DRAIN HEALTH | Takes all their health but half a heart, heals you by that much, and releases them |
+| RELEASE CONTROL | Lets them go unharmed |
+| Superpower sigil | Opens a page of their Lucraft powers: click INVOKE to use one, and switch the COMBAT AUTOPILOT on or off |
+
+?> Drain is the brutal finish: a thrall drained to half a heart and taken again is only freed by falling to that point again, which they are already at.
+
+@see stones.mind, stones.soul, stones.controls
+
+=== page: stones.reality
+title: The Reality Stone
+category: Infinity Stones
+icon: infinity:reality_stone
+summary: The Reality Stone's invisibility, its optional powers, and where it fits in Eternity.
+tags: reality, invisibility, aether, size
+order: 30
+---
+The Reality Stone hides you from sight. Out of the box it grants invisibility; InfinityCraft can also let it shrink you or borrow Speedster Heroes' reality powers, both off by default. Eternity adds no new Reality power, but the stone counts for everything that weighs the stones you hold.
+
+# Powers
+
+| Power | Type | Default | What it does |
+| Invisibility | Toggle | On | Turns you invisible |
+| Size Change | Toggle | Off | Shrinks you (InfinityCraft "Size changing", to size 0.1 by default) |
+| Save Block, Change Block, Turn into Bubbles | Various | Off | Speedster Heroes' reality powers, if that mod is installed and "SH Reality Stone abilities" is on |
+
+The optional powers are InfinityCraft config options, not Eternity's.
+
+# In Eternity
+
+- It counts toward Eternity's notice, the Grandmaster's arrival and the damage you can deal Eternity; see [[stones]].
+- Set in the [[destroyer_armor]], it lends its invisibility to the pilot, which the armour carries out itself.
+
+?> Story spoiler: ||the Reality Stone, the Aether, waits in Odin's Vault in Chapter 2|| ([[story.ch2]], [[vault]]).
+
+@see stones, gauntlet, vault, destroyer_armor
+
+=== page: stones.power
+title: The Power Stone
+category: Infinity Stones
+icon: infinity:power_stone
+summary: Limitless strength, punches, energy blasts and resistance, and why it matters against the Destroyer.
+tags: power, strength, blast, resistance, destroyer
+order: 40
+---
+The Power Stone makes you unstoppable: enormous strength, punches and an energy blast with no real limit, near total damage resistance, and you never go hungry. Eternity keeps all of that, makes sure it leaves you the moment the stone does, and makes it one of the few things that can hurt the Destroyer properly.
+
+# Powers
+
+| Power | Type | What it does |
+| Energy Blast | Action | A magenta blast with effectively unlimited damage |
+| Strength | Constant | Attack damage raised as far as it goes |
+| Punch | Constant | Punch damage raised as far as it goes |
+| Damage Resistance | Constant | Armour raised as far as it goes |
+| Saturation | Constant | Keeps your food bar full (20) |
+
+With StarTech installed (and InfinityCraft's "StarTech Abilities" on), it also gains Power Blast (5 second cooldown by default), Empower, Rocket Burst (5 second cooldown) and Tendrils.
+
+# In Eternity
+
+- **Put it down and the strength goes.** Lucraft leaves the stone's giant attack, armour and punch bonuses on you after it leaves your hand; Eternity strips them the moment you no longer wield it.
+- **The Destroyer.** Without something worthy, only a sliver of each blow gets through the Destroyer's armour (`vault.destroyerArmour`, default 12%). The Power Stone in hand (loose or in a gauntlet in hand) is one of the worthy things, beside Mjolnir and a charged Astral Regulator. See [[destroyer]].
+- With the Space Stone also in hand, the Space Stone grants a black hole; see [[stones.space]].
+
+?> Story spoiler: ||the Power Stone is the Champion's prize in Chapter 3, and the stake of the Sovereign branch|| ([[story.ch3]], [[champion]], [[story.sovereign]]).
+
+@see stones, gauntlet, destroyer, champion, regulator
+
+=== page: stones.time
+title: The Time Stone
+category: Infinity Stones
+icon: infinity:time_stone
+summary: Bend how fast time runs in your whole dimension, step outside it yourself, and fast-forward or stop the day.
+tags: time, tickrate, slow, speed, freeze, charge, time unlocker
+order: 50
+---
+The Time Stone changes how fast the world runs. Eternity gives it the power to slow or speed the **tick rate** of your entire dimension, for every player in it, and to step outside that bent time yourself. InfinityCraft's own day-clock powers are still there too.
+
+# Powers
+
+| Power | From | Type | What it does |
+| Fast Forward | InfinityCraft | Held | While held, the day clock races ahead 100 ticks every tick |
+| Stop Time | InfinityCraft | Toggle | Holds the day clock still (sun and moon freeze) |
+| Slow Time | Eternity | Action | Slows your dimension by 5 ticks a second per press, down to 1 |
+| Speed Up Time | Eternity | Action | Speeds your dimension by 5 ticks a second per press, up to 100 |
+| Restore Time | Eternity | Action | Returns your dimension to its natural flow |
+| Time Unlocker | Eternity | Toggle | Your own game keeps the natural pace, whatever the rate around you |
+
+Natural time runs at **20 ticks a second**. Each press of Slow or Speed shows the new rate on your action bar ("Time Speed: 15x", "Time Speed: Normal"), with a chime.
+
++++ How bent time works
+- The rate belongs to the **dimension** you used the stone in, and is sent to every player in it. Players in other dimensions keep their own dimension's rate.
+- It uses Tickrate Changer's client rate, so it changes how fast the game runs for those players: mobs, motion, animations and so on.
+- Time flows normally again when the last Time Stone holder in that dimension leaves it, logs out, dies, or loses the stone's powers.
+- If Eternity himself is bending time for everyone, his rate counts as "natural" and Restore Time returns to it.
+- Time Unlocker only changes your own game; other players still see you at the server's pace.
++++
+
+# The charge (optional)
+
+Turn on `stones.timeStoneCharge` (off by default) and bending time costs a charge, shown as a bar under the Slow and Speed icons: green above half, yellow above a quarter, orange below.
+
+- The charge drains while your dimension runs at anything but the natural rate, and refills while it runs normally.
+- From empty it refills in `stones.timeStoneRechargeSeconds` (default **30**).
+- When it runs out, time snaps back to normal with the sound of breaking glass, and Slow and Speed refuse ("Time Stone Recharging...") until the charge is **completely** full again.
+
++++ Drain numbers (defaults)
+Slowed time drains by sqrt(20 / rate) times `stones.timeStoneSlowDrain` (0.67). Sped time drains by (rate minus 20) / 80 times `stones.timeStoneSpeedDrain` (1.0). One full charge, with a 30 second recharge, lasts about:
+
+| Rate | Lasts |
+| 15 (slight slow) | about 39 seconds |
+| 5 | about 22 seconds |
+| 1 (slowest) | about 10 seconds |
+| 25 (slight speed) | about 8 minutes |
+| 60 | about 60 seconds |
+| 100 (fastest) | about 30 seconds |
++++
+
+?> Story spoiler: ||the Time Stone is found in the Garden, Chapter 5|| ([[story.ch5]]).
+
+@see stones, gauntlet, stones.controls, config
+
+=== page: stones.soul
+title: The Soul Stone
+category: Infinity Stones
+icon: infinity:soul_stone
+summary: Near-endless health and healing, the Kill, and the snap itself; and how Eternity takes it all back when you let go.
+tags: soul, immortality, healing, kill, snap
+order: 60
+---
+The Soul Stone makes you nearly impossible to kill: it raises your health as far as it goes and heals you constantly. With three other stones it can kill whatever you look at, and it carries the [[snap]] itself, which works only once all six stones are in your gauntlet.
+
+# Powers
+
+| Power | Type | What it does |
+| Immortality | Constant | Maximum health raised as far as it goes (InfinityCraft "Soul Stone health boost", on by default) |
+| Healing | Constant | Heals you every tick |
+| Kill | Action | Turns the creature or player you are looking at to dust; needs Power, Space, Reality and Soul all in hand |
+| Snap | Action | The snap; needs the full gauntlet. Eternity's version, see [[snap]] |
+
++++ The Kill and the dust
+InfinityCraft's Kill gives its target a one-tick dose of the snap's dust. Eternity makes the snap's dust a real death ("was dusted away"), so a Kill victim crumbles to ash and is kept among the dusted, like anyone the snap takes. A later "Bring back the dusted" snap returns them. See [[snap.dusted]].
++++
+
+# In Eternity
+
+- **Let go and it lets go of you.** Lucraft leaves the Soul Stone's giant health (and its healing) on you after the stone leaves your hand. Eternity strips the bonus at once, lowers your current health to your real maximum, and refuses the leftover healing.
+- **The window into thralls.** Holding the Soul Stone with the Mind Stone puts everyone you control on your ability bar; see [[stones.mind_control]].
+- The snap's slot on your ability bar is the Soul Stone's.
+
+?> Story spoiler: ||the Soul Gem burns on the In-Betweener's brow in the Nexus, Chapter 4|| ([[story.ch4]], [[inbetweener]], [[nexus]]).
+
+@see snap, gauntlet, stones.mind_control, inbetweener
+
+=== page: gauntlet
+title: The Infinity Gauntlet
+category: Infinity Stones
+icon: lucraftcore:infinity_gauntlet
+summary: Making the gauntlet, setting the stones, the twenty-second power-up when the sixth goes in, and how snapping wears it.
+tags: gauntlet, cast, power-up, strain, wear, fused
+order: 70
+---
+The Infinity Gauntlet holds all six stones at once and lends you every one of their powers from a single hand. Setting the sixth stone starts a twenty-second power-up that can kill you outright unless you are strong enough to lift Mjolnir. Every snap you make with it scorches it a little further, and the metal never heals.
+
+@items lucraftcore:infinity_gauntlet, lucraftcore:infinity_gauntlet_cast
+
+# Making one
+
+The gauntlet comes from Lucraft Core.
+
+1. Find an **Infinity Gauntlet Cast** in a village blacksmith's chest.
+2. Put the cast in an anvil's left slot and **6 gold-titanium alloy plates** (`plateGoldTitaniumAlloy`) in the right.
+
+Lucraft also lets you cast it with Tinkers' Construct, Immersive Engineering's metal press or Thermal Expansion's transposer, using the same cast and molten gold-titanium alloy, when those mods are installed.
+
+# Setting the stones
+
+Hold the gauntlet in your **main hand** and right-click to open it. It has six sockets, each for one stone: Soul, Reality, Space, Power, Mind, Time. A container like the Tesseract cannot go in; break it open for the Space Stone first ([[stones.space]]).
+
+The gauntlet lends its stones' powers from either hand. Eternity fixes Lucraft so that setting or taking out a stone in a gauntlet you are already holding updates your powers straight away.
+
+?> Only the claimed copy of each relic counts toward a full gauntlet as far as Eternity is concerned; see [[relics]].
+
+# The power-up
+
+The moment all six stones are in a gauntlet in your hand, the power-up begins (`stones.powerUp`, on by default):
+
+- A sound everyone within 80 blocks hears, a pulsing glow over your body they can see, and a flashing two-frame overlay across your own screen.
+- The snap is **locked for 20 seconds**; its ability slot fills grey as the lock runs out.
+- The gauntlet **strains** you the whole time.
+
+| Wielder | Strain | Outcome |
+| Strong enough to lift Mjolnir | A blow every 1.25 seconds, leaving you on one heart | You live through it |
+| Anyone else | A blow every second, leaving you on one heart | The fifth blow kills you, 5 seconds in |
+
+"Strong enough" means having a Lucraft superpower that passes Heroes Expansion's Mjolnir strength check. The final blow bypasses armour, absorption and the Soul Stone's health: "was overwhelmed by the Infinity Gauntlet".
+
++++ When the power-up does and does not play
+- It plays each time a gauntlet in your hand becomes full: setting the sixth stone, switching to a full gauntlet, picking one up or being handed one.
+- Taking a stone out or putting the gauntlet away ends it and frees the snap.
+- Logging in with a full gauntlet already in hand does not replay it.
+- Dying ends it. Respawning with the full gauntlet still in hand (keepInventory) charges it up again from the start.
+- With `stones.powerUp` off there is no lock, no strain and no overlay.
+- `client.reduceFlashing` holds the overlay and glow on one frame and dims the snap's white flash.
++++
+
+!> Without a superpower that can lift Mjolnir, completing the gauntlet is a death sentence. Become strong first, or turn `stones.powerUp` off.
+
+# Wear
+
+Every snap that works wears the gauntlet that made it one stage further. The stage is stored on the gauntlet, shown in its tooltip ("Scorched by the snap"), and painted on its icon and its model in your hand.
+
+| Stage | Name |
+| 0 | As made |
+| 1 | Scorched |
+| 2 | Charred |
+| 3 | Cracked |
+| 4 | Fused: melted by the snap |
+
+Wear never heals. "Destroy the Stones" melts the gauntlet to Fused in one go. Wear is cosmetic; the toll on your body is the burn ([[stones.burns]]).
+
+# Gauntlets elsewhere
+
+- Stones set in the [[destroyer_armor]]'s chest lend their powers to its pilot, and with all six the armour has its own Snap.
+- Story spoiler: ||in the last fight against the Magus, the snap that ends it is his alone; see [[magus]] and [[story.ch6]].||
+
+@see snap, stones.burns, stones, relics, destroyer_armor, stones.controls
+
+=== page: snap
+title: The Snap
+category: Infinity Stones
+icon: lucraftcore:infinity_gauntlet
+summary: Every way the snap can go, what it costs you, and how to undo what it did.
+tags: snap, kill half, destroy the stones, bring back, recreate, kill evil, creative
+order: 80
+---
+With all six stones in a gauntlet in your hand, the Soul Stone's **Snap** remakes the world in whichever way the Mind Stone has set it. It can turn half of all life to dust, bring every one of them back, remake the universe, or destroy the stones themselves. Every snap that works also burns your arm, wears your gauntlet and leaves you weakened.
+
+# How to snap
+
+1. Put all six stones in an [[gauntlet|Infinity Gauntlet]] and hold it in either hand.
+2. Wait out the 20 second power-up (and survive it).
+3. Choose the mode with the Mind Stone's **Change Snap** ([[stones.mind]]). Your choice is saved with you; the default is Kill half.
+4. Press **Snap** on your ability bar.
+
+# The modes
+
+| Mode | What it does | Arm burn |
+| Kill half | Every other living thing turns to dust over the next minute | 1.5 |
+| Destroy the Stones | All six stones are destroyed; you drop to half a heart | 7.5 |
+| Bring back the dusted | Everyone the snap ever took returns where they fell | 1 |
+| Recreate the Universe | Undoes the snaps and remakes the world | 2 |
+| Kill evil entities | Every monster, and every player with low karma, turns to dust | 1 |
+| Change to Creative | Toggles you between Creative and Survival (if enabled) | 0.5 |
+
+Burns are multiplied by `stones.scarSeverity` (default 1.0).
+
++++ Kill half
+- Announced to everyone: "*name*: You should have gone for the head."
+- Every second living thing loaded in any world (except you, and rabbits) is given the snap's dust, which takes them a random moment within about a minute.
+- Only those still in the dimension you snapped in when their moment comes turn to dust; anyone who has gone elsewhere is spared.
+- The dusted die properly ("was dusted away"), crumble into ash, drop nothing, and are kept: see [[snap.dusted]].
++++
+
++++ Destroy the Stones
+- The gauntlet in your hand (and anything else ability-giving in your hands) is replaced by an empty one. The six stones are gone.
+- Your health drops to one point.
+- The empty gauntlet is melted at once to **Fused**, and your arm is burnt to the bone (7.5): crippled, with a third of your health gone until it heals. See [[stones.burns]].
++++
+
++++ Bring back the dusted
+- Every creature the snap took is recreated where it fell, at full health. Every player is returned to where they fell, with everything they carried and their experience, fully healed and fed.
+- A player who is dead or offline at the time is marked as called, and returns a second after they next stand in the world.
+- Announced: "*name*: The dusted return. (2 players and 14 creatures)". With no one in the dust, only you are told: "There is no one left in the dust to bring back."
++++
+
++++ Recreate the Universe
+- Brings back the dusted, as above.
+- Stops the dust on anyone still fading.
+- Every player and every peaceful creature is healed, cured of harmful effects and put out; players are fed. Monsters, bosses, the Ender Dragon and the Wither are left as they are.
+- Morning breaks in the Overworld, and the sky clears.
+- Every player's snap burns are healed, except yours, and except the one this snap leaves.
+- Announced: "*name*: The universe is made anew." Its sound and flash reach every player in every dimension.
++++
+
++++ Kill evil entities
+- Announced: "*name*: And I am ... Iron Man".
+- Every hostile monster loaded in any world, and every player whose Lucraft karma is below 1, is given the snap's dust, like Kill half.
++++
+
++++ Change to Creative
+Only in the cycle, and only works, when InfinityCraft's "Can Snap change Gamemode" option is on (off by default). Toggles the snapper between Creative and Survival.
++++
+
+# What every snap costs
+
+A snap that works, in any mode:
+
+- Plays one of three snap sounds and a white flash for every player within 80 blocks in your dimension (everyone, everywhere, for Recreate).
+- Gives you **Slowness II** and **Weakness II** for 10 seconds.
+- Burns the arm of the hand that snapped, by the amount in the table; the arm flares white-hot and smokes. See [[stones.burns]].
+- Wears the gauntlet one stage (Destroy the Stones: straight to Fused). See [[gauntlet]].
+
+# Undoing a snap
+
+There is no command to undo a snap; the stones undo it.
+
+- **Bring back the dusted** returns everyone kept in the dust, players with their belongings.
+- **Recreate the Universe** does that and more, and heals everyone's burns but yours.
+- Burns heal on their own over days. Gauntlet wear does not.
+
+`/eternity recover` and `/eternity restore` are for the end of the world Eternity brings, not for the snap; see [[commands]].
+
+# The snap and the story
+
+The snap is watched. Story spoiler: ||Death and Adam Warlock may be waiting to see which way your snap goes, and destroying the stones or killing half each mean something to them|| ([[death]], [[warlock]]). Addon makers can see or cancel a snap through Eternity's snap events; see [[api]].
+
+@see snap.dusted, stones.burns, gauntlet, stones.mind, stones.soul, griefing
+
+=== page: snap.dusted
+title: The Dusted
+category: Infinity Stones
+icon: infinity:soul_stone
+summary: What happens to those the snap turns to dust, what is kept of them, and how they come back.
+tags: dust, dusted, bring back, death, return
+order: 85
+---
+Anyone the snap (or the Soul Stone's Kill) turns to dust is not simply gone. Eternity keeps them with the world, as they were, until a snap brings them back. Players keep everything they carried.
+
+# Turning to dust
+
+The snap's dust settles on its victims as an effect that runs out a few seconds to a minute later. At that moment they die properly, of dust:
+
+- Death message: "*name* was dusted away".
+- They crumble into blowing ash with the sound of breaking sand. Creatures leave no body.
+- They drop **nothing**: no items, no experience.
+- If something stops the death (a totem, another mod), they are left on half a heart instead and nothing is kept.
+- Only those still in the dimension of the last snap are taken; anyone who left it is spared.
+
+# What is kept
+
+| Who | Kept |
+| Creatures | Their whole saved state (name, equipment, everything), where they fell |
+| Players | Where they fell, plus every item they dropped and all their experience (when keepInventory is off) |
+
+Players are always kept. Creatures are kept up to **4096**; past that, further creatures are let go rather than weigh down every save. The record lives with the world save, in the Overworld's data.
+
+# Coming back
+
+A **Bring back the dusted** or **Recreate the Universe** snap ([[snap]]) calls every one of them:
+
+- Creatures reappear where they fell, at full health, cured and extinguished, in a swirl of gathering dust and light. If the original still exists somewhere, the copy gets a new identity.
+- Players online and alive are carried to where they fell, given their items back (anything that does not fit is dropped at their feet) and their experience, and fully healed and fed: "You are brought back."
+- Players dead or offline are marked as called and come back one second after they next respawn or log in.
+
+?> If you were dusted with keepInventory on, you respawned with your things already, so the dust kept only your position.
+
+@see snap, stones.soul, gauntlet
+
+=== page: stones.burns
+title: The Cost of Power
+category: Infinity Stones
+icon: lucraftcore:infinity_gauntlet
+summary: Snap burns, the gauntlet's strain and every other price the stones exact, with the numbers.
+tags: burns, scars, cripple, strain, cost, heal
+order: 90
+---
+The stones are not free. Each snap burns the arm that made it, deeper every time, and a badly burnt arm weakens, slows and finally cripples you. Completing the gauntlet strains your body, and the Soul and Power Stones take their gifts straight back when you let go.
+
+# Snap burns
+
+Each arm has its own burn, a number from 0 to 12. Snapping with a hand adds to that arm's burn ([[snap]] lists each mode's amount, times `stones.scarSeverity`). Burns stay with you through death and logging out, and everyone can see them on your skin.
+
+| Burn | What you see | What it does to you |
+| Below 2.5 | Raw red scarring round the hand | Nothing |
+| 2.5 or more | Char climbing the arm, glowing fissures | Weakness I |
+| 5 or more | Char past the shoulder onto chest, neck and face | Weakness II, Slowness I, Mining Fatigue I |
+| 7 or more (fused) | The gauntlet's gold run into hand and forearm | Weakness III, Slowness II, Mining Fatigue II, a third of your max health gone |
+| 10 or more | As above, deeper | Half your max health gone |
+
+Your worse arm decides the effects. A fresh snap makes the arm flare white-hot and throw smoke and sparks; deep burns keep smouldering until they heal. You see your own burnt arm in first person too.
+
++++ How fast burns heal
+- Each arm heals `stones.scarHealPerDay` (default **0.75**) every Minecraft day you are in the world.
+- Above 7 (fused), it heals at **half** that pace: the metal comes out last.
+- One Kill half snap (1.5) heals in about 2 days. Destroying the stones (7.5) takes about 11 days to heal completely, the first day and a third of it at half pace.
+- A **Recreate the Universe** snap heals every other player's burns at once, but never the snapper's.
++++
+
++++ Config
+- `stones.scarSeverity` (0 to 10, default 1.0): multiplies every burn. 0 leaves no burns at all.
+- `stones.scarHealPerDay` (0 to 100, default 0.75).
+- `stones.scarsCripple` (default true): false keeps the burns visible but removes the weakness, slowness, fatigue and lost health.
++++
+
+!> Two Kill half snaps with the same hand put you at 3: weakened. Five put you past 7: crippled. Switch hands, or space your snaps out.
+
+# The gauntlet's strain
+
+Setting the sixth stone starts a 20 second power-up in which the gauntlet beats you down to one heart again and again. Without the strength to lift Mjolnir, the fifth blow kills you. Full details on [[gauntlet]].
+
+# After the snap
+
+Every snap that works leaves you with Slowness II and Weakness II for 10 seconds, and wears your gauntlet one stage further. Destroying the stones also drops you to half a heart.
+
+# Letting go
+
+- **Soul Stone:** its huge health leaves the instant the stone leaves your hands, and your current health drops to your true maximum. Its healing stops too.
+- **Power Stone:** its strength, armour and punch bonuses leave the instant it does.
+- **Time Stone:** time in your dimension returns to normal when the last holder there loses it.
+- **Mind Stone:** everyone you control is released.
+
+# The Time Stone's charge
+
+With `stones.timeStoneCharge` on, bending time drains a charge that locks the power until it refills. See [[stones.time]].
+
+@see snap, gauntlet, stones.time, config
+
+=== page: stones.controls
+title: Stone Controls
+category: Infinity Stones
+icon: infinity:mind_stone
+summary: Every key and click for the stones, the gauntlet, mind control and the snap, in one table.
+tags: controls, keys, keybinds, ability bar
+order: 95
+---
+All stone powers live on **Lucraft's ability bar**, the column of slots on the right of your screen. You use them with Lucraft's ability keys, which you can rebind under Controls, in the "Lucraft: Core" category.
+
+# Keys
+
+| Action | Default | Notes |
+| Ability slot 1 to 5 | X, C, V, B, N | Use the power in that slot (press, hold or toggle, by power) |
+| Scroll the ability bar up or down | Unbound | Needed when you have more than five powers, as with a full gauntlet |
+| Open the gauntlet's sockets | Right-click | Gauntlet in your main hand |
+| Resist mind control | Space | Press while the marker is in the green window |
+
+# Powers by type
+
+| Type | How it is used | Examples |
+| Action | Press once | Snap, Change Snap, Mind Control, Slow Time, Speed Up Time, Restore Time, Energy Blast, Kill, Portal |
+| Toggle | Press to switch on, again to switch off | Flight, Invisibility, Stop Time, Time Unlocker, Force Field |
+| Held | Hold the key | Fast Forward, Grab Entity, Telekinesis |
+| Constant | Always on while held | Strength, Punch, Damage Resistance, Saturation, Immortality, Healing |
+
+# Mind control
+
+| Action | How |
+| Take a mind | Look at the target (up to 32 blocks), press Mind Control |
+| Open the window into a thrall | Hold Mind and Soul Stones; press the thrall's face on the ability bar |
+| Drain or release | DRAIN HEALTH or RELEASE CONTROL in the window |
+| Use a thrall's power | Click their superpower sigil, then INVOKE on a power |
+| Switch the thrall's autopilot | COMBAT AUTOPILOT on the powers page |
+| Go back | RETURN |
+
+# The snap
+
+| Action | How |
+| Choose the snap mode | Change Snap (Mind Stone) |
+| Snap | Snap (Soul Stone slot), with all six stones in a gauntlet in hand, after the power-up |
+
+# Operator commands
+
+@cmd /eternity stones [player]
+@cmd /eternity relics
+@cmd /eternity relics release <kind>
+
+@see stones, gauntlet, snap, stones.mind_control, commands

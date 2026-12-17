@@ -672,6 +672,13 @@ public class EntityAdamWarlock extends EntityLiving {
         if (ally) {
             return foeFair() ? foe : null;
         }
+        // Whoever he has turned on, while they are still worth turning on.
+        if (focus != null) {
+            if (fairRival(focus) && !alone) {
+                return focus;
+            }
+            focus = null;
+        }
         if (alone && foe != null) {
             return foe;
         }
@@ -739,13 +746,118 @@ public class EntityAdamWarlock extends EntityLiving {
                 && !(foe instanceof EntityEternity && ((EntityEternity) foe).isDying());
     }
 
-    /** Everyone his blows can land on: the players, and whoever else he is fighting. */
+    /** Everyone his blows can land on: the players, whoever else he is fighting, and his rivals. */
     private List<EntityLivingBase> victims() {
         List<EntityLivingBase> all = new ArrayList<>(world.playerEntities);
         if (foeFair()) {
             all.add(foe);
         }
+        if (!ally) {
+            rivals.removeIf(e -> !fairRival(e));
+            all.addAll(rivals);
+        }
         return all;
+    }
+
+    // ------------------------------------------------------------------ many foes at once
+
+    /** What he says the first time he turns on each kind of synthezoid, and when his blows land on one. */
+    private static final String[][] SYNTH_FIRST = {
+            {"The Mind Stone's child. Let's see what you're made of.", "Vision. I've read about you. You're smaller than I imagined."},
+            {"A colder copy. Whoever rebuilt you forgot the soul.", "White as a corpse. Fitting."},
+            {"Ultron. I was told you were scrap. Let me finish the job.", "So you're the one who wanted to replace them. Get in line."}};
+    private static final String[] SYNTH_LINES = {"We were both made to be perfect. Only one of us was.", "I was grown. You were assembled.",
+            "Metal and wire. I expected more.", "You fight like you're following instructions.", "Stay down, machine.",
+            "Whoever built you should have built two."};
+
+    /** Everyone else who has struck him: synthezoids, creatures, anything; he will turn on any of them. */
+    private final List<EntityLivingBase> rivals = new ArrayList<>();
+    /** Whom he is going for right now, when he has chosen one over the rest. */
+    @Nullable
+    private EntityLivingBase focus;
+    /** The kinds of synthezoid he has already had words for. */
+    private final java.util.Set<EntitySynthezoid.Variant> metSynths = java.util.EnumSet.noneOf(EntitySynthezoid.Variant.class);
+
+    private boolean fairRival(@Nullable EntityLivingBase e) {
+        return e != null && e.world == world && isFair(e) && e.getDistanceSq(this) < 64D * 64D
+                && !(e instanceof EntityPlayer && ((EntityPlayer) e).isCreative());
+    }
+
+    private void addRival(EntityLivingBase e) {
+        if (!rivals.contains(e) && !(e instanceof EntityPlayer) && e != foe) {
+            rivals.add(e);
+        }
+    }
+
+    /** Everyone he could be fighting now: the players near, the foe, and his rivals. */
+    private List<EntityLivingBase> foes() {
+        rivals.removeIf(e -> !fairRival(e));
+        List<EntityLivingBase> all = new ArrayList<>();
+        for (EntityPlayer player : world.playerEntities) {
+            if (player instanceof EntityPlayerMP && fairRival(player)) {
+                all.add(player);
+            }
+        }
+        if (foeFair()) {
+            all.add(foe);
+        }
+        all.addAll(rivals);
+        return all;
+    }
+
+    /**
+     * Who he goes for next, when there is more than one to go for: whoever just struck him, more often than not;
+     * otherwise, now and then, someone else, the nearer the likelier. Null to keep on as he is.
+     */
+    @Nullable
+    private EntityLivingBase pickFocus(EntityLivingBase current) {
+        if (ally || alone || showcase || scripted) {
+            return null;
+        }
+        List<EntityLivingBase> all = foes();
+        if (all.size() < 2) {
+            return null;
+        }
+        EntityLivingBase struck = getRevengeTarget();
+        if (struck != null && struck != current && all.contains(struck) && ticksExisted - getRevengeTimer() < 60
+                && rand.nextInt(100) < 55) {
+            return struck;
+        }
+        if (rand.nextInt(100) >= 35) {
+            return null;
+        }
+        double total = 0D;
+        double[] weights = new double[all.size()];
+        for (int i = 0; i < all.size(); i++) {
+            EntityLivingBase e = all.get(i);
+            weights[i] = e == current ? 0D : 1D / (1D + e.getDistance(this));
+            total += weights[i];
+        }
+        double roll = rand.nextDouble() * total;
+        for (int i = 0; i < all.size(); i++) {
+            roll -= weights[i];
+            if (roll <= 0D && weights[i] > 0D) {
+                return all.get(i);
+            }
+        }
+        return null;
+    }
+
+    /** He turns on someone: and has words for a synthezoid, the first time he meets its kind. */
+    private void focusOn(EntityLivingBase next) {
+        focus = next;
+        if (next instanceof EntityPlayer) {
+            targetId = next.getUniqueID();
+        }
+        if (next instanceof EntitySynthezoid) {
+            EntitySynthezoid.Variant kind = ((EntitySynthezoid) next).getVariant();
+            if (metSynths.add(kind)) {
+                String[] lines = SYNTH_FIRST[kind.ordinal()];
+                say(lines[rand.nextInt(lines.length)]);
+            } else if (rand.nextInt(4) == 0) {
+                say(SYNTH_LINES[rand.nextInt(SYNTH_LINES.length)]);
+            }
+        }
     }
 
     // ------------------------------------------------------------------ arriving, hovering, taunting
@@ -822,6 +934,12 @@ public class EntityAdamWarlock extends EntityLiving {
             if (onFoe && rand.nextInt(3) == 0) {
                 say(rand.nextBoolean() ? "And you. Don't think I've forgotten you, old man." : "Stay out of this, Elder.");
             }
+        }
+        // More than one of them: he may turn on another.
+        EntityLivingBase picked = pickFocus(target);
+        if (picked != null) {
+            focusOn(picked);
+            target = picked;
         }
         Move next;
         if (pendingMove != null) {
@@ -1619,6 +1737,18 @@ public class EntityAdamWarlock extends EntityLiving {
             victim.attackEntityFrom(EternityDamage.wielded("warlock", this), fraction * 100F);
             return;
         }
+        if (!ally && !(victim instanceof EntityPlayer) && rivals.contains(victim)) {
+            // A synthezoid takes the same share of itself a player would; anything else, of fifty.
+            float rivalScale = (float) EternityConfig.warlock.damageScale * (isEvolved() ? 1.25F : 1F)
+                    * (empowered ? (float) EternityConfig.warlock.stoneDamage : 1F);
+            float base = victim instanceof EntitySynthezoid ? victim.getMaxHealth() : 50F;
+            victim.hurtResistantTime = 0;
+            victim.attackEntityFrom(EternityDamage.warlock(this), fraction * base * rivalScale);
+            if (victim instanceof EntitySynthezoid && rand.nextInt(5) == 0) {
+                say(SYNTH_LINES[rand.nextInt(SYNTH_LINES.length)]);
+            }
+            return;
+        }
         if (!(victim instanceof EntityPlayer) || ally) {
             return;
         }
@@ -1635,6 +1765,20 @@ public class EntityAdamWarlock extends EntityLiving {
             if (!calm) {
                 victim.motionX += direction.x * strength * 0.25D;
                 victim.motionZ += direction.z * strength * 0.25D;
+            }
+            return;
+        }
+        if (!ally && !(victim instanceof EntityPlayer) && rivals.contains(victim)) {
+            double rivalScale = calm ? 0.25D : 1D;
+            Vec3d shove = new Vec3d(direction.x * strength, direction.y * strength + lift, direction.z * strength).scale(rivalScale);
+            if (victim instanceof EntitySynthezoid) {
+                // It flies by hand in a fight; it takes the blow through its own flight.
+                ((EntitySynthezoid) victim).knock(shove.scale(0.6D));
+            } else {
+                victim.motionX += shove.x;
+                victim.motionY += shove.y;
+                victim.motionZ += shove.z;
+                victim.velocityChanged = true;
             }
             return;
         }
@@ -1672,8 +1816,13 @@ public class EntityAdamWarlock extends EntityLiving {
         if (mortal) {
             return magusStrikes(by, amount);
         }
-        if (!(by instanceof EntityPlayer || by instanceof EntityChampion) || state == State.ARRIVE || state == State.EMERGE || state == State.RETREAT) {
+        // A synthezoid, or anything else that dares, counts as much as a player; and he remembers it.
+        boolean rival = !ally && by instanceof EntityLivingBase && !(by instanceof EntityPlayer) && !(by instanceof EntityChampion) && by != this;
+        if (!(by instanceof EntityPlayer || by instanceof EntityChampion || rival) || state == State.ARRIVE || state == State.EMERGE || state == State.RETREAT) {
             return false;
+        }
+        if (rival) {
+            addRival((EntityLivingBase) by);
         }
         if (by == foe && !onFoe && rand.nextInt(3) == 0) {
             // Hit him, and he may well hit back.

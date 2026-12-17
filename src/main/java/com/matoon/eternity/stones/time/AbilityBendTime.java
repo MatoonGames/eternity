@@ -33,7 +33,7 @@ public abstract class AbilityBendTime extends AbilityAction {
 
     @Override
     public boolean action() {
-        if (!(entity instanceof EntityPlayerMP)) {
+        if (!(entity instanceof EntityPlayerMP) || !com.matoon.eternity.EternityConfig.stones.timeStone) {
             return false;
         }
         EntityPlayerMP player = (EntityPlayerMP) entity;

@@ -859,6 +859,12 @@ public class EntityDestroyerArmor extends EntityLivingBase implements DestroyerB
         if (state != State.EMPTY || isBeingRidden() || player.isSneaking() || player.isRiding()) {
             return false;
         }
+        if (!com.matoon.eternity.EternityConfig.vault.destroyerArmor) {
+            if (!world.isRemote) {
+                player.sendStatusMessage(new TextComponentString(TextFormatting.GRAY + "It won't open for you."), true);
+            }
+            return true;
+        }
         if (!world.isRemote) {
             setState(State.ENTER);
             player.startRiding(this, true);

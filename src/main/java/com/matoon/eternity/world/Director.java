@@ -826,7 +826,7 @@ public final class Director {
     /** He comes for someone, {@code delay} ticks from now, whatever they hold (the story calls him in). */
     public void summon(EntityPlayerMP player, int delay) {
         EternityData d = data();
-        if (d.phase != Phase.ROAMING && d.phase != Phase.HUNTING) {
+        if (d.phase != Phase.ROAMING && d.phase != Phase.HUNTING || !EternityConfig.roaming.enabled) {
             return;
         }
         Mark mark = d.mark(player.getUniqueID());

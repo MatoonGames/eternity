@@ -1,0 +1,13 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "eternity:blocks/synth_chamber_panel",
+    "panel": "eternity:blocks/synth_chamber_panel",
+    "trim": "eternity:blocks/synth_chamber_trim",
+    "lamp": "eternity:blocks/synth_chamber_lamp",
+    "glass": "eternity:blocks/synth_chamber_glass"
+  },
+  "elements": [
+
+  ]
+}

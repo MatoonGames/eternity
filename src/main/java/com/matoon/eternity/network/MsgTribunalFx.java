@@ -223,6 +223,40 @@ public class MsgTribunalFx implements IMessage {
     /** Entity id coming apart into dust and embers, over time ticks. */
     public static final byte ODIN_DUST = 95;
 
+    // Synthezoids. Everything from SYNTH_CHARGE on is theirs. A colour is packed as {@code com.matoon.eternity.client.SynthClient}'s palette index.
+    /** Streaks of light converge on synthezoid id's brow (b = 0), chest (1) or palms (2), a around, for time ticks. */
+    public static final byte SYNTH_CHARGE = 96;
+    /** Synthezoid (or a player living in one) id's beam, from (x,y,z) to (a,b,c), for this instant. time = the tick it is in, plus UNSTABLE for the Power Stone's. */
+    public static final byte SYNTH_BEAM = 97;
+    /** A blow lands at (x,y,z), driving along (a,b,c). id = who it struck (-1 nobody); time = kind (0 jab, 1 big, 2 hammer) + 16 * colour. */
+    public static final byte SYNTH_IMPACT = 98;
+    /** Synthezoid id passes through everything from (x,y,z) to (a,b,c), out of phase. */
+    public static final byte SYNTH_PHASE = 99;
+    /** Synthezoid id comes back into phase at (x,y,z): a shock of light. */
+    public static final byte SYNTH_SOLID = 100;
+    /** Where synthezoid id will fall: a ring on the ground at (x,y,z), a across, for time ticks. */
+    public static final byte SYNTH_MARK = 101;
+    /** Synthezoid id lands at (x,y,z), heavier than anything its size should be. a = how far the ground shakes. */
+    public static final byte SYNTH_SLAM = 102;
+    /** A blast leaves a palm at (x,y,z) at (a,b,c) blocks a tick. id = bolt * 16 + colour, time = how long it can fly. */
+    public static final byte SYNTH_BOLT = 103;
+    /** Bolt id / 16 bursts at (x,y,z), a across. id = bolt * 16 + colour. */
+    public static final byte SYNTH_BURST = 104;
+    /** Synthezoid id tears off from (x,y,z) along (a,b,c): rings of shocked air. */
+    public static final byte SYNTH_BOOM = 105;
+    /** Synthezoid id makes itself dense: the air round it ripples and sinks, a across. */
+    public static final byte SYNTH_DENSITY = 106;
+    /** Synthezoid id puts on (a = 1) or drops (0) its human projection: a scan of light over it, from (x,y,z). */
+    public static final byte SYNTH_PROJECT = 107;
+    /** Synthezoid id holds entity (int) a in its stone's power (b = the stone's ordinal) for up to time ticks; (x,y,z) where. */
+    public static final byte SYNTH_GRIP = 108;
+    /** Synthezoid id lets go of the Power Stone at (x,y,z): a sphere of it, a across. */
+    public static final byte SYNTH_NOVA = 109;
+    /** A Space Stone portal opens at (x,y,z), facing along (a,b,c), for time ticks. id = the synthezoid. */
+    public static final byte SYNTH_PORTAL = 110;
+    /** On SYNTH_BEAM's time: the beam is the Power Stone's, unstable. */
+    public static final int UNSTABLE = 1 << 12;
+
     public byte type;
     public double x, y, z;
     public double a, b, c;

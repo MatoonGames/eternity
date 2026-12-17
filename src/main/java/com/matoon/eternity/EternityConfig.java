@@ -16,7 +16,10 @@ public class EternityConfig {
             "breaking his world, a doorway opening, the board, the barrow and the garden built and taken down."})
     public static boolean destroyBlocks = true;
 
-    @Config.Comment("How Eternity moves through the worlds.")
+    @Config.Comment("Whether the Relic Tracker points at anything. Off, its needle just spins.")
+    public static boolean relicTracker = true;
+
+    @Config.Comment("Eternity himself, and how he moves through the worlds.")
     public static Roaming roaming = new Roaming();
 
     @Config.Comment("Encounter balance.")
@@ -62,13 +65,49 @@ public class EternityConfig {
     @Config.Comment("The story: the oath under the mound, and Odin's vault after it.")
     public static Story story = new Story();
 
-    @Config.Comment("Client-side presentation. Each player can change these.")
+    @Config.Comment({"Client-side presentation. Each player can change these, and keeps their own on a server. Every other section",
+            "is the server's to decide: on a server, its settings stand in for yours while you play there."})
     public static Client client = new Client();
 
     @Config.Comment({"The Infinity Stones' extra powers and fixes: the full gauntlet's power-up, the snap's flash,",
             "the Time Stone's control of time and the Mind Stone's control of minds.",
             "All of it stands aside while Beyonder (HeroSMP) is installed, which brings its own."})
     public static StonesSettings stones = new StonesSettings();
+
+    @Config.Comment({"Synthezoids: the neural transfer device and its Mind Chips, the Regeneration Cradle, and the bodies it",
+            "builds (Vision, White Vision, Ultron)."})
+    public static Synthezoids synthezoids = new Synthezoids();
+
+    public static class Synthezoids {
+        @Config.Comment({"Master switch. When false no mind can be copied onto a chip, the Regeneration Cradle won't build,",
+                "and synthezoid bodies and the Synth Glasses have no powers."})
+        public boolean enabled = true;
+
+        @Config.Comment("Seconds the neural transfer device takes to copy a mind onto a circuit.")
+        @Config.RangeInt(min = 1, max = 600)
+        public int uploadSeconds = 10;
+
+        @Config.Comment("Seconds the Regeneration Cradle takes to build a synthezoid.")
+        @Config.RangeInt(min = 5, max = 3600)
+        public int buildSeconds = 90;
+
+        @Config.Comment("Vibranium ingots every synthezoid body takes.")
+        @Config.RangeInt(min = 1, max = 64)
+        public int vibraniumCost = 12;
+
+        @Config.Comment({"A synthezoid's health. Vibranium: common weapons ring off it (see entity.SynthArmor), so this is what", "Uru, the stones and the mod's own creatures have to get through."})
+        @Config.RangeDouble(min = 1.0D, max = 1024.0D)
+        public double health = 200.0D;
+
+        @Config.Comment({"Scales everything a synthezoid does to whoever it fights. Its blows take shares of a player's maximum",
+                "health (a phase strike's backhand 16%, the combo up to 18% a blow, the density drop up to 30%); other",
+                "creatures take the same shares of fifty."})
+        @Config.RangeDouble(min = 0, max = 10)
+        public double damageScale = 1.0D;
+
+        @Config.Comment("Dying while a synthezoid holds your Mind Chip wakes you in it, wherever it is loaded.")
+        public boolean wakeInSynthezoid = true;
+    }
 
     public static class StonesSettings {
         @Config.Comment({"Slotting the sixth stone plays the power-up: a sound, a screen overlay, and twenty seconds",
@@ -108,11 +147,36 @@ public class EternityConfig {
 
         @Config.Comment("Whether deep burns weaken, slow and finally cripple the player, taking a share of their health.")
         public boolean scarsCripple = true;
+
+        @Config.Comment("Whether snapping burns the arm at all. Off, no snap leaves a scar.")
+        public boolean scars = true;
+
+        @Config.Comment("Whether each snap wears the gauntlet down until its metal fails.")
+        public boolean gauntletWear = true;
+
+        @Config.Comment("Whether the Time Stone can slow, speed and reset time.")
+        public boolean timeStone = true;
+
+        @Config.Comment("Whether the Mind Stone can take control of minds.")
+        public boolean mindControl = true;
     }
 
     public static class Vault {
         @Config.Comment("Dimension id of Odin's Vault. Change it if another mod uses it.")
         public int dimension = -1934;
+
+        @Config.Comment("Whether the Destroyer stands in its niche and wakes. Off, the niche is empty; one already awake fights on.")
+        public boolean destroyer = true;
+
+        @Config.Comment("Whether Einherjar guards are posted on the vault's steps.")
+        public boolean einherjar = true;
+
+        @Config.Comment("Whether the fallen Destroyer can be claimed and climbed into as the Destroyer Armor.")
+        public boolean destroyerArmor = true;
+
+        @Config.Comment({"Whether the Casket can let the whole Fimbulwinter out at once. Off, it still breathes frost when held open.",
+                "What the winter does to the land is casketChangesTerrain."})
+        public boolean fimbulwinter = true;
 
         @Config.Comment("Seconds after someone enters the vault before the Destroyer wakes.")
         @Config.RangeInt(min = 0, max = 3600)
@@ -266,7 +330,8 @@ public class EternityConfig {
     }
 
     public static class Story {
-        @Config.Comment({"Master switch. When false the oath's ward never fails, nothing leaks, nobody is waiting for you,",
+        @Config.Comment({"Master switch for the story. When false the oath's ward never fails (or, already broken, stops leaking),",
+                "nobody is waiting for you, Adam Warlock and the Magus don't come for anyone, the Sovereign is only a place,",
                 "and the vault keeps its Tesseract. Operators can still drive the story with /eternity story."})
         public boolean enabled = true;
 
@@ -590,7 +655,9 @@ public class EternityConfig {
     }
 
     public static class Roaming {
-        @Config.Comment("Master switch. When false Eternity stops moving and never appears.")
+        @Config.Comment({"Master switch for Eternity. When false he never appears: no rifts, no omens, no coming for whoever holds",
+                "all six stones, and the story never calls him. One already here vanishes. An end of the world already under way",
+                "runs its course (see apocalypse.worldCanEnd)."})
         public boolean enabled = true;
 
         @Config.Comment("Shortest time, in minutes, between two of Eternity's rifts.")
@@ -663,6 +730,9 @@ public class EternityConfig {
         @Config.RangeDouble(min = 0, max = 2)
         public double presenceStrength = 1.0;
 
+        @Config.Comment("The mod's fight music: Eternity's, the Tribunal's, the Grandmaster's table, the Magus. Off, none of it plays.")
+        public boolean fightMusic = true;
+
         @Config.Comment("Camera shake during encounters and the finale.")
         public boolean screenShake = true;
 
@@ -682,6 +752,10 @@ public class EternityConfig {
         @Config.Comment({"Shows your true health and maximum in the bottom left of the screen. With more than ten hearts' worth,",
                 "the hearts above the hotbar always stay one row, showing how full you are, however much health you have."})
         public boolean healthCounter = true;
+
+        @Config.Comment({"Eternity's ambience: the drone, wind and whispers while he is near, the hum of the Nexus and the Star Chamber,",
+                "and the vault settling in the dark. Its volume follows the Ambient/Environment slider in Music & Sounds."})
+        public boolean ambientSounds = true;
     }
 
     @Mod.EventBusSubscriber(modid = Eternity.MODID)
@@ -689,7 +763,7 @@ public class EternityConfig {
         @SubscribeEvent
         public static void onConfigChanged(ConfigChangedEvent.OnConfigChangedEvent event) {
             if (event.getModID().equals(Eternity.MODID)) {
-                ConfigManager.sync(Eternity.MODID, Config.Type.INSTANCE);
+                ConfigSync.synced(() -> ConfigManager.sync(Eternity.MODID, Config.Type.INSTANCE));
             }
         }
     }

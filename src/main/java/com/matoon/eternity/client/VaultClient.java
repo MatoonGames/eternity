@@ -240,7 +240,7 @@ public final class VaultClient {
         drift();
         embers();
         // Somewhere in the dark, the vault settles.
-        if (--nextGroan <= 0) {
+        if (--nextGroan <= 0 && EternityConfig.client.ambientSounds) {
             nextGroan = 500 + rand.nextInt(900);
             Vec3d p = mc.player.getPositionVector().add(rand.nextGaussian() * 20D, 6D, rand.nextGaussian() * 20D);
             mc.world.playSound(p.x, p.y, p.z, SoundEvents.AMBIENT_CAVE, SoundCategory.AMBIENT, 0.6F, 0.5F + rand.nextFloat() * 0.2F, false);

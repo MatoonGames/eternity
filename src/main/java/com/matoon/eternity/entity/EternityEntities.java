@@ -112,5 +112,11 @@ public final class EternityEntities {
                 .name(Eternity.MODID + ".odin")
                 .tracker(192, 1, true)
                 .build());
+        event.getRegistry().register(EntityEntryBuilder.create()
+                .entity(EntitySynthezoid.class)
+                .id(new ResourceLocation(Eternity.MODID, "synthezoid"), 16)
+                .name(Eternity.MODID + ".synthezoid")
+                .tracker(128, 1, true)
+                .build());
     }
 }

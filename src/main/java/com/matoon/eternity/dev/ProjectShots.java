@@ -90,6 +90,9 @@ import java.util.Random;
  * srv call SEL METHOD [ARGS]             call a method (or read/set a field) on the server copy of an entity
  * srv static a.b.Class.FIELD.method [ARGS]  the same on a static or singleton, on the server thread;
  *                                        ARGS: numbers, true/false, enum names, 'player', #id, strings
+ * slot I ITEM [COUNT]                   put an item in slot I of the menu the player has open (server side); slot button N presses its button N
+ * guiclick DX DY                         left-click the open screen DX DY GUI pixels from its middle
+ * synthpage PAGE                         the synthezoid power menu page shown next time it opens
  * creative [INDEX]                       the creative screen, at the Eternity tab (or tab INDEX), on its page of tabs
  * quit
  * </pre>
@@ -182,7 +185,7 @@ public final class ProjectShots {
             mc.displayGuiScreen(null);
         }
         if (locked && mc.world != null && mc.player != null && mc.currentScreen != null && !(mc.currentScreen instanceof GuiMainMenu)
-                && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiDestroyerArmor) && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiStoryChoice) && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiFellowship)) {
+                && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiDestroyerArmor) && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiStoryChoice) && !(mc.currentScreen instanceof com.matoon.eternity.client.gui.GuiFellowship) && !mc.currentScreen.getClass().getSimpleName().matches("GuiRegenerationCradle|GuiSynthTerminal|GuiSynthControl|SynthezoidTab|GuiGuide")) {
             // Dialogue screens and the like would block the view.
             log("closed screen " + mc.currentScreen.getClass().getSimpleName());
             mc.displayGuiScreen(null);
@@ -499,6 +502,74 @@ public final class ProjectShots {
                     mc.currentScreen.initGui();
                 }
                 return true;
+            case "slot": {
+                // Puts an item straight into a slot of the menu the player has open, on the server: slot <i> <item> [count].
+                if (mc.getIntegratedServer() == null) {
+                    return false;
+                }
+                mc.getIntegratedServer().addScheduledTask(() -> {
+                    EntityPlayerMP player = mc.getIntegratedServer().getPlayerList().getPlayers().get(0);
+                    if ("button".equals(p[0])) {
+                        // slot button <id>: a menu button, as the client would send it.
+                        player.openContainer.enchantItem(player, Integer.parseInt(p[1]));
+                        return;
+                    }
+                    if ("inv".equals(p[1])) {
+                        // slot <i> inv <n>: the stack in their inventory slot n goes in, as it is.
+                        player.openContainer.getSlot(Integer.parseInt(p[0])).putStack(player.inventory.removeStackFromSlot(Integer.parseInt(p[2])));
+                        player.openContainer.detectAndSendChanges();
+                        return;
+                    }
+                    if ("hand".equals(p[1])) {
+                        // slot <i> hand: what the player holds goes in, as it is (a Mind Chip keeps its mind).
+                        player.openContainer.getSlot(Integer.parseInt(p[0])).putStack(player.getHeldItemMainhand().copy());
+                        player.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.item.ItemStack.EMPTY);
+                        player.openContainer.detectAndSendChanges();
+                        return;
+                    }
+                    net.minecraft.item.Item item = net.minecraft.item.Item.getByNameOrId(p[1]);
+                    int i = Integer.parseInt(p[0]);
+                    if (item == null || i >= player.openContainer.inventorySlots.size()) {
+                        log("slot: no item " + p[1] + " or no slot " + i);
+                        return;
+                    }
+                    player.openContainer.getSlot(i).putStack(new net.minecraft.item.ItemStack(item, p.length > 2 ? Integer.parseInt(p[2]) : 1));
+                    player.openContainer.detectAndSendChanges();
+                });
+                return true;
+            }
+            case "guiclick": {
+                // A left click on the open screen, in its own (scaled) pixels from its middle: guiclick <dx> <dy>.
+                if (mc.currentScreen == null) {
+                    log("guiclick: no screen");
+                    return true;
+                }
+                int gx = mc.currentScreen.width / 2 + Integer.parseInt(p[0]), gy = mc.currentScreen.height / 2 + Integer.parseInt(p[1]);
+                try {
+                    java.lang.reflect.Method click = net.minecraftforge.fml.relauncher.ReflectionHelper.findMethod(net.minecraft.client.gui.GuiScreen.class, "mouseClicked",
+                            "func_73864_a", int.class, int.class, int.class);
+                    java.lang.reflect.Method release = net.minecraftforge.fml.relauncher.ReflectionHelper.findMethod(net.minecraft.client.gui.GuiScreen.class, "mouseReleased",
+                            "func_146286_b", int.class, int.class, int.class);
+                    click.invoke(mc.currentScreen, gx, gy, 0);
+                    release.invoke(mc.currentScreen, gx, gy, 0);
+                    log("guiclick " + gx + "," + gy + " on " + mc.currentScreen.getClass().getSimpleName());
+                } catch (ReflectiveOperationException e) {
+                    log("guiclick: " + e);
+                }
+                return true;
+            }
+            case "synthpage":
+                // The synthezoid power menu's page: synthpage <STATUS|ABILITIES|POWER|IDENTITY>, kept for when it opens.
+                try {
+                    Class<?> tab = Class.forName("com.matoon.eternity.client.gui.SynthezoidTab");
+                    Class<?> page = Class.forName("com.matoon.eternity.client.gui.SynthezoidTab$Page");
+                    java.lang.reflect.Field f = tab.getDeclaredField("remembered");
+                    f.setAccessible(true);
+                    f.set(null, Enum.valueOf(page.asSubclass(Enum.class), p[0]));
+                } catch (ReflectiveOperationException e) {
+                    log("synthpage: " + e);
+                }
+                return true;
             case "armorslot": {
                 // Puts an item straight into a slot of the nearest Destroyer Armor: armorslot <slot> <item> [count].
                 if (mc.getIntegratedServer() == null) {
@@ -539,6 +610,15 @@ public final class ProjectShots {
                         if (hedge != null && hedge.getAbility(p[0]) != null) {
                             container = hedge;
                             ability = hedge.getAbility(p[0]);
+                        }
+                    }
+                    if (ability == null && com.matoon.eternity.ability.SynthAbilities.CONTEXT != null) {
+                        // Or one of the powers of a synthezoid they live in.
+                        lucraft.mods.lucraftcore.superpowers.abilities.supplier.AbilityContainer synth =
+                                lucraft.mods.lucraftcore.superpowers.abilities.Ability.getAbilityContainer(com.matoon.eternity.ability.SynthAbilities.CONTEXT, player);
+                        if (synth != null && synth.getAbility(p[0]) != null) {
+                            container = synth;
+                            ability = synth.getAbility(p[0]);
                         }
                     }
                     if (ability == null) {
@@ -781,7 +861,8 @@ public final class ProjectShots {
     public static void gui(GuiOpenEvent event) {
         if (active() && event.getGui() != null && event.getGui().getClass().getName().startsWith("com.matoon.eternity")
                 && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiDestroyerArmor) && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiStoryChoice)
-                && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiStoryJournal) && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiFellowship)) {
+                && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiStoryJournal) && !(event.getGui() instanceof com.matoon.eternity.client.gui.GuiFellowship)
+                && !event.getGui().getClass().getSimpleName().matches("GuiRegenerationCradle|GuiSynthTerminal|GuiSynthControl|SynthezoidTab|GuiGuide")) {
             log("blocked screen " + event.getGui().getClass().getSimpleName());
             event.setCanceled(true);
         }

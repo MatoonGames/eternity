@@ -80,6 +80,7 @@ public class Eternity {
         StoneAbilities.register();
         com.matoon.eternity.stones.Stones.register();
         com.matoon.eternity.ability.HedgeAbilities.register();
+        com.matoon.eternity.ability.SynthAbilities.register();
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new EternityGuis());
         StarChamber.register();
         Nexus.register();
@@ -88,6 +89,11 @@ public class Eternity {
         TamarataPlanet.register();
         com.matoon.eternity.compat.galacticraft.SovereignMoon.register();
         proxy.preInit();
+    }
+
+    @Mod.EventHandler
+    public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event) {
+        proxy.init();
     }
 
     @Mod.EventHandler
@@ -130,6 +136,7 @@ public class Eternity {
         com.matoon.eternity.world.Fimbulwinter.INSTANCE.reset();
         GrandmasterDirector.INSTANCE.reset();
         com.matoon.eternity.story.StoryDirector.INSTANCE.reset();
+        com.matoon.eternity.soul.MindUploads.reset();
         com.matoon.eternity.stones.InfinityPatches.reset();
         com.matoon.eternity.stones.mind.MindControlManager.reset();
         com.matoon.eternity.stones.SnapPowers.reset();

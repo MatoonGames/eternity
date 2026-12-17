@@ -99,6 +99,19 @@ public final class EternityDamage {
         return new EntityDamageSource("eternity.champion", champion).setDamageBypassesArmor();
     }
 
+    /** A synthezoid body run out of power. Nothing softens it. */
+    public static DamageSource synthPower(@Nullable Entity victim) {
+        return new DamageSource("eternity.synth_power").setDamageBypassesArmor().setDamageIsAbsolute();
+    }
+
+    /**
+     * A synthezoid's blows and blasts: a mob's attack, so armour still counts and its fights read as theirs in the
+     * death messages ("was slain by Vision").
+     */
+    public static DamageSource synthBlow(Entity synth) {
+        return new EntityDamageSource("mob", synth);
+    }
+
     /** The hands in the abyss beneath the Nexus. Nothing they take comes back. */
     public static DamageSource abyss() {
         return absolute("eternity.abyss", null);

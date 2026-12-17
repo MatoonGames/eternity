@@ -318,6 +318,19 @@ public final class WarlockClient {
         flashCold = true;
     }
 
+    /**
+     * Someone else's blow, felt as his are (the synthezoids', {@link SynthClient}): the view jolts, a cold flash, and on
+     * a big one the world streaks past.
+     */
+    public void jolt(float shakeBy, float flashBy, boolean big) {
+        shake = Math.max(shake, shakeBy);
+        tint(Math.max(flash, flashBy));
+        if (big) {
+            rush = 1F;
+            fovKick = Math.max(fovKick, 0.2F);
+        }
+    }
+
     // ------------------------------------------------------------------ ticking
 
     @SubscribeEvent

@@ -20,6 +20,8 @@ public class EntityLoopSound extends MovingSound {
     private float target;
     private float current;
     private boolean stopping;
+    /** Heard as the listener's own: no falloff, always where they hear from. */
+    private boolean own;
 
     public EntityLoopSound(SoundEvent event, SoundCategory category, Entity entity, float target, float fadeRate) {
         super(event, category);
@@ -36,6 +38,19 @@ public class EntityLoopSound extends MovingSound {
     public EntityLoopSound pitch(float pitch) {
         this.pitch = pitch;
         return this;
+    }
+
+    /** Heard as their own: from where they hear, not tracked through the world a tick behind them. */
+    public EntityLoopSound own() {
+        this.own = true;
+        this.attenuationType = ISound.AttenuationType.NONE;
+        follow();
+        return this;
+    }
+
+    /** Whether it has finished (faded out, or its entity gone). */
+    public boolean isStopped() {
+        return donePlaying;
     }
 
     public void setTarget(float target) {
@@ -63,6 +78,16 @@ public class EntityLoopSound extends MovingSound {
     }
 
     private void follow() {
+        if (own) {
+            // 1.12 has no listener-relative sounds: keep it on the listener (the camera entity's eye), where with no
+            // falloff it is heard centred, as their own.
+            Entity listener = net.minecraft.client.Minecraft.getMinecraft().getRenderViewEntity();
+            Entity at = listener != null ? listener : entity;
+            xPosF = (float) at.posX;
+            yPosF = (float) (at.posY + at.getEyeHeight());
+            zPosF = (float) at.posZ;
+            return;
+        }
         xPosF = (float) entity.posX;
         yPosF = (float) (entity.posY + entity.height * 0.6D);
         zPosF = (float) entity.posZ;

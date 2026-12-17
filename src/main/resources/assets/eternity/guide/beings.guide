@@ -1,0 +1,1029 @@
+=== page: nexus
+title: The Nexus of All Realities
+category: Places
+summary: The neon void where every universe touches every other, home of the In-Betweener, with a killing abyss at its floor.
+tags: nexus, dimension, abyss, vortex, hub, rift
+order: 10
+---
+The Nexus is a dimension of its own (id `-1932` by default) where fragments of other realities float in an endless neon void. You arrive on a **hub island**, you leave through the **vortex** standing on it, and you must never touch the **abyss** at the bottom. Somewhere out in the void, about 720 blocks from the hub, the [[inbetweener]] waits in his glass.
+
+# Getting there
+
+| Way in | How |
+| Rift Gate | An Eternity power, once he is held in an Astral Regulator ([[regulator]]). It opens a destination screen: type dimension `-1932` and coordinates. 60 second cooldown, which only starts once a gate actually opens. |
+| Following Eternity | When [[eternity]] wanders into the Nexus, the rift he leaves stays open for a short while. Step in and you follow him. |
+| Command | Operators can send anyone straight to the hub. |
+
+@cmd /eternity nexus [player]
+
+You arrive at the hub, at roughly `0, 122, 14`. While you are anywhere else, the game quietly remembers where you stand every two seconds; the vortex uses that to send you home.
+
+# Leaving
+
+A tall vortex of every colour stands upright on the hub island (centred near `0, 127, 0`, radius 7). Walk into it and you are returned to the exact place you were before you entered the Nexus. If that place is unknown or its dimension no longer exists, you land at the overworld spawn.
+
+# What it is like
+
+- **Layers of drift.** Islands, mushroom groves, giant eyeballs, geodesic spheres, looping orange tubes, crystal clusters and spires are laid out on a fixed grid, five layers deep. The Nexus is the same every visit.
+- **Things that move.** Floating eye clusters follow you; colossal green tentacles sway out of the depths; comic-book panels hang in the air as windows onto other worlds.
+- **Light gravity.** Falls deal only **30%** of their normal damage here.
+- **The warp.** The horizon leans gently and your view slowly breathes. Turn the client option `client.nexusWarp` off, or `client.reduceFlashing` on, to hold the view still.
+- **The grey.** The closer you get to the In-Betweener's junction, the more colour flakes off the world, until everything within about 40 blocks of it is flat grey. See [[nexus.epicentre]].
+
++++ What drifted in (full description)
+Islands float on nothing, no two alike: round masses or sprawling multi-lobed shapes, flat or rolling, hanging beneath in bowls or jagged points. They are grassed in swamp green, pink bloom or dark mire, banded underneath in violet, dusk blue or ember orange, with bouncy slime pools in their hollows and roots trailing beneath. Some carry groves of magenta mushrooms taller than towers. Between them hang house-sized eyeballs, bored-through magenta orbs, geodesic spheres, upright loops of orange tube, pink crystal clusters, little banded planets, and twisting spires climbing a hundred blocks or more out of the abyss.
+
+The sky is a drifting neon dome with nebula arms at the zenith, a vast geodesic moon, banded planets (one ringed) and orange tubes looping through the heavens.
++++
+
+# The abyss
+
+!> The floor of the Nexus (around **Y 6**) is certain death. Nothing saves you: not armour, not a Totem of Undying, not creative mode, not an Astral Regulator.
+
+Over the dark floor drift crimson haze and opening red eyes, and from it reach countless gaunt hands. Come close and you hear it screaming; the nearest hands strain toward you.
+
+1. Touch the surface and you are caught like quicksand: you cannot walk, jump or fly.
+2. Five hands rise around you and close over you, dragging you under over roughly **seven seconds** (never more than twenty).
+3. Your view shakes, narrows, tears into static, drains of colour and goes out square by square.
+4. You die. Everything you carried is lost, except the indestructible items (the Infinity Stones and the Astral Regulator), which reappear on the hub island.
+
+- Mobs sink exactly the same way. Bosses do not.
+- Dropped items, experience orbs, projectiles and falling blocks that reach the abyss are simply gone.
+- Spectators are left alone.
+- A Destroyer Armor ([[destroyer_armor]]) sinks like anything alive, taking its pilot with it.
+- With `client.reduceFlashing` on, the shaking stops and the corruption changes slowly.
+
+?> Light gravity makes a fall from the islands slow. If you slip, you usually have time to pearl, fly or Rift Step back up before you reach the floor.
+
+# Config
+
+| Key | Default | What it does |
+| `nexus.dimension` | `-1932` | Dimension id of the Nexus. Change it if another mod uses it. |
+| `client.nexusWarp` | `true` | The leaning horizon and breathing view. |
+| `client.reduceFlashing` | `false` | Also stills the view and calms the abyss effects. |
+
+@see nexus.epicentre, inbetweener, order_chaos, regulator, eternity, config
+
+=== page: nexus.epicentre
+title: The Epicentre of Neutrality
+category: Places
+summary: The grey heart of the Nexus around the In-Betweener's glass, where nothing falls, nothing changes and nobody heals.
+tags: junction, grey, neutral, epicentre, disc
+order: 11
+---
+The junction where Master Order's and Lord Chaos's powers cancel out lies at **512, 120, -512** in the Nexus, about 720 blocks from the hub. Within **48 blocks** of it you are in the epicentre: you float instead of falling, every status effect is frozen, and **you cannot heal**.
+
+# Finding it
+
+- A pale grey seam hangs in the sky over the spot, the one colourless thing in the Nexus. Two great bands of light stream toward it from opposite horizons, Order's gold and Chaos's pale blue, greying to nothing above the glass.
+- A Stone Finder points at the Soul Gem on the In-Betweener's brow (while it is there).
+- As you approach, colour flakes off the islands block by block, fewer things have drifted in, nothing lives there, the voices, hum and music stop, and the sky and fog go grey.
+- At the centre, grey cubes hang in a perfect lattice around a grey disc (22 blocks across in radius). Four lines of grey stepping stones lead to it, one from the hub's side. The In-Betweener's bubble of glass hangs above the disc.
+
+# The rules of the epicentre
+
+| Effect | Detail |
+| No falling | Off the ground you hang in place. Jump to rise, sneak to sink. Fall distance never builds. |
+| No hunger change | Your food bar is frozen at whatever it was when you entered. |
+| Effects never wear off | Every timed potion effect is held at its remaining duration, good or bad. |
+| No burning, no drowning | Fire is put out and your air stays full. |
+| No healing | All healing is cancelled. Damage still lands, because it is done to you rather than a change in you. |
+| Near silence | No footsteps, block sounds or wind. Only the In-Betweener, his masters, and what they do. |
+
+The zone is a cylinder: 48 blocks out from the junction, and within 64 blocks above or below its height.
+
+!> Because nobody heals here, any fight with [[order_chaos]] is a war of attrition. Step outside the 48-block circle to recover, then come back.
+
+?> Frozen effects work in your favour too. Drink Regeneration or Strength just before you cross into the grey and they last as long as you stay. (Regeneration itself will not heal you inside, but Absorption hearts and Resistance hold.)
+
+@see nexus, inbetweener, inbetweener.game, order_chaos
+
+=== page: inbetweener
+title: The In-Betweener
+category: Cosmic Beings
+icon: infinity:soul_stone
+summary: An omnipotent prisoner in a glass bubble at the heart of the Nexus, who wears the Soul Stone and can only be beaten with words.
+tags: in-betweener, inbetweener, soul stone, soul gem, glass, nexus, dialogue
+order: 30
+model: eternity:inbetweener
+---
+The In-Betweener is a conversation, not a fight. He sits inside a bubble of glass at the junction of the Nexus ([[nexus.epicentre]]), omnipotent within it and utterly powerless outside it. He wears the **Soul Stone** on his brow, and your goal is to talk him into wanting out badly enough to break the glass with you, without ever stepping inside it yourself.
+
+| | |
+| Where | The Nexus, `512, 120, -512` |
+| Fights back? | Not outside his glass. Inside, he can do anything. |
+| Respawns? | Never. There is only one of him, and the glass is never remade. |
+| Holds | The one true Soul Stone ([[stones.soul]]), unless one already exists elsewhere |
+| Brings | [[order_chaos]], 60 seconds after his glass breaks |
+
+# Who he is
+
+Master Order and Lord Chaos made him to be the bridge between them. He grew greater than either, so they set him at the exact point where their powers cancel out: no opposites, no transitions, no dualities. To mock him they left him a bubble of glass made from that point, a nearly clear lens with Order's gold lattice on one side and Chaos's churning blue on the other. Inside it he is everything. Outside, the neutrality would strip him of everything he is. He has never been outside, and he does not know this.
+
+He is player-sized, bald, split down the middle (right side white, left side black, each boot the opposite colour of its leg), with a small orange gem burning on his brow. He talks like a smug, bored prisoner who thinks he is a god: short, dry and dismissive. He mentions once, in passing, that he is bigger than Eternity.
+
+# Meeting him
+
+- Walk within about 13 blocks of the middle of his glass and he speaks to you. He turns to watch anyone within 48 blocks.
+- Walk more than 30 blocks away and the conversation ends.
+- Your answers are chosen from the story choice screen. If you came with others, everyone near votes and the majority answer is spoken (ties go to whoever started the conversation). See [[fellowship]].
+- While he speaks, your view turns to face him. Nothing is narrated: whatever he does, you see him do it, from frost creeping over the glass to a crack appearing in front of you.
+
+# The short version
+
+1. **Never step into the glass.** Every lure he offers (lay your hand on the glass, reach through for the gem, look closely at a crack, keep him company, hide from his makers) is a trap.
+2. **Call his bluff.** Outside the glass he has no power at all. His threats never come true. Keep asking simple questions until he admits nothing passes the glass.
+3. **Make him hungry for the outside** while keeping his suspicion of you low.
+4. **When he asks you to step in and push from the centre, refuse.** He pushes from inside; you strike from outside.
+5. **Break the glass** with heavy blows, then take the gem or draw him into an Astral Regulator.
+6. **Get clear or answer for it.** His makers arrive 60 seconds later.
+
+The details, numbers and every ending are on [[inbetweener.game]] and [[inbetweener.endings]].
+
+# Operator commands
+
+@cmd /eternity inbetweener status
+@cmd /eternity inbetweener visit [player]
+@cmd /eternity inbetweener wrath
+@cmd /eternity inbetweener masters [player]
+@cmd /eternity inbetweener revive
+@cmd /eternity inbetweener reset
+
+| Command | Effect |
+| `status` | Where he is (glass, fallen, drifting, or in a Regulator), who is with him, where the Soul Gem is, the wrath countdown, who is in Regulators, and how many visitors he remembers or refuses. |
+| `visit [player]` | Sends a player to the edge of the grey. |
+| `wrath` | Order and Chaos arrive now. Only works once his glass is broken. |
+| `masters [player]` | Order and Chaos turn on a player who is already in the Nexus. |
+| `revive` | Puts him back in his glass, colour and all. He still remembers everyone. |
+| `reset` | Glass whole, everyone released from Regulators, gem back (unless a Soul Stone exists elsewhere), memories wiped. |
+
+# Config
+
+| Key | Default | What it does |
+| `inbetweener.enabled` | `true` | When false he is not there at all. |
+| `inbetweener.holdsSoulStone` | `true` | Whether the Soul Stone is set in his brow. |
+| `inbetweener.castOutMinutes` | `5` | Minutes he keeps his back turned after you offend him or he sees through you. |
+| `inbetweener.shatterBlow` | `12.0` | The weakest blow the glass notices. |
+| `inbetweener.shatterStrength` | `300.0` | Total damage needed to break the glass. |
+| `inbetweener.wrathSeconds` | `60` | Seconds after the glass breaks before Order and Chaos arrive. |
+| `inbetweener.wrathRadius` | `64` | How far from the junction you must be when they arrive to escape. |
+| `inbetweener.mastersHealth` | `1500.0` | Health of Order and of Chaos. |
+| `inbetweener.mastersMaxHitFraction` | `0.02` | Most of their health one blow can take. |
+
+@see inbetweener.game, inbetweener.endings, order_chaos, nexus.epicentre, stones.soul, regulator
+
+=== page: inbetweener.game
+title: The In-Betweener: the Game
+category: Cosmic Beings
+summary: How the conversation with the In-Betweener really works: his hidden moods, his lures, his bluffs, the turn, and breaking the glass.
+tags: in-betweener, ego, hunger, suspicion, lure, bluff, shatter, glass
+order: 31
+model: eternity:inbetweener
+---
+Nothing on screen ever tells you an answer was wise. Behind his words the In-Betweener keeps five hidden counts, and every answer you give moves them. You win by raising his **hunger** for the outside while keeping his **suspicion** low, and without letting him **draw** you into the glass.
+
+# What he keeps count of
+
+| Count | Raised by | What happens when it is high |
+| **Ego** (starts at 3) | Flattery | Starves his hunger: a flattered god has no reason to leave. Needed for the Pride Trap. |
+| **Hunger** | Exposing what he lacks; telling him about the outside | At **6 or more** (with suspicion **3 or less**) he raises leaving himself. |
+| **Suspicion** | Eagerness, contradictions, showing your hand | At **6** he sees through you and stops playing. |
+| **Drawn** | Taking his lures, stepping toward the glass | At **3** you are inside the glass. See [[inbetweener.endings]]. |
+| **Nerves** | Rapping on the glass, pestering, staring | He blusters and rants. Nothing happens. |
+
+- Insults starve his ego until he turns his back on you.
+- He remembers what you have shown him. Say you came for the gem and later claim you did not, and he notices.
+- After **16 moves** without getting anywhere, he calls the game a draw.
+
+# His lures
+
+Every move he makes is meant to bring you in, chosen to suit what he has seen of you. He may offer to show you your whole life if you lay a hand on the glass; hold the Soul Gem against glass gone thin and invite you to reach through; point out a crack and ask you to look closely; admit, quietly, that he is lonely; or warn that his makers are coming and the only safe place is in there with him.
+
+!> Every lure counts toward drawing you in. Three, and you are inside his glass.
+
+# His bluff
+
+He has no power outside his glass and will never admit it. He threatens constantly: he could unmake you with a thought, fold you into a point, turn your blood to light. Nothing ever happens. The worst he can actually do is turn his back and refuse to speak for `inbetweener.castOutMinutes` (5) minutes. He cannot make you leave, and you can keep annoying him: rap on the glass, keep talking while he sulks, sit and stare at the back of his head.
+
+?> Call the bluff with simple questions. If he can reach you, why hasn't he? If he sees everything, why does he need you closer? Could he stop a stone thrown at his glass? Has anything he willed ever passed through it? Corner him and he finally says it: nothing passes the glass. He still believes it is the glass, not his nature, that stops him. That belief is what makes him want out.
+
+# The turn
+
+Once his hunger is high enough and his suspicion low enough, he brings up leaving, as if idly, and names his condition: step through the outer glass and push with him from the centre. This is his last lure.
+
+The right answer is to refuse and offer the other way: **he pushes from inside, you strike from outside**, and you never set foot in the glass.
+
++++ The second road: the Pride Trap
+Tell him the truth about the outside, then dare him to prove you wrong. It only works while his **ego is 4 or more** and his **suspicion is 3 or less**. Otherwise he has watched that gambit for ten thousand years.
++++
+
+# Breaking the glass
+
+When he presses from within, face the glass and swing hard.
+
+| Rule | Value |
+| Weakest blow that counts | `inbetweener.shatterBlow`: **12** |
+| Total needed | `inbetweener.shatterStrength`: **300** |
+| Time allowed | **40 seconds**. Stop and the glass closes up again. |
+| Doubled by | A charged Astral Regulator or the Power Stone in your inventory |
+
+A blow is measured as it would land: the weapon in your hand, its enchantments, how fully the swing was charged, and a critical if you come down on it. Anything under 12 glances off without even being noticed. Fail, and he is unimpressed.
+
+?> At default settings that is about 25 blows of 12, or far fewer with a strong charged weapon and crits. Bring your best sword fully enchanted, and jump-crit every swing.
+
+# After the glass breaks
+
+The glass bursts into shards. He hangs in the air laughing, walks down out of it, crosses where the glass was, and falls. The black and the white drain out of him into the grey. Even then he calls it a temporary asymmetry and orders you to lift him. You can now:
+
+- **Take the gem** from his brow: it is the one true Soul Stone, claimed by you.
+- **Draw him into a charged Astral Regulator** (the gem falls free into your hand). He never comes back, and grants the Regulator his powers: see [[inbetweener.endings]].
+
+!> A 60-second clock starts the moment the glass breaks. Be more than 64 blocks from the junction when it runs out, or face [[order_chaos]].
+
+@see inbetweener, inbetweener.endings, order_chaos, nexus.epicentre, regulator
+
+=== page: inbetweener.endings
+title: The In-Betweener: Endings and Rewards
+category: Cosmic Beings
+summary: Every way an audience with the In-Betweener can end, what each gives or costs you, and how he greets you afterwards.
+tags: in-betweener, endings, wager, paradox, boon, curse, theft, drawn in
+order: 32
+model: eternity:inbetweener
+---
+There are seven ways out of the In-Betweener's game. Two of them win you the Soul Stone, one gives you a large boon, and one always kills you.
+
+# The endings
+
+| Outcome | How it happens | Result |
+| **The Theft** | Win the game, break the glass with him, and take the gem while he lies helpless. | The Soul Stone. His makers come. |
+| **The Pride Trap** | Tell him what waits outside, then dare him to step out and prove you wrong, while his ego is high (4+) and his suspicion low (3 or less). | He steps out on his own. The glass breaks. |
+| **The Wager** | Ask for the gem. He refuses but offers three paradoxes instead. | Win: a boon. Lose: you owe him a step into his glass. |
+| **Doubt** | Tell him what waits outside, then point out that if he were truly everything he would not need to leave. | He falls quiet and concludes. No gem. |
+| **Seen through** | Let your suspicion reach 6. | He declares the game over and turns his back for 5 minutes. He trusts you a little less next time. |
+| **Drawn in** | Take one lure too many (3). | Cursed, or killed. See below. |
+| **The Regulator** | He has fallen outside his glass, or drifts in the Nexus afterwards; raise a charged Astral Regulator. | He is inside it forever. The gem falls into your hand. |
+
++++ The Wager in detail
+Answer all three paradoxes the way he would, and he pours a boon out of his lens into you:
+
+| Boon | Amount |
+| Experience | **+30 levels** |
+| Health | Fully healed |
+| Strength II | 20 minutes |
+| Resistance II | 20 minutes |
+| Regeneration II | 1 minute |
+| Absorption IV | 2 minutes |
+
+Lose one, and the stake is that you walk into his glass of your own free will. He cannot make you, so you choose whether to honour it. Refuse to pay, and all he can do is rage and turn his back.
++++
+
++++ Drawn in (what happens inside the glass)
+Inside, he reads what you are.
+
+- **Only curious:** you are sent away weaker, slower and duller. Weakness II, Slowness I and Mining Fatigue II for **20 minutes**, and you lose **10 levels** (or all you have, if fewer).
+- **A thief, or too eager to help:** he shows you what everything is. Life and death trade places in your body, up and down trade places in the world, copies of him are everywhere, time stops for you and not for him, and finally a touch on the brow as the world splits into white and black. **You die. Every time.** Nothing saves you: not armour, not creative mode, not a totem, not a Regulator.
++++
+
+# His powers in your Regulator
+
+Drawing the In-Betweener into an Astral Regulator ([[regulator]]) grants three abilities:
+
+| Ability | What it does | Cooldown |
+| Inversion | You and whatever you look at trade places. | 5 s |
+| Equilibrium | The health of whatever you look at becomes the health it lacks. | 45 s |
+| Paradox | For everything around you, up and down trade places, and then trade back. | 30 s |
+
+!> His makers know when he is in a Regulator, and they are not pleased. See [[order_chaos]].
+
+# After the glass breaks
+
+He never respawns. When Order and Chaos arrive (or when the timer runs out, if both of them are already inside Regulators), they find nothing worth putting back in him and let him go. His empty grey body drifts away from the junction for about **a minute and a half** and comes to rest somewhere **320 to 720 blocks** out, turning slowly in the void. A faint grey glimmer marks it, visible from about 160 blocks. If nobody has taken the gem, you can still take it from his brow there, or draw him into a Regulator.
+
+# One Soul Stone
+
+The gem is the Soul Stone, and there is only one. If a Soul Stone already exists anywhere else in the world, or `inbetweener.holdsSoulStone` is off, his brow is empty and his story is different.
+
+# He remembers
+
+Come back and he greets you by how you left him:
+
+- **The thief:** with the eye he has kept fixed on you, and the bait of stepping closer.
+- **The one he killed:** as tediously circular.
+- **The doubter:** with the news that he has concluded, many times, that you were wrong.
+- **The one who walked in and out again:** with an invitation to do it again.
+- **The one who won the Wager:** with something close to attention.
+
+@see inbetweener, inbetweener.game, order_chaos, stones.soul, regulator
+
+=== page: order_chaos
+title: Master Order and Lord Chaos
+category: Cosmic Beings
+summary: The In-Betweener's makers, two vast heads who come to the junction when his glass breaks, talk first, and then fight everyone who stayed.
+tags: master order, lord chaos, order, chaos, boss, nexus, heads
+order: 35
+icon: minecraft:clock
+---
+Break the In-Betweener's glass and his makers feel it. Two vast heads rise at opposite edges of the sky and close in for `inbetweener.wrathSeconds` (**60 seconds**). Be more than **64 blocks** from the junction when they arrive and you have escaped. Stay, and they talk to you, then fight everyone near.
+
+| | Master Order | Lord Chaos |
+| Look | A bald, brown, furious face in a halo of golden fire | A lumpen violet mass in pale blue; eyes and mouth open onto deep space |
+| Voice | Gold text, rigid and absolute, capitals when angered | Pale blue text, gleeful, finishes his brother's sentences |
+| Health | 1,500 (`inbetweener.mastersHealth`) | 1,500 |
+| Most per blow | 2% of health: 30 (`inbetweener.mastersMaxHitFraction`) | 2% |
+| Attack style | Laws: lines, grids and bans | Whims: dice, a mouth, chaos |
+
+They are the heart of [[eternity]]: less than he is, and not so absolute. Neither can die.
+
+# Escaping
+
+- When they arrive, anyone farther than `inbetweener.wrathRadius` (64) blocks from the junction has escaped. They let the In-Betweener's body drift off and promise everyone in the Nexus they will see you again.
+- Once a fight has started, flee more than **120 blocks** from the junction, or die, and they let you go.
+
+# Answering to them
+
+Anyone still near must answer first. They speak to the thief if the thief stayed, otherwise to whoever is nearest. What you say shapes the fight:
+
+| What you do | Effect on the fight |
+| Anger them | They hit **25% harder**. |
+| Delight Chaos | He plays with you between blows. |
+| Hand back the gem | Each of them loses **a quarter** of their strength (starts at 75%). |
+| Show them Eternity caged in a charged Regulator | Every blow you strike with that Regulator lands **twice over**. |
+| You drew the In-Betweener into a Regulator | They know. |
+
+Walking away does not end the conversation; it ends the talking. If nobody answers within two minutes, they fight anyway.
+
+# The fight
+
+They fight everyone near the junction, each with a boss bar. Every attack takes a **share of your maximum health, through any armour**, and every one can be seen coming. Creative mode does not protect you; spectators are ignored.
+
+!> You cannot heal at the epicentre (48 blocks). Step out to recover, then come back. See [[nexus.epicentre]].
+
+The full attack list with numbers is on [[order_chaos.attacks]].
+
+# Beating them
+
+- **Beaten**, each lies **dazed for 12 seconds**. Raise a charged Astral Regulator at it then and it is drawn in, never to come again. Otherwise it withdraws.
+- Either way, the other fights on **enraged**: 30% harder and faster.
+- Drive both off, or draw both in, and everyone is told.
+- With **both** inside Regulators, nobody is left to come for the In-Betweener at all: break his glass and his body simply drifts off when the time runs out.
+
+# They know the Regulator
+
+The first time each of them sees an Astral Regulator in your hand, they say so, and what they say depends on what is already inside it: Eternity, the Living Tribunal, the In-Betweener, or one of them. While you carry one they circle wider. Raising it at one still standing takes nothing, but the head flinches back and tells you to put it down. Lying beaten, they see it coming and plead, or threaten.
+
+# Their powers in your Regulator
+
+| Master Order | Cooldown | Lord Chaos | Cooldown |
+| Decree: a line of judgement from your eyes | 6 s | The Dice: roll two dice of deep space and live with the result | 10 s |
+| Edict: everything near where you look cannot move, strike or choose | 20 s | The Maw: inhale the world; whatever reaches you is bitten | 15 s |
+| Tessellation: a grid of golden tiles erupts | 15 s | Wanderers: little rifts set loose, wandering at random | 18 s |
+| Alignment: everything is drawn to a golden line, then judged | 18 s | Disarray: everything near forgets whose side it is on | 30 s |
+
+@see order_chaos.attacks, inbetweener, inbetweener.endings, nexus.epicentre, regulator, eternity
+
+=== page: order_chaos.attacks
+title: Order and Chaos: Attacks
+category: Cosmic Beings
+summary: Every attack Master Order and Lord Chaos use, with the share of your health each takes and how to avoid it.
+tags: decree, edict, tessellation, alignment, dice, maw, wanderers, masks, crossing
+order: 36
+icon: minecraft:dragon_breath
+---
+All damage below is a **share of your maximum health**, through armour. Multiply by **1.25** if you angered them in conversation, and by **1.3** for one fighting on enraged after the other fell. They never repeat the same attack twice in a row.
+
+# Master Order
+
++++ Decree
+A burning line from his eyes. Its end lands a few blocks from you and crawls across the floor after you (faster when enraged). Anyone within about 2 blocks of the end takes **7% every quarter second**. Lasts 3.5 seconds.
+
+?> Keep moving in one direction. The beam's end chases at a fixed speed you can outrun.
++++
+
++++ Edict
+A law for everyone at the junction, written across the sky in gold for 5.5 seconds: **STAND STILL**, **DO NOT STRIKE**, or **LOOK UPON ME**. After a moment's grace to read it, the law holds. Break it and a bolt of punishment falls on you for **12%**.
+
+- Under DO NOT STRIKE, any blow you land on either of them is cancelled and punished.
++++
+
++++ Tessellation
+The floor divides into a grid of golden tiles in a pattern symmetrical both ways. The lit tiles erupt, then every other tile. Each eruption you stand in costs **18%**.
+
+?> Stand on an unlit tile for the first eruption, then step onto a tile that just erupted.
++++
+
++++ Alignment
+A golden line across the floor through you. Everything is drawn toward it, then judgement runs its length for **26%** to anyone on it. Fight the pull sideways.
++++
+
+# Lord Chaos
+
++++ The Dice
+Two vast dice of deep space tumble down, and whatever they show happens:
+
+| Roll | Result |
+| 2 | "Snake eyes!" A burst under everyone's feet: **30%** and a lift, after a short delay |
+| 3-4 | "Stars!" Ten falling stars around players, **15%** each |
+| 5-6 | "Shuffle!" Everyone is flung across the disc with their hotbar scrambled |
+| 7 | "Oops." He heals everyone by **25%** of max health |
+| 8-9 | "Up you go!" Everyone flung skyward for **12%**, then a burst where they are for **15%** |
+| 10-11 | He hurts himself laughing: loses **6%** of his own integrity |
+| 12 | "Double sixes!" Two bonus attacks in quick succession |
++++
+
++++ The Maw
+He inhales for about three seconds, dragging everything within 30 blocks toward his mouth. Whatever reaches it is bitten for **25%** and spat back out. Sprint away from him.
++++
+
++++ Wanderers
+Five little rifts of deep space set loose on the floor, wandering at random and leaping without warning. Touching one costs **10%**. They last about seven seconds.
++++
+
++++ Masks
+He hides among copies of himself, with no boss bar to tell them apart. Strike a mask and it bursts in your face for **15%** to everyone within 4.5 blocks. Strike him and the masks fall away. While hidden, he strikes for **10%**.
++++
+
+# Together
+
++++ The Crossing
+When either of them is below **half** health, Order may call his brother (35% chance each time he picks an attack). Order's gold and Chaos's deep space cross on you, and the crossing hunts you across the floor, **12%** per hit. Lasts four seconds.
++++
+
+@see order_chaos, inbetweener, nexus.epicentre
+
+=== page: warlock
+title: Adam Warlock
+category: Cosmic Beings
+summary: The Sovereign's golden, perfect, flying rival who wants the stones for himself; he cannot be killed, only driven off.
+tags: adam warlock, warlock, sovereign, cocoon, boss, flying
+order: 10
+model: eternity:adam_warlock
+---
+Adam Warlock is a fast, flying duelist who wants the Infinity Stones for himself. Every blow he lands takes a share of your maximum health through armour, but he **cannot touch creative mode**. He cannot be killed either: wear down his **600 health** and he swears it is not over and leaves.
+
+| | |
+| Health | 600 (`warlock.health`) |
+| Most per blow | 4% of health: 24 (`warlock.maxHitFraction`). Half again (6%) while he lands from a dive or reels from a broken cocoon. |
+| Damage | Shares of your max health, through armour (`warlock.damageScale`) |
+| Creative mode | Immune to him |
+| Defeat | He leaves. He cannot die here. |
+
+# Who he is
+
+Grown in a cocoon by the Sovereign to be perfect, and sure that he is. A man a little taller than you in crimson armour with a gold chevron down the chest, slicked-back golden hair, blue eyes, an amber gem on his brow and a gold-lined crimson cape that streams with every move. As his power rises his skin turns burnished gold, his eyes and armour seams light from within, and a corona of golden fire stands out behind him. In flight he leans head first, banks through turns, and leaves trails of fire and golden afterimages.
+
+# Where you meet him
+
+- He comes up the steps of Odin's vault in the story's second chapter ([[story.ch2]], [[vault]]).
+- Afterwards he comes for anyone who broke a promise to him.
+- Operators can call him at any time.
+
+||He also plays against you at the Grandmaster's board, and later can be found at the Sovereign station.|| See [[grandmaster]] and [[story.sovereign]].
+
+# His moves
+
+| Move | What happens | Damage |
+| **Fly-by** | Coils in the air, fist drawn back, then breaks the sound barrier and comes through you fist first. Banks round and comes again. | **30%** per hit; 2 passes (3 evolved) |
+| **Combo** | In close: jab, cross, launching uppercut; if it lands he blinks above you and hammers you back down. | 7% + 9% + 14% + 20% (up to about half your health) |
+| **Quantum volley** | Bolts of quantum energy from alternating palms. | **9%** per bolt; 5 bolts (7 evolved) |
+| **Quantum beam** | Palms together around a growing sun (1.3 s charge), then a beam that tracks you for 2 seconds. | **4.5%** every 0.2 s in the beam |
+| **Meteor dive** | Climbs out of sight, a gold ring marks the ground, and he comes down fists first. | **10% to 32%**, more the closer to the centre |
+| **Cocoon** | Badly hurt, he wraps himself in gold. | None, but see below |
+
++++ The cocoon
+Once per fight, when he drops below **35% health**, he wraps himself in a golden cocoon for about **9.5 seconds**. The cocoon takes your blows instead of him.
+
+- **Break it** by dealing `warlock.cocoonStrength` (**20%** of his max health, 120 by default) before it hatches, and he staggers out, reeling and open (takes 6% per blow).
+- **Fail**, and he comes out healed to `warlock.evolvedHealth` (**65%**) and **evolved**: brighter, faster (wind-ups shorten from 0.8 s to 0.55 s, shorter rests between moves) and **25% harder**.
+
+!> Save your heaviest damage for the cocoon. An evolved Warlock with 390 health back is a far longer fight.
++++
+
+# How to beat him
+
+- **Punish the dive.** After the meteor dive lands he is wide open for a moment and takes half again as much per blow.
+- **Watch the coil.** The fly-by is announced by a clear wind-up with his fist drawn back; sidestep at the last moment, then turn for the next pass.
+- **Don't stand in the beam.** It tracks you, but slowly. Strafe around him rather than running straight away.
+- **Break the cocoon.** See above.
+
++++ Story role (spoilers)
+After the Champion breaks Tamarata, Warlock can tear the Power Stone out of him and wear it. **Empowered** with the stone he fires 9 bolts per volley, makes up to 4 fly-by passes, attacks far more often, and every blow to him counts `warlock.stoneToughness` (3) times less with the per-blow cap halved, while his blows on you are `warlock.stoneDamage` (1.6) times heavier. In the Magus's last fight ([[magus]]) he can fight at your side, where he has no cocoon and can die (`magus.warlockCanDie`).
++++
+
+# Showcase
+
+`/eternity warlock showcase` brings him to show you everything he can do, one move after another, without hurting anyone.
+
+# Operator commands
+
+@cmd /eternity warlock status
+@cmd /eternity warlock summon [player]
+@cmd /eternity warlock showcase [player]
+@cmd /eternity warlock fight
+@cmd /eternity warlock calm
+@cmd /eternity warlock move <taunt|flyby|combo|volley|beam|dive|cocoon>
+@cmd /eternity warlock wound <percent>
+@cmd /eternity warlock dismiss
+
+| Command | Effect |
+| `status` | His state, dimension, position, health, and whether he is evolved, showing off or pulling his punches. |
+| `summon [player]` | He comes for a player (replacing any Warlock already present). |
+| `showcase [player]` | He shows off every move, harming no one. |
+| `fight` / `calm` | He stops holding back, or pulls his punches. |
+| `move <move>` | Makes him use that move next. |
+| `wound <percent>` | Takes that share of his max health (never below 2). |
+| `dismiss` | He leaves. |
+
+# Config
+
+| Key | Default | What it does |
+| `warlock.health` | `600.0` | Damage he takes before he is driven off. |
+| `warlock.maxHitFraction` | `0.04` | Most of his health one blow can take (x1.5 while open). |
+| `warlock.damageScale` | `1.0` | Scales everything he does to you. |
+| `warlock.cocoonStrength` | `0.2` | Damage the cocoon takes before it breaks, as a share of his max health. |
+| `warlock.evolvedHealth` | `0.65` | Health share he hatches from an unbroken cocoon with. |
+| `warlock.stoneToughness` | `3.0` | With the Power Stone, how many times less each blow counts. |
+| `warlock.stoneDamage` | `1.6` | With the Power Stone, how many times heavier his blows are. |
+
+@see grandmaster, champion, vault, story.ch2, story.sovereign, magus
+
+=== page: tamarata
+title: Tamarata
+category: Places
+icon: infinity:power_stone
+summary: The war-ruined desert planet out past Neptune where the Champion of the Universe holds his Colosseum; it can be broken for good.
+tags: tamarata, planet, galacticraft, rocket, colosseum, space
+order: 30
+---
+Tamarata is a desert planet added to Galacticraft's solar system, beyond Neptune. You need a **tier-3 rocket** (configurable) to get there. The air is breathable and the gravity is like home, until the [[champion]] breaks the planet. After that there is no air and no up or down, so bring oxygen gear and fuel for the trip back.
+
+!> Tamarata needs Galacticraft (with Galacticraft Planets for the higher rocket tiers). See [[requirements]].
+
+| | |
+| Dimension | `-1933` (`champion.dimension`) |
+| Rocket tier | 3 (`champion.tierRequired`) |
+| Before it breaks | Hot, windy, breathable, normal gravity |
+| After it breaks | No air, no gravity, a field of drifting rubble |
+| Landing site | A paved plateau near `16, 72, 16`, with an intact launch pad |
+| The Colosseum | About 150 blocks east of the landing site, centred near `168, 70, 16` |
+
+# The land
+
+Red dunes over banded terracotta, old craters, and plains of sand fused to glass. Everywhere are the remains of the people who lived here and the armies that came to fight the Champion: broken towers of quartz and prismarine, toppled colossi half sunk in the sand, the ribcages of enormous things, skull piles, trench lines, and fields of armour stands in dented armour beside rusted blades, broken anvils and torn banners.
+
+# The landing site
+
+Arrivals come down in landing balloons onto a paved plateau ringed with broken obelisks. In the middle is an intact launch pad. The landing site (about 20 blocks around the pad) is the one part of Tamarata that survives the planet's breaking.
+
+# The Colosseum
+
+A ruined arena 30 blocks across in radius, its floor drifted with sand, tiers of seats around it with whole sections fallen in, and an outer wall of arches broken to its footings in places, with four gates. The Champion lives here, still fighting off the last warriors of Tamarata.
+
+# The sky
+
+Rust overhead, burnt orange at the horizon, a small square white sun far off, and low in the east a ringed giant planet made of shaded cells banded with cloud. Once broken, the planet has no sky: only space, stars and a belt of rubble.
+
+# When the planet breaks
+
+The Champion's **Planet Breaker** (see [[champion.fight]]) destroys Tamarata permanently:
+
+- A wave runs out from the Colosseum for about **16 seconds**, tearing everything within `champion.destructionRadius` (160) blocks into drifting fragments.
+- Then the rest of the planet anyone has loaded turns to rubble at once. Anywhere loaded later breaks as it loads, and anywhere never visited is rubble from the start.
+- Only the island your launch pad stands on holds.
+- From then on you drift: push along where you look, jump to rise, sneak to sink. Nobody falls out of the wreck.
+- It never touches any other dimension.
+
+?> Planet Breaker does not hurt you directly; it ends the world under your feet. Land with oxygen gear packed and fuel for your rocket, and you can always get home from the surviving island.
+
+# Config
+
+| Key | Default | What it does |
+| `champion.dimension` | `-1933` | Dimension id of Tamarata (Galacticraft registers it). |
+| `champion.tierRequired` | `3` | Rocket tier needed to reach it. |
+| `champion.destructionRadius` | `160` | How far out from the arena the breaking wave erases the planet. |
+| `champion.chunksPerTick` | `24` | Chunks torn into rubble per tick while it breaks. Lower it if the server struggles. |
+
+@see champion, champion.fight, stones.power, griefing, requirements
+
+=== page: champion
+title: The Champion of the Universe
+category: Cosmic Beings
+icon: infinity:power_stone
+summary: Tryco Slatterus, the unbeatable boxer of Tamarata who wears the Power Stone; you win by enraging him, not by out-fighting him.
+tags: champion, tryco slatterus, elder, power stone, boss, tamarata, colosseum
+order: 20
+model: eternity:champion
+---
+The Champion is a three-block-tall Elder of the Universe who has spent billions of years doing nothing but fight. He wears the **Power Stone** in his brow and lives in the Colosseum on [[tamarata]]. Head-on he is unbeatable by design. The way through is to make him so angry that he breaks his own planet, then trade him a rocket for the stone.
+
+| | |
+| Health | 1,500 (`champion.health`); refilled every time he gets up |
+| Most per blow | 1.5% (22.5) from the front; 3% from behind or while he recovers from a big swing |
+| Blocks | 62% of frontal blows at no rage, falling to 32% at full rage; slips another 26%; blocks 90% of ranged hits |
+| Damage | Shares of your max health, through armour; half again when Berserk |
+| Creative mode | Immune to him |
+| Unique | One per world. His story happens once. |
+
+# Who he is
+
+Tryco Slatterus. Pale blue-grey skin, a great swept-back red mane, a high gold collar, a navy sleeveless top, a gold championship belt with a black-stone plate, gold cuffs, red tights and red boots. He wears the Power Stone without understanding it, and the stone feeds on his temper.
+
+# Meeting him
+
+Come near the Colosseum and he is already fighting: the last warriors of Tamarata pour through his gates in waves (three of them) and he demolishes them. Come within about 26 blocks and he finishes them with a roar and calls you out.
+
+# How it goes
+
+1. **You cannot beat him head-on.** Knock him down and he lies there laughing for a few seconds, then rises healed to full by the stone, and angrier.
+2. **His rage is the real health bar.** It shows on his boss bar as four stages: *Composed*, *Heated*, *Furious*, *Berserk*. Every stage makes him faster and more aggressive, and Berserk hits half again as hard.
+3. **At 100% rage he loses himself:** Planet Breaker. Tamarata is destroyed (see [[tamarata]]).
+4. **The trade.** Stranded in the wreck, unable to fly or swim through it, he bargains: the stone for a rocket. **Right-click him holding a Galacticraft rocket (tier 1 to 3, not a cargo rocket).** He tears the stone from his brow and throws it to you. It is the one true Power Stone ([[stones.power]]), claimed by you, and the Relic Tracker ([[tracker]]) follows it. He hauls himself to the rocket, climbs in and is gone for good. Your own rocket is still where you left it.
+
+Full rage rules, every move and their damage are on [[champion.fight]].
+
+# One Power Stone
+
+If a Power Stone already exists anywhere else, or `champion.holdsPowerStone` is off, his brow is empty, and he only owes you a debt.
+
++++ Story role (spoilers)
+In the main story ([[story.ch3]]) Adam Warlock can arrive after Planet Breaker and tear the stone out of the Champion himself. If you bring the stoneless Champion home anyway, he gives you **The Champion's Ticket** (`eternity:champion_ticket`), a stub from his Colosseum: "Hold it up. I'll come." Use it to call him to your side as a companion; use it again to send him off (2 second cooldown). As a companion he has no stone and none of its powers, but he hits like an Elder (up to 40 damage a blow to your enemies), follows you between worlds and after you log in, and is never saved with the world.
++++
+
+# Showcase and music
+
+`/eternity champion showcase` brings him to wherever you are to show off every move, without hurting anyone or breaking anything. A Champion summoned outside Tamarata by command only goes through the motions of Planet Breaker.
+
+# Operator commands
+
+@cmd /eternity champion status
+@cmd /eternity champion visit [player]
+@cmd /eternity champion summon [player]
+@cmd /eternity champion showcase [player]
+@cmd /eternity champion move <move>
+@cmd /eternity champion rage <0-100>
+@cmd /eternity champion break
+@cmd /eternity champion strand
+@cmd /eternity champion restore
+@cmd /eternity champion dismiss
+
+| Command | Effect |
+| `status` | His state, whether Tamarata is whole or broken, the Colosseum's position, where the Power Stone is, and any summoned Champion's rage. |
+| `visit [player]` | Sends a player outside the Colosseum (or to the edge of the wreck if broken). |
+| `summon [player]` | A Champion calls out the player, wherever they are. Nothing he does there breaks any world. |
+| `showcase [player]` | As summon, but he only shows off and hurts nobody. |
+| `move <move>` | He uses that move next: `flex`, `challenge`, `jab_cross`, `hook`, `uppercut`, `haymaker`, `grab`, `rush`, `pound`, `counter`, `roar`, `hammer`, `breaker`. |
+| `rage <0-100>` | Sets his rage. |
+| `break` | He loses his temper completely: Planet Breaker now. Tamarata must be loaded and whole. |
+| `strand` | Tamarata breaks instantly; he is adrift in the wreck, ready to trade. |
+| `restore` | He is back in his Colosseum with the stone. Tamarata is whole wherever it has not yet been broken, and new chunks generate whole. |
+| `dismiss` | Removes a summoned Champion (not the one on Tamarata). |
+
+# Config
+
+| Key | Default | What it does |
+| `champion.enabled` | `true` | When false he is not on Tamarata (the planet still is). |
+| `champion.holdsPowerStone` | `true` | Whether the Power Stone is set in his brow. |
+| `champion.health` | `1500.0` | His health. Only decides how often he is knocked down. |
+| `champion.maxHitFraction` | `0.015` | Most of his health one blow can take. |
+| `champion.damageScale` | `1.0` | Scales everything he does to you. |
+| `champion.rageGain` | `1.0` | How fast rage builds when you make a fool of him. |
+| `champion.rageDecay` | `1.0` | How fast rage cools while you trade blows honourably. |
+
+@see champion.fight, tamarata, stones.power, warlock, story.ch3, tracker
+
+=== page: champion.fight
+title: The Champion: Rage and Moves
+category: Cosmic Beings
+summary: Exactly what raises and calms the Champion's rage, the four rage stages, and every punch he throws with its damage.
+tags: champion, rage, berserk, moves, planet breaker, boxing
+order: 21
+model: eternity:champion
+---
+The fight with the Champion is a fight for his temper. Rage runs from 0% to 100%. Fight him honourably and it cools; make a fool of him and it climbs. At **100%** he uses **Planet Breaker**, which is how this encounter is meant to end.
+
+# Rage stages
+
+| Stage | Rage | What changes |
+| **Composed** | 0-29% | Normal speed and damage. Blocks most frontal blows. |
+| **Heated** | 30-59% | Faster, shorter rests between moves (20% less per stage). The stone burns brighter. |
+| **Furious** | 60-89% | Faster still; eyes light, purple veins stand out. |
+| **Berserk** | 90-100% | All his damage x1.5. A crackling aura of the stone's light. Unlocks Hammer Quake. |
+
+His overall tempo rises by up to 42% at full rage, and the higher his rage the less he blocks (62% at none, 32% at full).
+
+# What moves his rage
+
+| Makes him angrier | Amount |
+| Staying more than 14 blocks away | about +0.44% per second |
+| Staying 7-14 blocks away | about +0.2% per second |
+| Hitting him from range (any projectile, or a swing from more than 5 blocks) | +1.2% per hit |
+| Slipping or dodging his blows while close enough to be hit | about +1.2% per whiff |
+| Refusing his Counter Stance dare (more than 6 blocks away) | +2% |
+| Taunting: sneaking up and down in front of him within 20 blocks | +0.8% per bob |
+| His Primordial Roar | +2.5% |
+| Getting up after a knockdown | +5% |
+
+| Calms him | Amount |
+| Landing a melee blow from close range | -1% per hit |
+| Standing within 4.5 blocks and trading blows | about -0.8% per second |
+
+All gains scale with `champion.rageGain`, all cooling with `champion.rageDecay`.
+
+?> The fastest safe route to Berserk: stand well back, plink him with arrows, and bob up and down with sneak whenever he faces you. Dodge rather than block when he closes in.
+
+# His moves
+
+Every blow is a share of your maximum health, through armour, multiplied by 1.5 when Berserk. Boxing and raw strength, never a beam.
+
+| Move | What happens | Damage |
+| **Jab-jab-cross** | The lead hand twice, then the right with all his weight behind it. | 6% + 6% + 10% |
+| **Liver hook** | A step to the side and in, and a low left hook. | 14% |
+| **Uppercut** | Down and coiled, then up through you. Launches you. | 16% |
+| **Superman punch** | A crouch, a leap across the arena fist first, and a landing shockwave. | 30% fist; 8% landing (3.8 blocks) |
+| **Clinch and throw** | He reaches for you (10 ticks); if he gets hold, you go over his head and are thrown. | 18% |
+| **Shoulder charge** | Shoulder down, straight at you, through anything in the way. | 15% |
+| **Ground pound** | Both fists high, a hop, and down: rings of force race across the ground. | Up to 20% (7.5 blocks) |
+| **Counter stance** | Guard dropped, chin out, beckoning for about 3 seconds. Hit him and the right comes over your swing. | 25% |
+| **Primordial roar** | The air is thrown back from him (10 blocks), and so are you. | Knockback only |
+| **Flex** | Between bouts, because he can. | None |
+| **Hammer quake** | Berserk only, within 7 blocks: a leap with both fists locked overhead, and down like a hammer. | Up to 40% (9.5 blocks) |
+
+?> **Ground pound and Hammer quake only hit you on the ground.** Jump as the fists come down and the rings pass under you. Their damage also falls off with distance (35% of full at the edge).
+
+!> Do not swing into the Counter Stance unless you want 25% of your health gone. Stepping back from it raises his rage, which may be exactly what you want.
+
+# When he is open
+
+From behind, or for a moment after a big swing, he cannot block or slip and takes double the usual cap (3% of his health) per blow:
+
+- After the Superman punch lands
+- After a Shoulder charge stops
+- After a Ground pound or Hammer quake lands
+- After a Clinch that missed
+- About a second after a Roar
+
+Knocked down (at 1 health) he lies laughing for 3.5 seconds, then rises fully healed, angrier by 5%. While down, rising, or mid-Planet Breaker, he cannot be hurt.
+
+# Planet Breaker
+
+At 100% rage, in a real duel, he gathers himself with the stone blazing, leaps out of sight (about 58 blocks up), hangs there a moment like a second sun, and drives both fists into Tamarata. The breaking wave runs for about 16 seconds, then the rest of the loaded planet turns to rubble. Planet Breaker does not damage you. See [[tamarata]] for what happens to the world, and [[champion]] for the rocket trade that follows.
+
+@see champion, tamarata, stones.power, griefing
+
+=== page: grandmaster
+title: The Grandmaster
+category: Cosmic Beings
+icon: infinity:mind_stone
+summary: The last Elder with a stone, who lays a living game board around whoever holds five stones and cheats to keep them playing.
+tags: grandmaster, elder, mind stone, board, game, hnefatafl, kings table
+order: 40
+model: eternity:grandmaster
+---
+The Grandmaster is the last Elder of the Universe with a stone, and he holds the last one: the **Mind Stone**. Hold **five stones** and he comes to you, raising a giant game board around you and challenging you to his own version of the king's table. He cheats, and you cannot win by the rules. The way out is to break the board itself.
+
+| | |
+| Trigger | Hold `grandmaster.stonesToCome` (5) stones, then sleep or wait for dawn |
+| The game | The king's table on a 7x7 board of 3-block squares. See [[grandmaster.game]] |
+| Your opponent | Adam Warlock at first, then the Grandmaster himself |
+| Stakes | Your stones or your Astral Regulator, against his life |
+| The way out | Strike the board: 16 blows (`grandmaster.boardStrength`) |
+| Reward | The Mind Stone, the true relic ([[stones.mind]]) |
+
+# How he arrives
+
+Once you hold five stones, the next time you wake, or at the next dawn, his board rises out of the ground around you in rings, gold and blue, the corners full of stars. **Whatever it covers is kept and put back exactly** when he is done: walls, chests and their contents. He steps out of a storm of cards.
+
+He is a tall blue man with white eyes and swept-back silver hair, a high flared gold collar and breastplate over a dark suit, coils of gold up one forearm, keys at his belt and long coat tails. He is never still: he strolls the board with his hands behind him, shuffles a waterfall of cards, points, laughs with his head thrown back, claps slowly, and moves pieces without touching them, gold threads running from his fingertip.
+
+# The encounter
+
+1. **The opening.** He names the stones you hold and the brothers who held them. The Mind Stone leaps about his board. Adam Warlock ([[warlock]]) arrives to play against you: he has been promised the stone if he wins.
+2. **The stakes.** His life is on his side of the table. You lay yours on the pedestal at the board's edge: every stone you carry, or the Astral Regulator. It turns in the air over the pedestal for the rest of the game. If the raiders take your king, it is his.
+3. **The rules.** He explains them with a flying camera that swoops over the pieces as the board acts out each rule. Hold **jump** to skip it. You are handed the rules as a written book.
+4. **The game.** Right-click one of your pieces to take it up (the squares it can reach light up), then right-click a square to send it there. Warlock flies to his raiders and carries them.
+5. **The cheats.** See below.
+6. **The way out.** Break the board.
+
+# He cheats
+
+He wants the best game in a million years, not a short one, and he decides who wins.
+
+- Whenever your king has an open road to a corner, the board shifts: a raider slides into the way under his hand, or rises out of the square.
+- While Warlock plays, your king is never taken either: he steps aside on his own.
+- After the **second** time the board saves your king, Warlock sees it for what it is and walks off the board. The Grandmaster plays the raiders himself from then on, and plays better (he looks 4 moves ahead to Warlock's 3).
+
+!> Walking off the board forfeits. No stone, nothing to take home. Losing the game (your king taken) loses your stake, and he simply starts a new game: "The stone's still in play."
+
+# Breaking the board
+
+The board is the device that keeps the stone in play, and his life is wound into it.
+
+- **Strike its squares.** Each blow cracks the square, the stone stutters, and he flinches. Strike the board and you will hear it hurt him.
+- **A square struck three times falls in,** with whatever stands on it. Fallen squares stay gone in later games and count against everyone.
+- **A blow on the Mind Stone's own square counts four times.**
+- Once the board has taken `grandmaster.boardStrength` (**16**) blows, it gives way, and him with it.
+
+?> Aim for the Mind Stone's square. The faint ring on the board shows where it will leap next, so you can be waiting there. Four blows on the stone's square cover a quarter of the board's strength.
+
++++ Story role (spoilers)
+When the board breaks ||the Grandmaster dies among his pieces, pleased with the best game he has had in a million years.|| Your stake comes back, and the Mind Stone lies still where its square was, the true relic. If Warlock walked off, he has one thing to say to you before he goes.
+
+On the Magus's road (see [[magus]] and [[story.ch6]]), it goes differently: four stones are enough to bring him, the Magus comes down to play the raiders, and Warlock stands at your side to coach you without touching a piece. The first time the board shifts, the Magus names the cheat and stops playing by the rules, moving raiders out of turn and turning the squares he touches white. The frightened Grandmaster takes your side and throws everything he has at the Magus. ||It is not enough: the Magus takes the Mind Stone from him and goes, and the Grandmaster lives.||
++++
+
+# His music
+
+His theme (from Marvel Super Heroes) as he arrives, talks and teaches; Handel's Sarabande in D minor or All the King's Men while Warlock plays you; Saint-Saëns' Danse Macabre once the Grandmaster plays you himself; and silence as his board breaks.
+
+Everything he and Warlock say appears in a speaker panel at the foot of the screen, with a live portrait, name and title, the words typed as they speak. Nothing pauses for it.
+
+# Config
+
+| Key | Default | What it does |
+| `grandmaster.enabled` | `true` | When false he never comes on his own (operators can still call him). |
+| `grandmaster.stonesToCome` | `5` | Stones you must hold before he comes. |
+| `grandmaster.boardStrength` | `16` | Blows the board takes before it breaks. The stone's square counts four times. |
+| `grandmaster.warlockDepth` | `3` | Moves Warlock looks ahead when he plays. |
+| `grandmaster.grandmasterDepth` | `4` | Moves the Grandmaster looks ahead when he plays. |
+| `grandmaster.magusRivalry` | `8` | On the Magus's road: cheats made before the Magus calls them out and takes the board. |
+
+@see grandmaster.game, grandmaster.commands, warlock, stones.mind, story.ch6, magus
+
+=== page: grandmaster.game
+title: The King's Table
+category: Cosmic Beings
+summary: The complete rules of the Grandmaster's board game, a 7x7 hnefatafl variant where you guide a king to a corner past eight raiders.
+tags: kings table, hnefatafl, rules, board, raiders, king, guards, throne, refuge
+order: 41
+model: eternity:grandmaster
+---
+The king's table is the Grandmaster's own hnefatafl, played on his board with pieces taller than you. You hold the **king and four guards**; the house holds **eight raiders**. Get the king to any corner and you win.
+
+# The board
+
+- **Seven by seven squares**, each 3x3 blocks. Squares are numbered 0 to 6 on each axis for commands.
+- The **throne** is the centre square. The king starts on it.
+- The four corners are the **refuges**.
+- The **Mind Stone** sits on one empty square and moves after every move. A faint ring shows where it will leap next.
+
+# Setup
+
+| Side | Pieces | Start |
+| You | King | On the throne |
+| You | 4 guards | On the four squares next to the throne |
+| House | 8 raiders | Two on each side: two and three squares out from the throne along each row and column |
+
+**Raiders move first.**
+
+# Moving
+
+- Every piece moves like a rook: any distance along a row or column, never through another piece.
+- Only the king may stop on or pass over the throne, and only the king may stop on a refuge.
+- Nothing may enter or cross the Mind Stone's square.
+- Squares broken out of the board can't be entered or crossed.
+
+# Taking
+
+- A piece is taken when a move **closes it between two enemies** along a line.
+- **Moving between two enemies is safe.** Only the side that moves can take.
+- The refuges, the empty throne, the Mind Stone's square and broken squares **count as an enemy to everyone**.
+- **The king is armed:** he helps take raiders.
+
+# The king
+
+- Away from the throne, the king is taken like anyone else: closed between two raiders.
+- **On the throne or beside it,** raiders must surround him on **all four sides** (the throne, or the stone, may stand in for one).
+
+# Winning and losing
+
+| Result | How |
+| **You win** | The king reaches a refuge. |
+| **The house wins** | The king is taken. |
+| **The house wins** | Your guards have no move to make. |
+| **The house wins** | The game passes 160 moves. The house does not play for draws. |
+
+?> In practice you will not win by the rules: whenever the king has a clear road to a refuge, the Grandmaster cheats it shut. Play the game to keep him busy and keep your king alive, while you break the board. See [[grandmaster]].
+
+?> The stone counts as an enemy. Lure raiders next to the Mind Stone's square (or to its next square, shown by the ring) and one guard is enough to take them.
+
+@see grandmaster, grandmaster.commands, warlock, stones.mind
+
+=== page: grandmaster.commands
+title: Commands for the Grandmaster
+category: Cosmic Beings
+summary: Every /eternity grandmaster operator command, for calling him, running his board and testing the game.
+tags: grandmaster, commands, op, board
+order: 42
+model: eternity:grandmaster
+---
+All of these need operator permission (level 2). Squares are given as `x y`, each from 0 to 6.
+
+@cmd /eternity grandmaster status
+@cmd /eternity grandmaster begin [player]
+@cmd /eternity grandmaster magus [player]
+@cmd /eternity grandmaster skip
+@cmd /eternity grandmaster rules
+@cmd /eternity grandmaster move <fx> <fy> <tx> <ty>
+@cmd /eternity grandmaster move hint
+@cmd /eternity grandmaster cheat
+@cmd /eternity grandmaster seize [lift]
+@cmd /eternity grandmaster strike <x> <y> [times]
+@cmd /eternity grandmaster end
+@cmd /eternity grandmaster forget
+@cmd /eternity grandmaster showcase [player]
+@cmd /eternity grandmaster act <state> [ticks]
+
+| Command | Effect |
+| `status` | Where his board is, how the game stands (drawn as text), cheats, Warlock, and the pot. Also the default with no arguments. |
+| `begin [player]` | He lays his board out around a player now. |
+| `magus [player]` | As begin, but on the Magus's road: the Magus comes to play and Warlock stands with the player. |
+| `skip` | Skips the talking: straight to the game, nothing staked. |
+| `rules` | He walks you through the rules again, cutscene and all. |
+| `move <fx> <fy> <tx> <ty>` | Plays a move for the player. |
+| `move hint` | Plays the move Warlock last suggested, or any legal move. |
+| `cheat` | He cheats now. |
+| `seize` | Magus games only: the Magus takes the board now. With `lift`, he goes straight for the Grandmaster's throat. |
+| `strike <x> <y> [times]` | Strikes a square as a player would, 1 to 200 times. |
+| `end` | Packs the board away, puts back what it covered, returns the pot and sends everyone home. Nothing is decided; he can come again. |
+| `forget` | As end, and forgets he ever came, so he will come again on his own. |
+| `showcase [player]` | A Grandmaster with no board appears 5 blocks in front of you and runs through his gestures. |
+| `act <state> [ticks]` | Makes every Grandmaster nearby perform a gesture. |
+
++++ Gesture names for act
+`arrive`, `idle`, `present`, `shuffle`, `point`, `conduct`, `laugh`, `clap`, `think`, `wince`, `fall`, `lie`, `fade`, `bow`, and for the Magus scenes `afraid` and `lifted`.
++++
+
+@see grandmaster, grandmaster.game, commands
+
+=== page: sovereign
+title: The Sovereign
+category: Places
+icon: minecraft:gold_block
+summary: A golden station in orbit beside the Earth, Adam Warlock's home: seven halls on one spine, each sealed by an iris door.
+tags: sovereign, station, moon, orbit, galacticraft, rocket, ayesha, warlock, gold, dimension
+order: 40
+spoiler: true
+---
+The Sovereign is a station in orbit beside your own world. On Galacticraft's map it is a small gold moon of the Earth. It is Adam Warlock's home, built by the people who made him, and it matters to the story only on the **Sovereign road** (see [[story.sovereign]]).
+
+!> The Sovereign needs Galacticraft. See [[requirements]].
+
+| | |
+| Dimension | `-1935` (`sovereign.dimension`) |
+| Rocket tier | 1 (`sovereign.tierRequired`) |
+| Air and gravity | Breathable, normal weight, as long as you are aboard |
+| Fuel | Rockets burn half as much fuel getting here |
+| Arrival | No balloons or landers: the station docks you onto its landing ring |
+| Respawning | You can't set a respawn point here |
+
+# The halls
+
+One spine runs east from the landing ring, and an iris door seals each hall from the next. The doors light once you have seen enough of the hall before them.
+
+| Hall | What is there |
+| The landing ring | Open to the stars, with an arm leading into the station |
+| The atrium | A dome of amber glass over the Earth, ribbed with gold. At its heart stands a statue of their High Priestess with her face cut away |
+| The Hall of Cocoons | Split-open birthing cocoons in the walls, some that never opened, and a great one at the far end |
+| The vats | A ring of growing-vats, some smashed open from inside |
+| The archive | Her records, on consoles |
+| The Gallery of the Ascended | Frosted glass capsules with sleepers in them |
+| The Sanctum | Her dais and throne under the biggest dome, ringed by dark mirrors |
+
+?> Fall off the station and you come back on the landing ring.
+
+# Its blocks
+
+Sovereign Gold, Light-Seams, Sovereign Glass, Iris Doors, cocoons, growing-vats, capsules and Records Consoles are found only aboard the station. Nobody can carry them away. See [[items]].
+
++++ Commands (operators)
+@cmd /eternity story sovereign visit
+
+`/eternity story sovereign status` shows how far the station's story has gone. See [[commands]].
++++
+
+@see story.sovereign, warlock, magus, tamarata, config
+
+=== page: star_chamber
+title: The Star Chamber
+category: Places
+icon: minecraft:obsidian
+summary: The Living Tribunal's courtroom outside every universe, where whoever caged Eternity is put on trial. Nobody goes there by choice.
+tags: star chamber, tribunal, courtroom, trial, dimension
+order: 50
+---
+The Star Chamber is the [[tribunal|Living Tribunal]]'s courtroom: obsidian veined with light, pillars of white stone and a golden dais, with the Tribunal sixty blocks tall on his throne at the far end. It stands outside every universe.
+
+| | |
+| Dimension | `-1931` (`tribunal.chamberDimension`) |
+| Getting in | Only by being taken. He comes for whoever released Eternity from an [[regulator|Astral Regulator]] |
+| Getting out | Only by his verdict, or by beating him |
+
+# The rules of the chamber
+
+- **There is no leaving.** No portal, command, death or edge gets you out. Walk off and you are put back on the dais. Log out and the trial starts again from the beginning when you return.
+- **Nothing can hurt you there** until you choose to fight.
+- **Nothing can be built or broken**, except by players in creative mode.
+- [[eternity]] never enters it, and the Casket of Ancient Winters never changes blocks there.
+
+What happens there is told in [[tribunal]] (the trial and the verdicts) and [[tribunal.fight]] (refusing to be judged).
+
+@see tribunal, tribunal.fight, regulator, nexus

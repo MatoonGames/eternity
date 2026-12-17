@@ -234,7 +234,7 @@ public final class EternityTabArt {
     }
 
     /** Reads a tiling field between its texels. */
-    private static float sample(float[] field, float x, float y) {
+    static float sample(float[] field, float x, float y) {
         int x0 = (int) Math.floor(x), y0 = (int) Math.floor(y);
         float fx = x - x0, fy = y - y0;
         int ax = x0 & 255, ay = y0 & 255, bx = (x0 + 1) & 255, by = (y0 + 1) & 255;
@@ -532,7 +532,7 @@ public final class EternityTabArt {
     }
 
     /** Fractal value noise that tiles every 256 texels: octaves of smoothed random lattices, each finer and fainter. */
-    private static float[] fbm(Random rand, int cell, int octaves) {
+    static float[] fbm(Random rand, int cell, int octaves) {
         float[] out = new float[256 * 256];
         float amp = 1F, total = 0F;
         for (int o = 0; o < octaves && cell >= 2; o++, cell /= 2, amp *= 0.5F) {

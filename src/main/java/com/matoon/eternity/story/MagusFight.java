@@ -484,7 +484,7 @@ final class MagusFight {
         }
         SovereignData d = data();
         if (d.fight == SovereignData.Fight.HUNTING) {
-            if (StoryDirector.now() % 20 != 0) {
+            if (StoryDirector.now() % 20 != 0 || !StoryDirector.enabled()) {
                 return;
             }
             // What he took, back to whoever it was taken from, once they are about again.

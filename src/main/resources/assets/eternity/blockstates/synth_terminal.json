@@ -1,0 +1,8 @@
+{
+    "variants": {
+        "facing=north": { "model": "eternity:synth_terminal" },
+        "facing=east": { "model": "eternity:synth_terminal", "y": 90 },
+        "facing=south": { "model": "eternity:synth_terminal", "y": 180 },
+        "facing=west": { "model": "eternity:synth_terminal", "y": 270 }
+    }
+}

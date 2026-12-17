@@ -1,0 +1,1091 @@
+=== page: start
+title: Getting Started
+category: Start Here
+icon: eternity:relic_tracker
+summary: What Eternity is, what your first hour looks like, and what to do first.
+tags: new, beginner, first hour, intro, help, guide
+order: 10
+---
+Eternity adds a cosmic being who roams between dimensions, an Astral Regulator that can contain him, and a story told through people you meet in the world. You don't summon any of it. The world starts moving on its own a couple of in-game days after you create it. Play normally, keep your eyes on the sky, and make a **Relic Tracker** early.
+
+?> Open this guide at any time with `/eternity guide`. Anyone can use it; you don't need to be an operator.
+
+@cmd /eternity guide
+
+# What to expect
+
+- **He is always somewhere.** [[eternity]] is part of the world's state, not a mob you spawn. He drifts through a dimension and tears a rift into another one every 6 to 15 minutes. His body only exists when someone is near. See [[eternity.presence]] and [[eternity.rifts]].
+- **The world reacts to the stones.** Each new kind of Infinity Stone you pick up changes the world around you. Hold all six and he comes for you. See [[eternity.omens]] and [[stones]].
+- **The story finds you.** A couple of in-game days into a new world, strange things begin to land near players who are out under the sky. Follow them. See [[story]].
+- **The bosses are hard.** Nearly every boss hits for a share of your *maximum* health, straight through armour. More hearts and better armour won't save you. Watch for the wind-up and get out of the way.
+- **Creative mode is not always safe.** Eternity, the Living Tribunal, and Master Order and Lord Chaos can all hurt players in creative mode.
+
+# Your first hour
+
+1. Play as you normally would: gather, build, smelt iron. Some of the story waits until you have smelted iron or been to the Nether.
+2. Craft a **Relic Tracker**: a compass in the middle, gold ingots around it, and an eye of ender below. Its needle points at the nearest relic in your dimension. See [[tracker]].
+3. Set a bed. Several things in the story care about where you sleep.
+4. Watch the sky. Cracks across it are [[eternity.rifts|Eternity's rifts]]. A glowing blue rock with a long tail is the [[comet]]. Chase it.
+5. Press **J** to open your [[journal]]. It always says which chapter you are in and what to do next.
+6. In multiplayer, press **K** for the [[fellowship]] menu so friends share one story with you.
+
+> InfinityCraft's stone temples are switched off. New chunks never generate them, so the stones come from bosses and the story instead. See [[relics]].
+
+# Where the story begins
+
+You don't start the story yourself. After `story.leakStartDays` in-game days (2 by default) it comes to whoever is outdoors, and it gets louder the longer you ignore it. Your journal (J) picks up the thread from the first moment. Chapter by chapter it is told in [[story]]; those pages contain spoilers.
+
+# Safety switches for servers
+
+- Don't want the mod breaking blocks? Set `destroyBlocks=false`. See [[griefing]].
+- Don't want the world to end? Set `apocalypse.worldCanEnd=false`. See [[config]].
+- Want to watch the story without it running on its own? Set `story.enabled=false`. See [[config]].
+
+!> If Eternity dies and nobody contains him with the [[regulator|Astral Regulator]], the world ends for real after 30 minutes. Read [[eternity.finale]] before you take him on.
+
+@see home, requirements, controls, faq, story, eternity, tracker
+
+=== page: requirements
+title: Requirements & Installation
+category: Start Here
+icon: minecraft:crafting_table
+summary: The mods Eternity needs, which versions it was built against, and how to install it.
+tags: install, dependencies, mods, version, forge, lucraft, galacticraft, infinitycraft, heroesexpansion, tickrate
+order: 20
+---
+Eternity is a **Minecraft 1.12.2 Forge** mod. It won't load unless five other mods are installed, on both the client and the server.
+
+# Required mods
+
+| Mod | Mod id | Built against | Why Eternity needs it |
+| Minecraft Forge | `forge` | 14.23.5.2847 (Lucraft Core needs 14.23.5.2838 or newer) | The mod loader |
+| Lucraft: Core | `lucraftcore` | 1.12.2-2.4.16 | Abilities, the ability bar, superpowers, Infinity Stone framework, Uru |
+| InfinityCraft | `infinity` | 1.12 | The Infinity Stones and the gauntlet |
+| HeroesExpansion | `heroesexpansion` | 1.12.2-1.3.5 | Norse villages, the Tesseract, Mjolnir |
+| Galacticraft Legacy | `galacticraftcore` | 4.0.7 | Space, rockets, Mars, and the planets the mod adds |
+| Tickrate Changer | `tickratechanger` | 1.0.14 | Slowing time during the finale and the Time Stone's powers |
+
+All five are declared as `required-after` dependencies, so Forge stops at startup with a clear message if any is missing.
+
+> Galacticraft Legacy comes as one jar. You don't need the old separate Planets and MicdoodleCore jars.
+
+# Installing
+
+1. Install Forge for 1.12.2 (14.23.5.2847 or newer).
+2. Put the five required mods and the Eternity jar (`Eternity-1.12.2-2.0.0.jar`) in your `mods` folder.
+3. Do the same on your server. Every mod above is needed on both sides.
+4. Start the game once to create `config/eternity.cfg`, then change anything you want. See [[config]].
+
+# Recommended settings
+
+- **Memory:** give the game at least 4 GB (`-Xmx4G`). Five content mods and the end-of-the-world effects use a lot.
+- **Render distance:** 10 to 12 chunks or more. The [[comet]] escapes once it stays beyond every player's render distance for 3 minutes, so short render distances make it much harder to catch.
+- **Shaders:** the mod uses its own post-processing at key moments. If they clash with your shader pack, turn off `client.distortionShaders`.
+- **Sensitive to flashing light?** Turn on `client.reduceFlashing` and consider turning off `client.screenShake`.
+
+# Optional mods
+
+- **Beyonder (HeroSMP, mod id `herosmp`):** if it is installed, Eternity's extra Infinity Stone powers and fixes stand aside and let Beyonder's take over. See [[stones]].
+
+@see start, config, faq, credits
+
+=== page: faq
+title: FAQ & Troubleshooting
+category: Start Here
+icon: minecraft:book
+summary: Answers to the questions players and server owners ask most.
+tags: faq, help, problem, lag, grief, reset, crash, lost, items, multiplayer, compatibility
+order: 30
+---
+Short answers to common questions. Click a question to open it.
+
+# Playing
+
++++ I've been playing for a while and nothing has happened. Is the mod working?
+Most of it starts on its own after a delay. The story starts `story.leakStartDays` in-game days into a new world (2 by default), and only for players outdoors. Eternity's rifts come every 6 to 15 minutes, but only in the dimension he is in, and he may be somewhere else. An operator can check with `/eternity status` and `/eternity story`.
++++
+
++++ How do I find the Infinity Stones?
+InfinityCraft's temples are switched off. The stones come from the mod's bosses and its story. Craft a [[tracker|Relic Tracker]]: its needle points at the nearest relic in your dimension, even inside chests or other players' inventories. See [[relics]] and [[stones]].
++++
+
++++ I hit Eternity and nothing happens.
+Without Infinity Stones your blows pass straight through him. Damage scales with how many stones you hold, and only all six really count (see `combat.stoneDamageScale` in [[config]]). See [[eternity.fight]].
++++
+
++++ Can I lose my items?
+Yes, in a few specific ways. Conviction by the [[tribunal|Living Tribunal]] strips you of almost everything. Sinking into the [[nexus|Nexus]] abyss loses whatever you carried. A few story choices also cost you. **Relics are the exception:** Infinity Stones and the Astral Regulator can't be destroyed by fire, lava, explosions, black holes or the void, and the mod gives them back where it takes anything else.
++++
+
++++ Will the world really end?
+Yes, if Eternity dies and nobody uses the [[regulator|Astral Regulator]] on him before the supernova. Reality comes apart over `apocalypse.unmakingMinutes` (30) and then the land is erased. To turn this off, set `apocalypse.worldCanEnd=false`. An operator can undo it afterwards with `/eternity restore` or `/eternity recover`. See [[eternity.unmaking]] and [[griefing]].
++++
+
++++ I died to a boss in creative mode.
+Eternity, the Living Tribunal, and Master Order and Lord Chaos ignore creative mode on purpose. Most other bosses (Adam Warlock, the Champion, the Destroyer) can't touch creative players.
++++
+
++++ My hearts look strange, or I have huge health.
+With a charged Astral Regulator in hand, Eternity's 1,024 health is added to yours. With more than ten hearts' worth of health, the hearts above the hotbar stay one row and show how full you are, and a counter in the bottom left shows your real numbers. Turn the counter off with `client.healthCounter`.
++++
+
++++ Why can't I hurt this boss at all?
+Most bosses cap how much of their health one blow can take, and several are tougher still unless you hold the right thing. The Destroyer only really feels "worthy" weapons: the Power Stone, Mjolnir, Stormbreaker or a charged Regulator. The Champion blocks most frontal blows. Each boss's page explains its rules.
++++
+
+# Servers and multiplayer
+
++++ How do I stop the mod destroying blocks on my server?
+Set `destroyBlocks=false` in `config/eternity.cfg`. This one switch stops everything the mod does that breaks or rewrites blocks. Story set pieces still play out. See [[griefing]].
++++
+
++++ Does the story work in multiplayer?
+Yes. Conversations belong to everyone standing in them: anyone within 14 blocks is drawn in, and every answer is a vote. Players who see a story through together become a fellowship and share their progress from then on. See [[multiplayer]], [[voting]] and [[fellowship]].
++++
+
++++ Someone was banned by the Living Tribunal. How do I let them back?
+Run `/eternity tribunal pardon <player>` from the server console or as an operator. In singleplayer the ban applies to your own world, so you have to run the command from a server console or edit the world on a server. See [[tribunal]].
++++
+
++++ How do I reset everything?
+Several resets cover different parts:
+- `/eternity reset` brings Eternity back and forgets every player's stones.
+- `/eternity restore` heals reality after the end of the world; `/eternity recover` also puts back the blocks it took.
+- `/eternity story reset` forgets the whole story. Nothing it built is taken down.
+- `/eternity comet restore`, `/eternity inbetweener reset`, `/eternity champion restore`, `/eternity vault restore` and `/eternity grandmaster forget` reset each of those.
+See [[commands]].
++++
+
+# Performance
+
++++ The server lags when a black hole opens.
+Lower `combat.singularityBlocksPerTick` (700 by default), or set `combat.destroyTerrain=false` so his attacks stop eating blocks altogether.
++++
+
++++ The server stutters when the Champion breaks his planet.
+Lower `champion.chunksPerTick` (24 by default). The breaking takes longer but costs less per tick.
++++
+
++++ My frame rate drops when Eternity is near, or the screen effects are too much.
+Lower `client.presenceStrength` (0 to 2), and turn off `client.distortionShaders`, `client.screenShake` or `client.nexusWarp`. Turn on `client.reduceFlashing` to soften full-screen flashes. Each player can set these for themselves.
++++
+
+# Compatibility
+
++++ Another mod already uses one of Eternity's dimension ids.
+Each of the mod's dimensions has a config option: `tribunal.chamberDimension` (-1931), `nexus.dimension` (-1932), `champion.dimension` (-1933), `vault.dimension` (-1934) and `sovereign.dimension` (-1935). Change the clashing one.
++++
+
++++ I have Beyonder (HeroSMP) installed and the stone powers look different.
+That's intended. When Beyonder is present, Eternity's additions to the Infinity Stones stand aside and Beyonder's own take over.
++++
+
++++ The game crashes on startup saying a mod is missing.
+Eternity needs Lucraft: Core, InfinityCraft, HeroesExpansion, Galacticraft Legacy and Tickrate Changer. See [[requirements]].
++++
+
+@see start, requirements, config, griefing, commands, multiplayer
+
+=== page: controls
+title: Controls & Keybindings
+category: Start Here
+icon: minecraft:lever
+summary: Every key the mod adds, its default, and what it does.
+tags: keys, keybinds, controls, hotkeys, journal, fellowship, overcharge, slam
+order: 40
+---
+Eternity adds ten keys, all under the **Eternity** category in *Options > Controls*. Rebind any of them there.
+
+| Key | Default | What it does |
+| Story Journal | J | Opens the [[journal]]: your chapter, what to do now, and everything you've been told that matters |
+| Fellowship | K | Opens the [[fellowship]] menu: who you quest with, invitations, leaving |
+| Skip Dialogue Line | Enter | Finishes typing out the line being spoken, or moves on to the next |
+| Destroyer Armor: Slam | R | Inside the [[destroyer_armor]], brings both fists down and sends rings of force across the ground |
+| Destroyer Armor: Absorb with the Regulator | G | Raises the Astral Regulator set in the armour's chest at whatever you look at |
+| Destroyer Armor: Overcharge - Turn Up | Up arrow | Turns the selected overcharge part up one level (hold to speed up) |
+| Destroyer Armor: Overcharge - Turn Down | Down arrow | Turns the selected overcharge part down one level |
+| Destroyer Armor: Overcharge - Next Part | Right arrow | Selects the next overcharge part (Beam, Jets, Fists, Plating) |
+| Destroyer Armor: Overcharge - Previous Part | Left arrow | Selects the previous overcharge part |
+| Destroyer Armor: Overcharge - Cut All | Backspace | Turns every overcharge part off at once |
+
+The overcharge keys only work once the armour's Overcharge upgrade is forged.
+
+# Vanilla keys the mod uses
+
+| Where | Key | What it does |
+| In a conversation | 1-4, or Up/Down and Enter, or click | Pick an answer card |
+| In the Destroyer Armor | Inventory (E) | Opens the armour's systems menu |
+| In the Destroyer Armor | Hold Sneak | Climb out (never by accident) |
+| In the Destroyer Armor | Sprint / Jump | Charge / leap; with Ascension, double-tap Jump to fly |
+| In the Destroyer Armor | Mouse wheel | Pages through the ability bar (Lucraft's Shift + scroll can't reach it in there) |
+| In the armour's systems menu | 1-6 or mouse wheel over the tab rail | Switch pages |
+| The Grandmaster's rules | Hold Jump | Skip the rules cutscene |
+
+# Ability keys
+
+Powers from the [[regulator|Astral Regulator]], the [[stones|Infinity Stones]] and a [[synth|synthezoid body]] are Lucraft abilities. They sit on Lucraft Core's ability bar and use Lucraft's own ability keys, which you set under Lucraft Core's controls.
+
+?> Can't remember a key in the armour? Its controls are shown as you climb in, and the ability-bar hint is printed beside the bar.
+
+@see journal, fellowship, destroyer_armor, regulator, start
+
+=== page: commands
+title: Commands
+category: Reference
+icon: minecraft:command_block
+summary: Every command the mod adds, with its arguments and what it does.
+tags: commands, op, admin, eternity, tpdimension, fellowship, testing, cheat
+order: 10
+---
+The mod adds three commands. `/eternity` and `/tpdimension` need **operator level 2** (cheats on in singleplayer). `/fellowship` and `/eternity guide` are open to every player.
+
+In the tables, `<angle brackets>` are required and `[square brackets]` are optional. Where a `[player]` is optional, it defaults to you. Most `/eternity` subcommands are testing and server-admin tools; Eternity himself never talks in chat.
+
+# For everyone
+
+| Command | What it does |
+| `/eternity guide` | Opens this guide |
+| `/fellowship` | Says who you quest with |
+| `/fellowship menu` | Opens the fellowship menu (same as pressing K) |
+| `/fellowship invite <player>` | Asks someone to quest with you. The invitation lasts 2 minutes |
+| `/fellowship accept [player]` | Accepts an invitation (the most recent one if you don't name anyone). You leave any fellowship you were in |
+| `/fellowship decline [player]` | Turns an invitation down |
+| `/fellowship leave` | You go your own way, keeping everything you've seen |
+
+@cmd /fellowship invite <player>
+
+See [[fellowship]].
+
+# Eternity
+
+| Command | What it does |
+| `/eternity status` | His phase, dimension, position, health, whether his body is present, when the next rift opens, whom he hunts, and each player's stone types |
+| `/eternity summon` | He tears a rift open about 40 blocks in front of you and hunts you for 5 minutes |
+| `/eternity travel <dim>` | Sends him to another dimension |
+| `/eternity hunt [player]` | He hunts that player for 5 minutes |
+| `/eternity release` | Ends a hunt; he goes back to roaming |
+| `/eternity omen <1-6> [player]` | Plays a stone omen for that player. 6 includes the arrival heralds |
+| `/eternity stones [player]` | Lists the stones a player is carrying |
+| `/eternity wound <percent>` | Takes that share of his health, for testing |
+| `/eternity slay` | Starts the finale now. His body must be nearby (use `summon` first) |
+| `/eternity doom [0-1]` | Skips straight into the end of the world, at that progress (0 = just begun) |
+| `/eternity restore` | Heals reality after the unmaking or the void, closes his rifts, restores the tick rate and gives players back their game mode |
+| `/eternity recover` | Does what `restore` does, then puts back every block the end of the world took, clears the weather, and lifts anyone stuck in the ground back onto it. See [[griefing]] |
+| `/eternity reset` | Brings him back whole and roaming, and forgets every player's stones. Restores reality first if needed |
+
+> Commands that move him (`summon`, `travel`, `hunt`) fail while he is dead or the world is ending. Use `/eternity restore` and then `/eternity reset` first.
+
+See [[eternity]], [[eternity.finale]], [[eternity.unmaking]].
+
+# Relics
+
+| Command | What it does |
+| `/eternity relics` | Who claimed each one-true relic and how many days ago, and where every relic was last seen and who carried it |
+| `/eternity relics release <kind>` | Forgets a claim, so the next copy someone takes becomes the true one. Kinds: `tesseract`, `soul_stone`, `power_stone`, `mind_stone`, `reality_stone`, `time_stone` |
+
+See [[relics]].
+
+# The Cosmic Comet
+
+| Command | What it does |
+| `/eternity comet [status]` | Its phase, position, integrity, how long it has been out of sight, and who last struck it |
+| `/eternity comet summon` | Brings it into your sky (full space size if you are in space). Fails if it has been broken open |
+| `/eternity comet wound <percent>` | Damages it, for testing |
+| `/eternity comet depart` | Lets it slip away |
+| `/eternity comet restore` | Makes it whole and lets it return, even after it was broken open |
+
+See [[comet]].
+
+# The Living Tribunal
+
+| Command | What it does |
+| `/eternity tribunal [status]` | Whom he is coming for or judging, how many have been absorbed, and who has been cast out |
+| `/eternity tribunal summon [player]` | He takes them now |
+| `/eternity tribunal pardon <player>` | Lets someone he cast out back into the world |
+
+See [[tribunal]].
+
+# The Nexus, the In-Betweener, Order and Chaos
+
+| Command | What it does |
+| `/eternity nexus [player]` | Sends them into the Nexus of All Realities, at the hub |
+| `/eternity inbetweener [status]` | Whether his glass is whole, where his body is, where the Soul Gem is, whom he is talking to, and how long until Order and Chaos arrive |
+| `/eternity inbetweener visit [player]` | Sends them to the edge of his grey disc, facing the glass |
+| `/eternity inbetweener wrath` | Order and Chaos arrive now (only once his glass is broken) |
+| `/eternity inbetweener masters [player]` | Master Order and Lord Chaos turn to that player now. The player must be in the Nexus |
+| `/eternity inbetweener revive` | Puts him back in whole glass, colour and all. He keeps his memories of everyone |
+| `/eternity inbetweener reset` | Mends his glass, puts the gem back (unless a Soul Stone exists elsewhere), brings back him and his masters if absorbed, and wipes his memory |
+
+See [[nexus]], [[inbetweener]], [[order_chaos]].
+
+# Adam Warlock
+
+| Command | What it does |
+| `/eternity warlock [status]` | Where he is, what he is doing, his health, and whether he has evolved |
+| `/eternity warlock summon [player]` | He streaks down at them and fights |
+| `/eternity warlock showcase [player]` | He shows off every move in turn without hurting anyone |
+| `/eternity warlock fight` | He stops holding back |
+| `/eternity warlock calm` | He pulls his punches |
+| `/eternity warlock move <move>` | He does that move next: `taunt`, `flyby`, `combo`, `volley`, `beam`, `dive`, `cocoon` |
+| `/eternity warlock wound <percent>` | Damages him, for testing his cocoon and retreat |
+| `/eternity warlock dismiss` | He leaves |
+
+See [[warlock]].
+
+# The Champion and Tamarata
+
+| Command | What it does |
+| `/eternity champion [status]` | His story state, what he is doing, his rage, Tamarata's state and where the Power Stone is |
+| `/eternity champion visit [player]` | Sends them to Tamarata outside the Colosseum (or to the launch-pad island once the planet is broken) |
+| `/eternity champion summon [player]` | A Champion of their own, wherever they are, who fights them. He never breaks anything |
+| `/eternity champion showcase [player]` | The same, showing off every move harmlessly |
+| `/eternity champion move <move>` | He does that next: `flex`, `challenge`, `jab_cross`, `hook`, `uppercut`, `haymaker`, `grab`, `rush`, `pound`, `counter`, `roar`, `hammer`, `breaker` |
+| `/eternity champion rage <0-100>` | Sets his rage |
+| `/eternity champion break` | He loses his temper and breaks Tamarata (Tamarata must be loaded and whole) |
+| `/eternity champion strand` | Skips to him adrift in the wreck as the planet breaks |
+| `/eternity champion restore` | Him back in his Colosseum with the stone; Tamarata whole wherever it wasn't already broken, and new chunks whole again |
+| `/eternity champion dismiss` | Sends a summoned Champion away (not the one on Tamarata) |
+
+See [[tamarata]], [[champion]].
+
+# Odin's Vault
+
+| Command | What it does |
+| `/eternity vault [visit] [player]` | Sends them into Odin's Vault, at the foot of the steps |
+| `/eternity vault leave [player]` | Sends them back to wherever they came in from |
+| `/eternity vault status` | Who is inside, the Destroyer's timer and health, the guards, the Casket, Mjolnir and the Tesseract |
+| `/eternity vault wake` | The Destroyer wakes now |
+| `/eternity vault guards` | Two fresh Einherjar take their posts |
+| `/eternity vault calm` / `fight` | Everything in the vault pulls its blows, or stops pulling them |
+| `/eternity vault move <move>` | The Destroyer does that next: `punch`, `backhand`, `hammer`, `stomp`, `ray`, `sweep` |
+| `/eternity vault guard <move>` | The Einherjar do that next: `thrust`, `jab`, `sweep`, `bash`, `guard` |
+| `/eternity vault wound <percent>` | Damages the Destroyer, for testing its fall |
+| `/eternity vault restore` | Casket back on its pedestal, the treasures back on their stands, the Destroyer mended |
+| `/eternity vault armor [broken/full/forged]` | An empty Destroyer Armor in front of you: as claimed from the vault (`broken`), fit to run (`full`, the default), or with every upgrade forged (`forged`) |
+
+The Destroyer commands need someone inside the vault and the Destroyer standing. See [[vault]], [[destroyer]], [[einherjar]], [[destroyer_armor]].
+
+# The Grandmaster
+
+| Command | What it does |
+| `/eternity grandmaster [status]` | Where his board is, the game drawn as text, his cheats, Warlock and the pot |
+| `/eternity grandmaster begin [player]` | He lays his board out around that player now |
+| `/eternity grandmaster magus [player]` | He lays the board out for the later version of his game |
+| `/eternity grandmaster skip` | Straight to the game, nothing staked |
+| `/eternity grandmaster rules` | He explains the rules again, cutscene and all |
+| `/eternity grandmaster move <fx> <fy> <tx> <ty>` | Plays a move for the player (squares 0 to 6) |
+| `/eternity grandmaster move hint` | Forces a hint |
+| `/eternity grandmaster cheat` | He cheats now |
+| `/eternity grandmaster seize [lift]` | Forces the seizing of the board (later version of the game) |
+| `/eternity grandmaster strike <x> <y> [times]` | Strikes a square of the board as you would, 1 to 200 times |
+| `/eternity grandmaster end` | Packs the board away, puts back what it covered and returns the pot. Nothing is decided |
+| `/eternity grandmaster forget` | As `end`, and he forgets he ever came, so he can come again |
+| `/eternity grandmaster showcase [player]` | A Grandmaster with no board, running through his gestures |
+| `/eternity grandmaster act <state> [ticks]` | Makes every Grandmaster nearby perform a gesture (tab-complete lists them) |
+
+See [[grandmaster]].
+
+# Synthezoids
+
+| Command | What it does |
+| `/eternity synth [status]` | Whether you live in your own body or a synthezoid, and in what state |
+| `/eternity synth become <body> [stone]` | Builds a synthezoid where you stand and wakes you in it. Bodies: `vision`, `white_vision`, `ultron`. Stone: `solar` for a Solar Gem, or a stone name (`power`, `space`, `time`, `reality`, `soul`, `mind`) |
+| `/eternity synth leave` | Back into your own body |
+| `/eternity synth chip` | Gives you a Mind Chip of yourself |
+| `/eternity synths [slot]` | Opens the Link Glasses' synthezoid list (or that numbered one) |
+| `/eternity synthbeam [start/stop]` | Fires or releases a synthezoid body's beam |
+| `/eternity synthprojection` | Toggles a synthezoid body's projection |
+| `/eternity synthdensity <phase/dense>` | Toggles phasing or density |
+| `/eternity synthmenu` | Opens the synthezoid power menu |
+
+The `synths`, `synthbeam`, `synthprojection`, `synthdensity` and `synthmenu` commands are what the synthezoid abilities run behind the scenes. See [[synth]], [[synth.bodies]].
+
+# The story
+
+Story commands jump to or replay a point in the story, for testing and for running events on servers. Their names alone give away events, so they are folded away.
+
++++ Story commands (spoilers)
+| Command | What it does |
+| `/eternity story [status]` | Where every chapter stands, and what each player is to Warlock |
+| `/eternity story reset` | Forgets the whole story. Nothing it built is taken down |
+| `/eternity story journal` | Prints your journal as text |
+| `/eternity story hush` | Ends the conversation you're in |
+| `/eternity story answer <n>` | Gives answer n to whatever you're being asked (or queues it) |
+| `/eternity story phantoms <n> [answer]` | n make-believe players join every vote, for testing a party alone |
+| `/eternity story pose <who> [pose] [walk/shine/both/armed]` | One of the story's people in front of you, holding a pose |
+| `/eternity story forms` / `tear` | Shows a character's forms in turn |
+| `/eternity story begin` | Chapter 1 starts now: the village is found and the leaks begin |
+| `/eternity story leak [0-5]` | A piece of the north lands in front of you |
+| `/eternity story home` | The north takes from around your bed |
+| `/eternity story ragna` | Chapter 1's first meeting happens behind you |
+| `/eternity story village` | Builds the mound if needed and sends you to it |
+| `/eternity story goto <place>` | Sends you to a Chapter 1 location: `mound`, `ragna`, `step`, `graves`, `hall`, `door`, `ward` |
+| `/eternity story dress` | Rebuilds the mound and the barrow |
+| `/eternity story words` / `open` / `inner` | All keepers' words known; outer door open; inner door open |
+| `/eternity story lift` / `fall` / `reopen` / `vision` | Later Chapter 1 beats |
+| `/eternity story vault` / `aether` / `flame` / `warlock` / `betray` / `relight` | Chapter 2 beats (vault only, mostly) |
+| `/eternity story death [where]` | A visit that points at the next stone: `champion`, `glass`, `regulator`, `garden`, `waiting` |
+| `/eternity story visit [fury]` | An unasked visit |
+| `/eternity story devotion <n>` | Sets a hidden story value |
+| `/eternity story stance <stance>` | Sets what Warlock is to you |
+| `/eternity story champion` / `arena` / `debt` | Chapter 3: reset to arrival; start the duel; the debt |
+| `/eternity story sovereign [action]` | The Sovereign station: `status`, `visit`, `stage`, `open <room>`, `duel`, `ascent`, `look`, `seen`, `poses`, `yaws` |
+| `/eternity story rift` / `glass [betrayed]` | Chapter 4: a rift onto the Nexus; a scene at the glass |
+| `/eternity story bloom` | Chapter 5: a strange bloom near you |
+| `/eternity story garden [state]` | Chapter 5's garden: `here`, `reset`, `near`, `outside`, `hedge`, `bound`, `spared` |
+| `/eternity story near` / `outside` / `roots` / `price` | Chapter 5 positions and beats |
+| `/eternity story companion <ticket/call/dismiss>` | A companion's ticket, or calling and dismissing him |
+| `/eternity story reckoning` | The finale's confrontation, now |
+| `/eternity story aftermath [powerful/acquitted]` | The aftermath, in one of its versions |
+| `/eternity magusfight [action]` | The last fight, at once (also `/eternity story magusfight`): `start`, `give`, `ambush`, `grab`, `land`, `power`, `look <worn/cradle/slot/power/snap>`, `reach`, `snap`, `stop`, `status`, `odin`, `odinwin` |
++++
+
+See [[story]].
+
+# Teleporting between dimensions
+
+| Command | What it does |
+| `/tpdimension <player> <dim>` | Sends a player to a dimension's spawn, on safe ground (the End's spawn platform for dimension 1) |
+| `/tpdimension <player> <dim> <x> <y> <z>` | Sends them to exact coordinates. `~` is relative to where the player stands |
+
+@cmd /tpdimension @p -1932
+
+@see config, griefing, eternity, story, faq
+
+=== page: config
+title: Configuration
+category: Reference
+icon: minecraft:comparator
+summary: Every option in config/eternity.cfg, with its default, range and effect.
+tags: config, settings, cfg, options, balance, client, server
+order: 20
+---
+All settings live in `config/eternity.cfg`, created the first time the game starts. You can also change them in game under *Mods > Eternity > Config*; changes apply right away. Each heading below is a category in the file. Client options only affect the player who sets them. Everything else is decided by the server: when you join one, its settings stand in for yours until you leave, and your own file is never touched. Operators who edit the file while the server runs can apply it with `/eternity config reload`; dimension ids still need a restart.
+
+Ranges are inclusive. "Share" means a fraction from 0 to 1 (0.5 = 50%).
+
+# general
+
+| Key | Type | Default | What it does |
+| `destroyBlocks` | boolean | true | Master no-grief switch. When false nothing of the mod's breaks or rewrites blocks, whatever the other settings say. Story set pieces still happen. See [[griefing]] |
+| `relicTracker` | boolean | true | Whether the Relic Tracker points at anything. Off, its needle just spins |
+
+# roaming
+
+How [[eternity]] moves through the worlds.
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch for Eternity. When false he never appears: no rifts, no omens, no coming for whoever holds all six, and the story never calls him. One already here vanishes |
+| `minRiftMinutes` | int | 6 | 1-600 | Shortest time between two of his rifts |
+| `maxRiftMinutes` | int | 15 | 1-600 | Longest time between two of his rifts |
+| `encounterDelaySeconds` | int | 100 | 10-3600 | Seconds between a player completing all six stones and his arrival |
+| `repeatEncounterMinutes` | int | 30 | 1-1440 | Minutes before he comes back to someone who still holds all six |
+| `rebirthMinutes` | int | -1 | -1-100000 | Minutes after being slain before he reforms. -1 = never |
+| `blacklistedDimensions` | int list | empty | | Dimension ids he will never enter |
+| `riftLingerSeconds` | int | 30 | 0-600 | How long a rift stays open behind him. Step into it to follow him |
+| `spaceScale` | double | 8.0 | 1-20 | His size multiplier in Galacticraft space dimensions |
+
+# combat
+
+Fighting Eternity. See [[eternity.fight]] and [[eternity.attacks]].
+
+| Key | Type | Default | Range | What it does |
+| `stoneDamageScale` | double list | 0, 0.01, 0.03, 0.07, 0.14, 0.3, 1.0 | | Damage he takes, by how many stones the attacker holds (position = stone count, 0 to 6) |
+| `maxHitFraction` | double | 0.035 | 0.001-1 | Largest share of his health one hit can take |
+| `unmakeFraction` | double | 0.3 | 0-10 | Share of a victim's max health his touch removes when they hold all six stones |
+| `unmakeFractionUnworthy` | double | 1.0 | 0-10 | The same, when they don't hold all six |
+| `destroyTerrain` | boolean | true | | Whether his attacks tear up terrain (black holes, lance trenches, craters) |
+| `singularityRadius` | double | 40.0 | 4-64 | Event-horizon radius a black hole grows to. Larger in space |
+| `singularityBlocksPerTick` | int | 700 | 0-20000 | Blocks a black hole may devour per tick. Lower if it lags |
+| `regenPerSecond` | double | 0.01 | 0-1 | Share of health he regains per second when nobody worthy fights him |
+
++++ How stoneDamageScale works
+The list has seven numbers, one for each stone count from 0 to 6. With the defaults, 0 stones does nothing, 5 stones does 30%, and only 6 stones does full damage. Even at full damage, no single blow takes more than `maxHitFraction` of his health. The Astral Regulator's own powers bypass this list.
++++
+
+# apocalypse
+
+What happens if he dies and nobody contains him. See [[eternity.unmaking]].
+
+| Key | Type | Default | Range | What it does |
+| `worldCanEnd` | boolean | true | | Whether an uncontained death ends the world. When false, the universe heals after the supernova as if he had been contained |
+| `unmakingMinutes` | int | 30 | 1-100000 | Minutes reality spends coming apart before the final collapse |
+| `corruptTerrain` | boolean | true | | Whether the unmaking corrupts and tears apart terrain around players |
+| `oblivionErasesTerrain` | boolean | true | | Whether the final collapse erases the land around every player |
+
+# comet
+
+The [[comet|Cosmic Comet]], which holds the only Astral Regulator.
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false it never appears |
+| `overworldMeanHours` | double | 48.0 | 0.05-100000 | Average hours players spend in the overworld between sightings |
+| `spaceMeanHours` | double | 8.0 | 0.05-100000 | Average hours players spend in the space dimension between visits |
+| `spaceDimension` | int | -30 | | The space dimension it drifts through |
+| `escapeSeconds` | int | 180 | 5-3600 | Seconds beyond every player's render distance before it's gone |
+| `overworldAltitude` | int | 600 | 260-4000 | Height it flies at over the overworld |
+| `spaceAltitude` | int | 180 | 0-4000 | Height it drifts at in space |
+| `overworldSpeed` | double | 14.0 | 0.5-200 | Blocks per second over the overworld |
+| `spaceSpeed` | double | 2.5 | 0.1-200 | Blocks per second in space |
+| `spaceSightRange` | int | 2500 | 64-20000 | How far away it can be seen in space |
+| `spaceVisitMinutes` | int | 40 | 1-100000 | Minutes it lingers in space unless someone is close |
+| `radius` | double | 4.0 | 1-60 | Radius of the rock, in blocks |
+| `overworldHeatRange` | double | 80.0 | 4-1000 | Distance from its surface at which its heat starts to burn, over the overworld |
+| `spaceHeatRange` | double | 240.0 | 4-1000 | The same, in space |
+| `heatDamage` | double | 15.0 | 0-100000 | Damage per second at its surface, on top of the share below |
+| `heatMaxHealthShare` | double | 0.5 | 0-100 | Share of the victim's max health burned per second at its surface |
+| `overworldHeatScale` | double | 0.6 | 0-10 | Heat multiplier over the overworld |
+| `strikeReach` | double | 8.0 | 1-256 | How close to its hitbox you must be for blows to land |
+| `health` | double | 6000.0 | 1-10000000 | Damage it takes before it cracks open |
+| `maxHitFraction` | double | 0.03 | 0.0001-1 | Largest share of its health one blow can take |
+
++++ Why armour doesn't help against the heat
+Armour, resistance, enchantments and fire resistance do nothing against the comet's heat, and the `heatMaxHealthShare` part scales with your maximum health, so extra hearts don't help either. Only absorption soaks it up. Lower `heatDamage` and `heatMaxHealthShare` if your players find it impossible.
++++
+
+# tribunal
+
+The [[tribunal|Living Tribunal]].
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false he never comes |
+| `minDelayMinutes` | int | 8 | 0-100000 | Fewest minutes after Eternity is contained before he takes whoever did it |
+| `maxDelayMinutes` | int | 15 | 0-100000 | Most minutes before he comes |
+| `chamberDimension` | int | -1931 | | Dimension id of the Star Chamber |
+| `acquittalScore` | int | 11 | 0-12 | Points needed for acquittal, out of 12 (each answer scores 2 at best) |
+| `health` | double | 8000.0 | 1-10000000 | Damage he takes before he's beaten to his knees, if you fight him |
+| `perWorld` | int | 1 | -1-100000 | How many Living Tribunals a world holds. Once that many are absorbed, he never comes again. -1 = no limit |
+| `downSeconds` | int | 12 | 1-600 | Seconds he stays down when beaten |
+
+# nexus
+
+| Key | Type | Default | What it does |
+| `dimension` | int | -1932 | Dimension id of the [[nexus]] |
+
+# inbetweener
+
+The [[inbetweener|In-Betweener]] and [[order_chaos|Master Order and Lord Chaos]].
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false he isn't there |
+| `holdsSoulStone` | boolean | true | | Whether the Soul Stone is set in his brow (only if none exists elsewhere) |
+| `wrathSeconds` | int | 60 | 15-3600 | Seconds after his glass breaks before Order and Chaos arrive |
+| `wrathRadius` | int | 64 | 8-1024 | Anyone this close to the junction when they arrive must face them |
+| `shatterStrength` | double | 300.0 | 1-100000 | Total damage needed to break his glass |
+| `shatterBlow` | double | 12.0 | 0-10000 | The weakest blow his glass notices |
+| `mastersHealth` | double | 1500.0 | 1-10000000 | Damage Order and Chaos each take before they withdraw |
+| `mastersMaxHitFraction` | double | 0.02 | 0.0001-1 | Largest share of either's health one blow can take |
+| `castOutMinutes` | int | 5 | 0-100000 | Minutes he keeps his back turned after you offend him |
+
++++ How a blow is measured against shatterBlow
+A blow counts at your attack damage with the weapon in hand, plus its enchantments, scaled by how fully the swing was charged, with a critical if you land one. A charged Astral Regulator or the Power Stone in hand doubles it. Anything weaker than `shatterBlow` glances off and adds nothing toward `shatterStrength`.
++++
+
+# warlock
+
+[[warlock|Adam Warlock]].
+
+| Key | Type | Default | Range | What it does |
+| `health` | double | 600.0 | 1-1024 | Damage he takes before he's driven off |
+| `maxHitFraction` | double | 0.04 | 0.001-1 | Largest share of his health one blow can take (half again while landing or reeling) |
+| `damageScale` | double | 1.0 | 0-10 | Scales everything he does to you |
+| `cocoonStrength` | double | 0.2 | 0.01-10 | Damage his cocoon takes before breaking, as a share of his max health |
+| `evolvedHealth` | double | 0.65 | 0.01-1 | Share of his max health he comes out of an unbroken cocoon with |
+| `stoneToughness` | double | 3.0 | 1-100 | With the Power Stone in his brow, blows count this many times less, and the hit cap is halved |
+| `stoneDamage` | double | 1.6 | 0-10 | With the Power Stone in his brow, his blows are this many times heavier |
+
+# magus
+
+The last fight of the story. See [[magus]].
+
+| Key | Type | Default | Range | What it does |
+| `health` | double | 1000.0 | 1-1024 | His health in the fight. Emptying it doesn't beat him; he reels and comes back at half |
+| `maxHitFraction` | double | 0.03 | 0.001-1 | Largest share of his health one blow can take |
+| `warlockShare` | double | 0.5 | 0-4 | How much Adam Warlock's blows count against him, compared with a player's |
+| `warlockCanDie` | boolean | true | | Whether Warlock can die in that fight, gone for good |
+
+# odin
+
+Odin's part in the last fight.
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Whether he comes into the fight at all |
+| `health` | double | 1000.0 | 1-1024 | His health. Emptying it drives him back; he can't be killed |
+| `maxHitFraction` | double | 0.025 | 0.001-1 | Largest share of his health one blow can take |
+| `otherShare` | double | 0.5 | 0-4 | How much other fighters' blows count against him, compared with a player's |
+| `damage` | double | 1.0 | 0-4 | How hard his blows land on players |
+| `canWin` | boolean | true | | Whether a player falling while he's in the fight ends it in his favour. Off, the fight restarts as usual |
+
+# champion
+
+The [[champion|Champion of the Universe]] and [[tamarata|Tamarata]].
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false he isn't on Tamarata (the planet is still there) |
+| `dimension` | int | -1933 | | Dimension id of Tamarata |
+| `tierRequired` | int | 3 | 1-10 | Rocket tier needed to reach Tamarata |
+| `holdsPowerStone` | boolean | true | | Whether the Power Stone is in his brow (only if none exists elsewhere) |
+| `health` | double | 1500.0 | 1-100000 | His health. Knocked down, the stone heals him, so this only decides how often that happens |
+| `maxHitFraction` | double | 0.015 | 0.0001-1 | Largest share of his health one blow can take |
+| `damageScale` | double | 1.0 | 0-10 | Scales everything he does to you |
+| `rageGain` | double | 1.0 | 0-10 | How fast his rage builds when you make a fool of him |
+| `rageDecay` | double | 1.0 | 0-10 | How fast his rage cools while you trade blows honourably |
+| `destructionRadius` | int | 160 | 32-400 | How far from his arena Planet Breaker's wave erases Tamarata |
+| `chunksPerTick` | int | 24 | 1-256 | Chunks torn into rubble per tick while the planet breaks. Lower if the server struggles |
+
+# sovereign
+
+| Key | Type | Default | Range | What it does |
+| `dimension` | int | -1935 | | Dimension id of the Sovereign station |
+| `tierRequired` | int | 1 | 1-10 | Rocket tier needed to reach the station |
+
+# vault
+
+[[vault|Odin's Vault]], the [[destroyer|Destroyer]], the [[einherjar|Einherjar]] and the [[destroyer_armor|Destroyer Armor]].
+
+| Key | Type | Default | Range | What it does |
+| `dimension` | int | -1934 | | Dimension id of the vault |
+| `destroyer` | boolean | true | | Whether the Destroyer stands in its niche and wakes |
+| `einherjar` | boolean | true | | Whether Einherjar guards are posted on the steps |
+| `destroyerArmor` | boolean | true | | Whether the fallen Destroyer can be claimed and worn as the Destroyer Armor |
+| `fimbulwinter` | boolean | true | | Whether the Casket can let the whole Fimbulwinter out at once |
+| `destroyerDelay` | int | 20 | 0-3600 | Seconds after someone enters before the Destroyer wakes |
+| `destroyerHealth` | double | 800.0 | 1-100000 | The Destroyer's health |
+| `destroyerArmour` | double | 0.12 | 0-1 | Share of a blow that gets through from anyone not wielding something worthy |
+| `destroyerMaxHitFraction` | double | 0.06 | 0.0001-1 | Largest share of its health one blow can take (a tenth of that without something worthy) |
+| `destroyerDamageScale` | double | 1.0 | 0-10 | Scales everything the Destroyer does to you |
+| `destroyerRepairMinutes` | int | 20 | 0-100000 | Minutes until a fallen Destroyer is replaced |
+| `einherjarHealth` | double | 60.0 | 1-10000 | Each guard's health |
+| `einherjarDamage` | double | 8.0 | 0-1000 | Damage of a guard's spear thrust (armour reduces it) |
+| `casketChangesTerrain` | boolean | true | | Whether the Casket of Ancient Winters freezes the world it's used in |
+| `casketWinterRadius` | int | 96 | 16-256 | How far the Fimbulwinter reaches when the Casket is held open until full, then released |
+| `casketIceAge` | boolean | true | | Whether land the Fimbulwinter covers turns to frozen biomes for good (surface worlds only) |
+| `einherjarArmourDrop` | double | 0.5 | 0-1 | Chance a fallen guard drops each armour piece |
+| `einherjarWeaponDrop` | double | 1.0 | 0-1 | Chance a fallen guard drops his spear, and separately his shield |
+| `armorHealth` | double | 400.0 | 1-100000 | The Destroyer Armor's base integrity, before upgrades |
+| `armorPunchDamage` | double | 24.0 | 0-10000 | Damage of the armour's punch |
+| `armorSlamDamage` | double | 30.0 | 0-10000 | Damage at the centre of its slam |
+| `armorRayDamage` | double | 5.0 | 0-10000 | Ray damage, five times a second |
+| `armorChangesTerrain` | boolean | true | | Whether its fists break soft blocks and its ray sets fires (never in the vault; needs `mobGriefing`) |
+| `armorLavaBurn` | double | 1.0 | 0-100 | How hungry its furnace is. 1 = normal, 0 = never burns lava |
+| `armorClaimedIntegrity` | double | 0.1 | 0.01-1 | Integrity it has when first claimed from the fallen Destroyer |
+| `armorBossShare` | double | 0.6 | 0-10 | How hard the mod's bosses hit the armour (see below) |
+
++++ How armorBossShare works
+Boss attacks take a share of a player's maximum health. If you're inside the Destroyer Armor, the same share comes off `armorBossShare` times the armour's base integrity. At 1 the armour is worth no more than its pilot against bosses; at the default 0.6 it lasts about two thirds longer; lower values make it tougher still.
++++
+
++++ Damage-scale settings
+`damageScale` (Warlock, Champion), `destroyerDamageScale` and `synthezoids.damageScale` multiply everything that creature does. Their blows take shares of your maximum health through armour. For example, the Destroyer's punch takes 18%, the Champion's haymaker 30% and Warlock's fly-by 30%. At 0.5 each takes half as much; at 0 they do nothing.
++++
+
+# grandmaster
+
+The [[grandmaster|Grandmaster]] and his board.
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false he never comes (operators can still call him) |
+| `stonesToCome` | int | 5 | 1-6 | Stones someone must hold before he comes to them |
+| `boardStrength` | int | 16 | 1-200 | Blows his board takes before it breaks. A blow on the Mind Stone's square counts four |
+| `warlockDepth` | int | 3 | 1-5 | Moves Adam Warlock looks ahead when he plays. More is stronger and slower |
+| `grandmasterDepth` | int | 4 | 1-5 | Moves the Grandmaster looks ahead when he plays |
+| `magusRivalry` | int | 8 | 1-40 | In a later version of the game, cheats made over the board before it's taken from him |
+
+# story
+
+The [[story]].
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false, the story never starts on its own (one already under way stops where it is), Warlock and the Magus come for nobody, the Sovereign is only a place, and the vault keeps its Tesseract. Operators can still drive it with `/eternity story` |
+| `leakStartDays` | int | 2 | 0-100 | In-game days into a new world before the story's first signs appear |
+| `leakMinutesMin` | int | 4 | 1-120 | Fewest minutes between those signs |
+| `leakMinutesMax` | int | 9 | 1-240 | Most minutes between them |
+| `ragnaAfterLeaks` | int | 3 | 0-50 | Signs that must land before the first meeting |
+| `leaksReachHome` | int | 5 | -1-100 | Signs after the first meeting before they start taking from around your bed. -1 = never |
+| `aetherChangesWorld` | boolean | true | | Whether a story effect rewrites the ground around your home, a block at a time, for good |
+| `fellowships` | boolean | true | | Whether players who answer or finish conversations together become a fellowship automatically. When false, only by `/fellowship invite` |
+
+# stones
+
+Eternity's additions to the [[stones|Infinity Stones]]. All of it stands aside while Beyonder (HeroSMP) is installed.
+
+| Key | Type | Default | Range | What it does |
+| `powerUp` | boolean | true | | Slotting the sixth stone plays the power-up: 20 seconds where the snap is locked and the gauntlet strains you. Anyone too weak to lift Mjolnir dies of it |
+| `timeStoneCharge` | boolean | false | | Limits the Time Stone's slowing and speeding of time to a draining charge |
+| `timeStoneRechargeSeconds` | int | 30 | 1-3600 | Seconds for an empty Time Stone charge to refill |
+| `timeStoneSlowDrain` | double | 0.67 | 0.01-100 | How fast slowed time drains the charge |
+| `timeStoneSpeedDrain` | double | 1.0 | 0.01-100 | How fast sped-up time drains the charge |
+| `mindControlSeconds` | int | 120 | 1-3600 | Seconds the Mind Stone holds a mind (the thrall also breaks free at one heart) |
+| `scarSeverity` | double | 1.0 | 0-10 | How deeply each snap burns the arm that makes it. 0 = no burns |
+| `scarHealPerDay` | double | 0.75 | 0-100 | How much of a burn heals per Minecraft day |
+| `scarsCripple` | boolean | true | | Whether deep burns weaken, slow and finally cripple the player |
+| `scars` | boolean | true | | Whether snapping burns the arm at all |
+| `gauntletWear` | boolean | true | | Whether each snap wears the gauntlet down |
+| `timeStone` | boolean | true | | Whether the Time Stone can slow, speed and reset time |
+| `mindControl` | boolean | true | | Whether the Mind Stone can take control of minds |
+
++++ Snap burns in numbers
+A burn of 1 is one ordinary snap. Most snaps cost 1, a creative snap 0.5, killing half 1.5, recreating 2, and destroying the stones 7.5, which fuses the gauntlet's metal into the arm at once. Burns are kept per arm, through death. A fused arm (7 or more) heals at half the `scarHealPerDay` pace. See [[snap]].
++++
+
+# synthezoids
+
+[[synth|Synthezoids]].
+
+| Key | Type | Default | Range | What it does |
+| `enabled` | boolean | true | | Master switch. When false no mind can be copied, the Cradle won't build, and synthezoid bodies and the Synth Glasses have no powers |
+| `uploadSeconds` | int | 10 | 1-600 | Seconds the Neural Transfer Device takes to copy a mind |
+| `buildSeconds` | int | 90 | 5-3600 | Seconds the Regeneration Cradle takes to build a synthezoid |
+| `vibraniumCost` | int | 12 | 1-64 | Vibranium ingots every synthezoid body takes |
+| `health` | double | 200.0 | 1-1024 | A synthezoid's health. Common weapons ring off it |
+| `damageScale` | double | 1.0 | 0-10 | Scales everything a synthezoid does to whoever it fights |
+| `wakeInSynthezoid` | boolean | true | | Dying while a synthezoid holds your Mind Chip wakes you in it, wherever it is loaded |
+
+# client
+
+Per-player presentation. Changing these never affects anyone else, and you keep your own on any server.
+
+| Key | Type | Default | Range | What it does |
+| `presenceStrength` | double | 1.0 | 0-2 | Strength of the darkening, fog and dread while Eternity shares your dimension |
+| `screenShake` | boolean | true | | Camera shake during encounters and the finale |
+| `reduceFlashing` | boolean | false | | Softens full-screen flashes and stills the Nexus view. Turn on if flashing light bothers you |
+| `forcedGaze` | boolean | true | | Lets Eternity drag your view toward him when he stares at you |
+| `distortionShaders` | boolean | true | | Post-processing distortion (chromatic split, desaturation) at key moments |
+| `nexusWarp` | boolean | true | | The gently leaning, breathing horizon in the Nexus |
+| `healthCounter` | boolean | true | | Shows your true health in the bottom left, and keeps big health pools to one row of hearts |
+| `fightMusic` | boolean | true | | The mod's fight music (Eternity, the Tribunal, the Grandmaster's table, the Magus) |
+| `ambientSounds` | boolean | true | | Eternity's ambience: the drone and whispers while he's near, the hum of the Nexus and the Star Chamber, the vault settling. Its volume follows the Ambient/Environment slider |
+
+?> Running a server that must not be griefed? Only `destroyBlocks=false` is needed. It overrides `destroyTerrain`, `corruptTerrain`, `oblivionErasesTerrain`, `casketChangesTerrain`, `armorChangesTerrain` and `aetherChangesWorld`.
+
+@see griefing, commands, requirements, faq
+
+=== page: griefing
+title: The No-Grief Switch
+category: Reference
+icon: minecraft:barrier
+summary: How destroyBlocks stops the mod breaking blocks, what it leaves alone, and how /eternity recover puts the world back.
+tags: grief, griefing, destroyBlocks, terrain, server, recover, scars, protection
+order: 30
+---
+One setting, `destroyBlocks` in the general section of `config/eternity.cfg`, decides whether anything of the mod's may break or rewrite the world's blocks. Set it to `false` and none of the destructive effects below touch a block, whatever their own settings say. The fights, attacks and damage all still happen; only the blocks are spared.
+
+# What it stops
+
+| Source | Its own setting (also needed) | What stops |
+| [[eternity.attacks]] | `combat.destroyTerrain` | Black holes devouring terrain, void lances carving trenches, starfall and eruption craters |
+| [[regulator]] powers | `combat.destroyTerrain` | The same terrain damage from the wielded powers (Starfall, Shatter, Singularity, Void Lances and others) |
+| [[eternity.unmaking]] | `apocalypse.corruptTerrain`, `apocalypse.oblivionErasesTerrain` | Land turning strange, pieces drifting into the sky, holes onto nothing, and the final erasure |
+| [[destroyer_armor]] | `vault.armorChangesTerrain`, plus the `mobGriefing` game rule | Its fists breaking soft blocks, landings breaking ground, its ray starting fires |
+| The Casket of Ancient Winters | `vault.casketChangesTerrain`, `vault.casketIceAge` | Freezing water, crusting lava, snow, ice spikes, the Fimbulwinter and its permanent ice age |
+| A Chapter 2 story effect | `story.aetherChangesWorld` | The ground around your home being rewritten block by block |
+| Chapter 1's signs reaching home | `story.leaksReachHome` | Blocks around your bed turned to snow and turf |
+
+Each of these also has its own switch, so you can turn off just one. `destroyBlocks=false` overrides them all at once.
+
+> The Destroyer Armor and the Casket never change blocks inside Odin's Vault, and the Casket never does in the Star Chamber or the Nexus, whatever the config says.
+
+# What still happens
+
+Story set pieces are part of how the story is told, so the switch leaves them alone:
+
+- The Champion's Planet Breaker on [[tamarata|Tamarata]] (it only ever affects that dimension).
+- Doorways opening, the barrow and the mound being built, and the pieces of the north landing in Chapter 1.
+- The [[grandmaster|Grandmaster's]] board rising around you. Everything it covers is kept and put back exactly when he is done.
+- The garden of Chapter 5 being built and taken down, and its hedge.
+- The scenes aboard the Sovereign station.
+
+Arm burns from snapping (see [[snap]]) are not block changes and aren't affected either; use `stones.scarSeverity` for those.
+
+# Putting the world back: /eternity recover
+
+When the end of the world changes a block, the mod first writes down what the block was, along with any chest or other contents. This record, the **Scars ledger**, is saved with the world (as `eternity_scars`) and survives restarts. Only the first change to each block is kept, so later changes don't overwrite the original.
+
+@cmd /eternity recover
+
+`/eternity recover` does three things:
+
+1. Everything `/eternity restore` does: reality heals, rifts close, the tick rate goes back to normal, and players get their game mode back.
+2. It clears the overworld's weather and removes levitation from everyone.
+3. It starts putting the recorded blocks back, 4,000 per tick, with their contents. It only restores a block where the spot is now air or still holds something the unmaking left, so **anything a player has built since is never overwritten.** When it's finished, anyone standing inside the ground is lifted onto it.
+
+The work continues across restarts until it's done. The command tells you how many blocks it has to put back.
+
+!> The ledger only covers the end of the world. Craters from Eternity's attacks, black holes and the Destroyer Armor are not recorded and can't be recovered. If you want those protected, turn the switch off before they happen.
+
+# For addon makers
+
+Addons should check `EternityAPI.mayDestroyBlocks()` (the switch plus `destroyTerrain`) or `EternityAPI.mayGrief()` (the switch alone) before breaking blocks. See [[api]].
+
+@see config, commands, eternity.unmaking, eternity.attacks, destroyer_armor, api
+
+=== page: api
+title: Addon API
+category: Reference
+icon: minecraft:writable_book
+summary: For developers: how to add beings to the Astral Regulator, write cosmic abilities and listen to Eternity's events.
+tags: api, addon, developer, modding, java, regulator being, events, force, ability bar
+order: 40
+---
+Eternity has a Java API for addons in the package `com.matoon.eternity.api`. Everything in that package is kept stable from one release to the next; `EternityAPI.API_VERSION` (currently `1.0.0`) says which version you have. The rest of the mod is public Java too, but it can change without notice.
+
+# Setting up
+
+Running `./gradlew build` on the Eternity source makes two extra jars in `build/libs`:
+
+| Jar | What it holds | Use it to |
+| `Eternity-1.12.2-<version>-dev.jar` | The whole mod, unobfuscated | Compile against, and run in your dev client's `run/mods` with Eternity's own dependencies |
+| `Eternity-1.12.2-<version>-api.jar` | The API package and its sources | Compile against on its own, unless you extend `CosmicAbility` (its superclass is in the full jar) |
+
+Then depend on Eternity in your `@Mod` annotation: `dependencies = "required-after:eternity"`.
+
+# What's in the package
+
+| Class | What it is |
+| `EternityAPI` | The one entry point: the Regulator, the stones, the world, harm, and the story |
+| `RegulatorBeing` | A being the Astral Regulator can hold, with its powers, energy and tooltip entry. Built with `RegulatorBeing.builder(id)` |
+| `CosmicAbility` | A base for Lucraft abilities that act once on their key |
+| `Force` | The ability-bar frame colours used by the mod's beings and stones |
+| `event.RegulatorAbsorbEvent` | A Regulator has taken a being in |
+| `event.SnapEvent.Pre` / `.Post` | Someone with all six stones snaps (cancellable) / a snap worked |
+| `event.StoryBeatEvent` | A story beat is recorded for the first time |
+
+# Ability-bar colours
+
+Every Lucraft ability Eternity adds is framed in the colour of whoever it belongs to:
+
+| Force | Frame |
+| Eternity | magenta |
+| The Living Tribunal | brown |
+| Master Order | white |
+| Lord Chaos | cyan |
+| The In-Betweener | gray |
+| Death | black |
+| Space / Mind / Reality / Power / Time / Soul Stone | light blue / yellow / red / purple / green / orange |
+
+Tint your own abilities with `Force.X.tint(ability)` or `EternityAPI.tint(ability, EnumAbilityBarColor.X)`. Abilities a `RegulatorBeing` grants are tinted with its `bar(...)` colour automatically.
+
+# Adding a being to the Astral Regulator
+
+Register in pre-init. From then on, whenever a Regulator holding your being is in a hand or in the Destroyer Armor's chest, its powers appear on the ability bar, its energy is added to the Regulator's output, and the tooltip lists it.
+
+Build it with `RegulatorBeing.builder("myaddon:galactus")`, chain the methods below, finish with `.build()`, and pass the result to `EternityAPI.registerBeing(...)`.
+
+| Builder method | What it sets |
+| `.name(langKey, colour)` | Its name and colour in the Regulator's tooltip, e.g. `.name("entity.myaddon.galactus.name", 0x8FD0FF)` |
+| `.header(langKey, colour, colour)` | The heading over its powers in the tooltip |
+| `.bar(EnumAbilityBarColor.X)` | The ability-bar frame colour for its powers |
+| `.energy(long)` | Forge Energy per tick it adds to the Regulator, e.g. `.energy(750_000_000L)` |
+| `.powers(keys...)` | The powers listed in the tooltip. Names come from `myaddon.abilities.<key>.name`, icons from `myaddon:textures/abilities/<key>.png` |
+| `.grants((entity, map) -> ...)` | Puts the actual abilities into the map, e.g. `map.put("devour", new AbilityDevour(entity).setMaxCooldown(200))` |
+| `.entity(Class)` | The creature the Regulator can be used on |
+| `.sensedBy((player, held) -> ...)` | Client-side guess whether a raise will absorb something, used only to swing the hand |
+| `.absorbedBy((player, regulator, hand, held) -> ...)` | Server-side: find your beaten creature, call `EternityAPI.absorb(regulator, "myaddon:galactus")`, remove the creature, and return true |
+
+On the client you can also call `being.setFigure((shrink, time) -> ...)` to draw your being turning inside the Regulator's lens.
+
+- `absorbedBy` runs on the server when a Regulator is raised. Beings are tried in registration order (Eternity's own first); the first one that returns true takes it.
+- You can skip `sensedBy` and `absorbedBy` and call `EternityAPI.absorb(stack, id)` from your own fight instead.
+- `EternityAPI.newRegulator(ids...)` makes a Regulator already holding beings, for loot or rewards, without firing the event.
+
+# Writing an ability
+
+Extend `CosmicAbility` for a power that acts once on its key.
+
+1. Give the class a constructor that takes only the entity and calls `super(entity, iconLocation)`.
+2. Implement `protected boolean use()`. It runs on the server and returns whether the power went off; no cooldown starts if it returns false.
+3. Register an `AbilityEntry` for the class in `RegistryEvent.Register<AbilityEntry>`, as for any Lucraft ability: `new AbilityEntry(AbilityDevour.class, new ResourceLocation("myaddon", "devour"))`.
+
+?> A typical `use()` picks a target with `EternityAPI.sighted(entity, 40D)` and hits it with `EternityAPI.strike(target, EternityAPI.cosmicDamage("devour", entity), 0.25F)`, so the hit works on players in the Destroyer Armor too.
+
+
+# Events
+
+All are posted on `MinecraftForge.EVENT_BUS`, on the server.
+
+| Event | When |
+| `RegulatorAbsorbEvent` | A Regulator has taken a being in (Eternity's or an addon's) |
+| `SnapEvent.Pre` | Someone with all six stones snaps. Cancel it and the snap fails, with no wear or burn |
+| `SnapEvent.Post` | A snap worked: the gauntlet has worn and the arm is burned |
+| `StoryBeatEvent` | A story beat is recorded for the first time (for a player, or for the world when the player is null) |
+
+# Everything else in EternityAPI
+
+| Area | Methods |
+| Regulator | `beings`, `being`, `regulator`, `isRegulator`, `absorbed`, `absorb`, `newRegulator`, `holds`, `holdsCharged`, `energyPerTick` |
+| Bar colours | `tint`, `color(EnumInfinityStone)` |
+| Stones | `wields`, `snap`, `snapMode`, `dust`, `timeRate`, `setTimeRate`, `resetTimeRate` |
+| World | `mayDestroyBlocks`, `mayGrief`, `erase`, `carve`, `teleport`, `nexusDimension`, `vaultDimension`, `starChamberDimension`, `sovereignDimension`, `tamarataDimension`, `aim`, `sighted` |
+| Harm | `cosmicDamage`, `strike`, `shove`, `place`, `pilotedArmor`, `sheltered` |
+| Story | `storyEnabled`, `hasSeen`, `see`, `worldHasSeen`, `worldSee`, `fellows`, `fellowship`, `devotion`, `shout` |
+
+# Rules to follow
+
+These are the rules Eternity itself follows:
+
+- Anything that breaks or rewrites blocks checks `mayDestroyBlocks()`, which respects the server's no-grief switch. See [[griefing]].
+- Boss attacks should land through `strike`, `shove` and `place`, so a player inside the Destroyer Armor is fought the same way. Area attacks should skip anyone `sheltered`; the armour around them is hit instead.
+- Name your story beats `<modid>:<name>` so they never collide with Eternity's.
+
+> The full developer notes are in `docs/API.md` in the mod's source.
+
+@see regulator, griefing, snap, story, destroyer_armor
+
+=== page: creative_tab
+title: The Creative Tab
+category: Reference
+icon: eternity:astral_regulator
+summary: The animated cosmic Eternity tab in the creative inventory, and what it holds.
+tags: creative, tab, inventory, items, regulator
+order: 50
+---
+Everything from the mod that you can carry is in one creative tab, **Eternity**. Its icon is the fullest Astral Regulator there is, holding every being the mod has.
+
+# What it looks like
+
+The tab is animated, so it's easy to find among other tabs:
+
+- **The tab itself:** a breathing violet haze with a gold heart surrounds it on every creative page, and three sparks with tails circle its Regulator.
+- **The panel:** a window into the space Eternity is made of. Violet and teal nebulae drift, a galaxy turns slowly behind the slots, and stars twinkle and sometimes flare into four-pointed sparks.
+- **The frame:** gold with a violet inner line, a gem at each corner, and two motes of light chasing each other around it.
+- **The slots:** wells of dark glass whose lower rims glow in a slow wave across the grid.
+- **The title:** "Eternity" written in a wave of gold, white and violet.
+- **The scrollbar:** a crystal knob.
+
+The layout matches vanilla's exactly, so nothing moves.
+
+# What's in it
+
+| Group | Items |
+| Relics | Relic Tracker; Astral Regulator in three versions: empty, holding Eternity, and holding every being |
+| Odin's Vault | Casket of Ancient Winters; Einherjar Helm, Cuirass, Greaves and Boots; Einherjar Spear and Shield |
+| The story | The Champion's Ticket, Rune-Stone, the Strange Blooms (Glass Bell, Ember-Fern, Lantern-Head, Blackleaf) |
+| Synthezoids | Neural Transfer Device, Mind Chip, Link Glasses, Solar Gem, Vibranium Plating, Neural Lattice, Holographic Lens, Synthetic Tissue, Regeneration Cradle, Synthezoid Chamber, Synthezoid Terminal |
+
+> Building blocks that only appear in the mod's own places (the vault, the Sovereign station, the board, the hedge) aren't in the tab. See [[items]] for the full list.
+
+!> The Astral Regulator from the tab is a real one, powers and all. There is meant to be only one per world, found inside the [[comet]]. Handing one out from creative skips a large part of the mod.
+
+@see items, regulator, tracker, synth
+
+=== page: items
+title: Item & Block Index
+category: Reference
+icon: minecraft:chest
+summary: Every item and block the mod adds, with its registry name and what it's for.
+tags: items, blocks, index, list, registry, ids, recipes
+order: 60
+---
+Every item and block Eternity registers. Use the registry name with `/give` (for example `/give @p eternity:relic_tracker`). Items marked *craftable* have a recipe you can look up in a recipe viewer.
+
+Relics from other mods, like the Infinity Stones, the gauntlet, the Tesseract and Mjolnir, are covered in [[stones]], [[gauntlet]] and [[relics]].
+
+# Relics and tools
+
+| Name | Registry name | What it's for |
+| Relic Tracker | `eternity:relic_tracker` | Compass pointing at the nearest relic in your dimension (craftable). [[tracker]] |
+| Astral Regulator | `eternity:astral_regulator` | The only thing that can contain Eternity; grants the powers of whatever it holds. [[regulator]] |
+| The Champion's Ticket | `eternity:champion_ticket` | Hold it up to call a certain ally to your side, and again to send him away. [[champion]] |
+
+# Odin's Vault
+
+| Name | Registry name | What it's for |
+| Casket of Ancient Winters | `eternity:casket_of_ancient_winters` | Unleashes a freezing gale; can't be destroyed. [[vault]] |
+| Einherjar Helm | `eternity:einherjar_helm` | Asgardian guard armour, harder than diamond. [[einherjar]] |
+| Einherjar Cuirass | `eternity:einherjar_cuirass` | Chest piece of the same set. [[einherjar]] |
+| Einherjar Greaves | `eternity:einherjar_greaves` | Leg piece of the same set. [[einherjar]] |
+| Einherjar Boots | `eternity:einherjar_boots` | Boots of the same set. [[einherjar]] |
+| Einherjar Spear | `eternity:einherjar_spear` | Five-block reach; hold use to draw back and lunge. [[einherjar]] |
+| Einherjar Shield | `eternity:einherjar_shield` | Lasts twice as long as a shield and throws back close attackers. [[einherjar]] |
+| Vault Stone | `eternity:vault_stone` | Building block of the vault. [[vault]] |
+| Vault Light | `eternity:vault_light` | The vault's glowing lattice. [[vault]] |
+| Vault Runes | `eternity:vault_runes` | Rune-carved vault wall. [[vault]] |
+| Vault Gate | `eternity:vault_gate` | The vault's doors, leading back where you came from. [[vault]] |
+| Vault Brazier | `eternity:vault_brazier` | The vault's lamps. [[vault]] |
+| Vault Tread | `eternity:vault_tread` | The vault's steps. [[vault]] |
+
+The [[destroyer_armor|Destroyer Armor]] is a creature you climb into, not an item.
+
+# The story
+
+| Name | Registry name | What it's for |
+| Rune-Stone | `eternity:rune_stone` | A carved memorial stone; use it to read it. It remembers whose it was. [[story.ch1]] |
+| Barrow Door | `eternity:barrow_seal` | A carved stone door in Chapter 1. [[story.ch1]] |
+| Strange Bloom | `eternity:strange_bloom` | Four glowing plants that don't belong here: Glass Bell, Ember-Fern, Lantern-Head, Blackleaf. [[story.ch5]] |
+| The Gardener's Hedge | `eternity:garden_thorn` | Thorns that only one thing can break. [[story.ch5]] |
+| Husk of the Gardener's Hedge | `eternity:garden_thorn_husk` | What the hedge leaves behind. [[story.ch5]] |
+| The Grandmaster's Board | `eternity:board` | The squares of his game board. [[grandmaster]] |
+
+# The Sovereign station
+
+All found only aboard the station. See [[story.sovereign]].
+
+| Name | Registry name | What it's for |
+| Sovereign Gold | `eternity:sovereign_hull` | The station's golden hull |
+| Sovereign Light-Seam | `eternity:sovereign_light` | Glowing seams in the hull |
+| Sovereign Glass | `eternity:sovereign_glass` | The station's windows |
+| Iris Door | `eternity:sovereign_door` | The station's doors |
+| Birthing Cocoon | `eternity:cocoon` | An opened cocoon |
+| Unopened Cocoon | `eternity:cocoon_sealed` | A sealed cocoon |
+| Growing-Vat | `eternity:vat` | A vat in the station's labs |
+| Capsule of the Ascended | `eternity:ascended_pod` | A glass capsule |
+| Records Console | `eternity:sovereign_console` | The station's records |
+
+# Synthezoids
+
+| Name | Registry name | What it's for |
+| Neural Transfer Device | `eternity:neural_transfer_device` | Copies a mind onto a Mind Chip (craftable). [[synth]] |
+| Mind Chip | `eternity:mind_chip` | Holds a copied mind; shows as Programmed Chip or Programmed Mind Chip once written. [[synth]] |
+| Link Glasses | `eternity:synth_glasses` | Link to and command your synthezoids (craftable). [[synth]] |
+| Solar Gem | `eternity:solar_gem` | A gem to set in a synthezoid's brow in place of a stone (craftable). [[synth.bodies]] |
+| Vibranium Plating | `eternity:vibranium_plating` | The shell of every synthezoid machine (craftable). [[synth.chamber]] |
+| Neural Lattice | `eternity:neural_lattice` | Heart of the Cradle, Terminal, Link Glasses and Neural Transfer Device (craftable). [[synth.chamber]] |
+| Holographic Lens | `eternity:holographic_lens` | For the Terminal's screen and the Link Glasses (craftable). [[synth.chamber]] |
+| Synthetic Tissue | `eternity:synthetic_tissue` | Flesh woven with vibranium for printing bodies (craftable). [[synth.chamber]] |
+| Regeneration Cradle | `eternity:regeneration_cradle` | Builds synthezoid bodies (craftable). [[synth.chamber]] |
+| Synthezoid Chamber | `eternity:synth_chamber` | Part of the synthezoid machinery (craftable). [[synth.chamber]] |
+| Synthezoid Terminal | `eternity:synth_terminal` | The machine's control screen (craftable). [[synth.chamber]] |
+
+?> Stone Finders from older worlds turn into Relic Trackers automatically.
+
+@see creative_tab, relics, regulator, tracker, vault, synth
+
+=== page: credits
+title: Credits & About
+category: Reference
+icon: eternity:astral_regulator
+summary: Who made Eternity, the mods it builds on, and where its sounds come from.
+tags: credits, about, author, thanks, license, sounds, freesound, version
+order: 90
+---
+**Eternity** is a Minecraft 1.12.2 Forge mod by **233Neon**: "Something vast moves between the worlds. Gather the stones, and it will come for you."
+
+| Field | Value |
+| Mod id | `eternity` |
+| Version | 2.0.0 |
+| Minecraft | 1.12.2 |
+| Forge | 14.23.5.2847 |
+| Author | 233Neon |
+
+# Built on
+
+Eternity stands on the work of these mods and their authors:
+
+- **Lucraft: Core** by Lucraft: abilities, the ability bar, superpowers and the Infinity Stone framework.
+- **InfinityCraft:** the Infinity Stones and the gauntlet.
+- **HeroesExpansion** by Lucraft: Norse villages, the Tesseract, Mjolnir and Stormbreaker.
+- **Galacticraft Legacy** by the Galacticraft team: space, rockets and planets.
+- **Tickrate Changer** by Guichaguri: bending the speed of time.
+- **Minecraft Forge** and the MCP mappings.
+
+# Sounds
+
+Sounds come from Freesound, by thatjeffcarter, zimbot, couchhero, lilmati, twistedlemon, takkyi, ilmari_freesound, suonho, johnnie_holiday, klankbeeld, robinhood76 and newlocknew.
+
+The Grandmaster's music uses his theme from *Marvel Super Heroes*, Handel's Sarabande in D minor, *All the King's Men*, and Saint-Saëns' *Danse Macabre*.
+
+# Characters
+
+Eternity, the Living Tribunal, the In-Betweener, Master Order and Lord Chaos, Adam Warlock, the Champion, the Grandmaster, the Destroyer, the Einherjar, Vision and the other characters come from Marvel Comics. Eternity is a fan work and is not affiliated with or endorsed by Marvel.
+
+@see home, requirements, api

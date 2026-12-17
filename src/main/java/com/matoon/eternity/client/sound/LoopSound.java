@@ -85,7 +85,9 @@ public class LoopSound extends MovingSound {
                 zPosF = (float) player.posZ;
             }
         }
-        if (stopping && current < 0.003F) {
+        if (stopping && current < 0.003F || !com.matoon.eternity.EternityConfig.client.ambientSounds
+                && com.matoon.eternity.client.ClientSettings.isAmbience(this)) {
+            // Faded out, or ambience the player has just turned off.
             donePlaying = true;
         }
     }

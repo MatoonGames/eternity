@@ -1,0 +1,25 @@
+# The guide's page files, in the order they are read. See docs/GUIDE_FORMAT.md.
+# Which game and mod version this guide is for, then the categories in the order the sidebar shows them.
+# A category with " / " in its name is a group inside the one before it.
+edition: Eternity 2.0.0 for Minecraft 1.12.2 (Forge)
+category: Start Here | minecraft:book
+category: Eternity | eternity:astral_regulator
+category: Relics | eternity:relic_tracker
+category: Infinity Stones | heroesexpansion:tesseract
+category: The Story | minecraft:writable_book
+category: The Story / Book I | minecraft:written_book
+category: Cosmic Beings | minecraft:totem_of_undying
+category: Places | minecraft:ender_eye
+category: Places / Odin's Vault | eternity:einherjar_helm
+category: Synthezoids | eternity:solar_gem
+category: Multiplayer | minecraft:cake
+category: Reference | minecraft:command_block
+
+home.guide
+reference.guide
+eternity.guide
+stones.guide
+story.guide
+beings.guide
+vault.guide
+synth.guide

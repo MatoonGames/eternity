@@ -665,7 +665,7 @@ final class VaultStory {
 
     /** Someone told Warlock they would stop, and took another: he comes for them, already evolved. */
     private void betrayal(MinecraftServer server, long now) {
-        if (now % 40 != 0) {
+        if (now % 40 != 0 || !StoryDirector.enabled()) {
             return;
         }
         StoryData d = data();

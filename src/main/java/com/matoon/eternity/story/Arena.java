@@ -333,7 +333,7 @@ final class Arena {
      */
     private void keepInArena() {
         StoryData data = story.data();
-        if (!data.seen(IN_ARENA) || heist >= 0 || warlockLeaving) {
+        if (!data.seen(IN_ARENA) || heist >= 0 || warlockLeaving || !StoryDirector.enabled()) {
             return;
         }
         EntityAdamWarlock w = warlock;

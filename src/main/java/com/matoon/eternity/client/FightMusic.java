@@ -142,6 +142,9 @@ public final class FightMusic {
         } else if (magusNear()) {
             want = EternitySounds.MUSIC_SOVEREIGN;
         }
+        if (!com.matoon.eternity.EternityConfig.client.fightMusic) {
+            want = null;
+        }
         play(want, volume);
         quiet();
     }

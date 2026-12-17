@@ -89,6 +89,9 @@ public final class SnapScars {
 
     /** A snap made with the hand on {@code side}, burning it deeper, the burn flaring for everyone to see. */
     static void burn(EntityPlayerMP player, EnumHandSide side, float amount) {
+        if (!com.matoon.eternity.EternityConfig.stones.scars) {
+            return;
+        }
         set(player, side, get(player, side) + amount);
         cripple(player);
         send(player, side == EnumHandSide.RIGHT ? MsgScars.FLARE_RIGHT : MsgScars.FLARE_LEFT, null);

@@ -33,7 +33,7 @@ public class AbilityMindControl extends AbilityAction {
 
     @Override
     public boolean action() {
-        if (!(entity instanceof EntityPlayerMP) || isCoolingdown()) {
+        if (!(entity instanceof EntityPlayerMP) || isCoolingdown() || !com.matoon.eternity.EternityConfig.stones.mindControl) {
             return false;
         }
         EntityPlayerMP owner = (EntityPlayerMP) entity;

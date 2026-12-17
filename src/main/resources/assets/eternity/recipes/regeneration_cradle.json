@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PNP", "TUT", "BFB"],
+  "key": {
+    "P": { "item": "eternity:vibranium_plating" },
+    "N": { "item": "eternity:neural_lattice" },
+    "T": { "item": "eternity:synthetic_tissue" },
+    "U": { "item": "minecraft:totem_of_undying" },
+    "B": { "type": "forge:ore_dict", "ore": "blockVibranium" },
+    "F": { "item": "lucraftcore:hv_capacitor" }
+  },
+  "result": { "item": "eternity:regeneration_cradle" }
+}

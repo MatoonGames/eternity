@@ -1,0 +1,47 @@
+=== page: home
+title: The Eternity Guide
+category: Start Here
+icon: eternity:astral_regulator
+summary: Everything about the mod in one place: the being, the stones, the story, the machines, and every setting and command.
+tags: wiki, index, contents, welcome, front page
+order: 0
+---
+Something vast moves between the worlds. **Eternity** is a cosmic horror that drifts from dimension to dimension. The Infinity Stones draw it to you, and you'll need a lot more than a sword to survive it. Around it the mod builds a full story with cosmic beings who want the same stones you do, a vault of Asgardian weapons, a walking Destroyer you can pilot, synthetic bodies you can live in, and an ending that can unmake the world.
+
+This guide covers all of it. Click any gold link to go deeper; links work like a browser's. Click a folded box to open it for the exact numbers and mechanics.
+
+?> New here? Start with [[start]], then read [[eternity]] so you know what is coming for you.
+
+# Where to go
+
+@categories
+
+# Quick answers
+
+- **What do I do first?** Read [[start]]. In short: explore, find a stone, and the world starts to change around you.
+- **How do I find the stones?** Craft a [[tracker]]. Its needle points at the nearest relic in your dimension. See [[stones]].
+- **How do I beat Eternity?** You can't hurt him without stones, and only all six really count. See [[eternity.fight]].
+- **What happens if he dies?** Reality starts to collapse. Only the [[regulator]] can stop it. See [[eternity.finale]].
+- **Will the mod wreck my world?** It can. Every way it damages terrain can be switched off. See [[griefing]] and [[config]].
+- **Can I play with friends?** Yes. Form a fellowship and vote on story choices together. See [[multiplayer]].
+- **What are the keys?** All of them are on [[controls]].
+- **Where's the command list?** On [[commands]]. Everyone can run `/eternity guide`; every other command needs operator rights.
+
+# Reading this guide
+
+| To | Do this |
+|---|---|
+| Open the guide in game | Type `/eternity guide`, or `/eternity guide <page>` to jump straight to a page |
+| Go back or forward | The **<** and **>** buttons, your mouse's side buttons, or Alt+Left / Alt+Right |
+| Search | Click the search box or press Ctrl+F, or just start typing; press Enter to open the top result |
+| Open a folded box | Click its title |
+| Read a spoiler | Click the dark bar, or press **Show the page** on story pages |
+| Use a command | Press **Copy**, or **Chat** to put it in the chat box ready to run |
+| Keep a copy | Press **Save** to write the whole guide as one HTML file and open it in your browser |
+
+!> Story pages are hidden behind a spoiler warning, and story details on other pages sit behind dark bars. Nothing is revealed until you click it.
+
+@cmd /eternity guide
+@cmd /eternity guide stones
+
+@see start, eternity, stones, story, controls, commands, faq

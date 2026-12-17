@@ -34,7 +34,7 @@ public final class GauntletWear {
 
     /** One snap's wear, or all of it at once. */
     public static void wear(ItemStack stack, boolean melt) {
-        if (stack.isEmpty()) {
+        if (stack.isEmpty() || !com.matoon.eternity.EternityConfig.stones.gauntletWear) {
             return;
         }
         if (!stack.hasTagCompound()) {

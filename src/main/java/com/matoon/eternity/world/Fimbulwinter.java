@@ -67,7 +67,7 @@ public final class Fimbulwinter {
     /** Lets the winter in the casket out, all at once, round whoever held it. */
     public void unleash(EntityPlayer by) {
         World world = by.world;
-        if (!(world instanceof WorldServer)) {
+        if (!(world instanceof WorldServer) || !EternityConfig.vault.fimbulwinter) {
             return;
         }
         double radius = EternityConfig.vault.casketWinterRadius;

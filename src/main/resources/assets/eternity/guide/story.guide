@@ -1,0 +1,1349 @@
+=== page: story
+title: The Story
+category: The Story
+icon: heroesexpansion:space_stone
+summary: How Eternity's story finds you, how its chapters are built, and how talking, choosing and voting work.
+tags: story, quest, chapters, dialogue, choices, plot, campaign
+order: 0
+spoiler: false
+model: eternity:norse setLook=1
+---
+Eternity has a full story that runs alongside normal survival play. You don't start it from a menu: a couple of in-game days into a new world, something starts happening near you, and the story follows from there. It never pauses the game, nothing marks an answer as right, and what you choose stays chosen.
+
+?> Press **J** at any time to open the [[journal]]. It always says which chapter you are in and what to do next.
+
+# How it starts
+
+The story begins on its own in a new world, about two in-game days in (`story.leakStartDays`). Strange things start landing near you, out under the open sky. Follow them. You don't need to be anywhere special, and the first real turn of the story waits until you have made some progress (smelted iron or visited the Nether), so it won't land on you while you are still punching trees.
+
+To switch the whole story off, set `story.enabled` to `false` in the [[config]]. With it off, nothing leaks, nobody comes looking for you, and Odin's Vault keeps its Tesseract.
+
+# How it is built
+
+The story is a chain of chapters, each one built around one Infinity Stone and the being who keeps it. Each chapter ends by pointing you at the next.
+
+| # | Chapter | Stone |
+| 1 | [[story.ch1]] | Space |
+| 2 | [[story.ch2]] | Reality |
+| 3 | [[story.ch3]] | Power |
+| 3b | [[story.sovereign]] (a branch) | Power |
+| 4 | [[story.ch4]] | Soul |
+| 5 | [[story.ch5]] | Time |
+| 6 | [[story.ch6]] | Mind |
+| - | [[story.reckoning]] and [[story.endings]] | all six |
+
+Some choices and some defeats send the story down a different road, with different people and a different last fight. The [[story.choices]] page lists every branch, but it is all spoilers.
+
+## Nobody gives you a waypoint
+
+Every goal has three clues, and any two are enough:
+
+- **Told:** a character says something true that only makes sense alongside something else.
+- **Found:** something in the world confirms it.
+- **Felt:** a mechanic: the [[tracker]] swinging, a stone humming, a vision.
+
+The [[journal]] keeps everything you have been told, so if you skimmed a conversation, the clue is still there.
+
+# Talking
+
+Everything anyone says appears in a speaker panel at the foot of the screen, with a live portrait of whoever is talking, their name and title, and the words typed out as they speak. The world keeps going behind it.
+
+- Press **Enter** to finish a line that is still typing; press it again to move to the next line. (Rebindable: Controls, "Skip Dialogue Line".)
+- When you can answer, your answers rise above the panel on cards. Click one, press its **number**, or pick with **up/down** (or W/S) and **Enter**.
+- Some answers are actions in italics, such as *(Say nothing.)*. **Escape** picks the silent answer when there is one.
+- Taking too long can count as an answer too. Usually it counts as silence.
+
+!> Nothing tells you which answer is "good". The answers differ in what you want, not in tone, and many of them quietly move things you can't see: who trusts you, who wants you, what someone will do later.
+
+# Playing with others
+
+A conversation belongs to everyone standing in it. With friends, every answer becomes a [[voting|vote]], and players who quest together share one story through a [[fellowship]]. See [[multiplayer]].
+
+# Commands
+
+Players don't need any commands. Operators can check and steer the story:
+
+@cmd /eternity story status
+
+@cmd /eternity story journal
+
+@cmd /eternity story hush
+
+@cmd /eternity story answer <n>
+
+@cmd /eternity story reset
+
+`status` shows where every chapter stands and what each player is to the one rival who follows you through the story. `hush` ends the conversation you are in. `answer` gives answer *n* to whatever you are being asked (or the next question). `reset` makes the story forget everything; nothing it built is taken down. Each chapter page lists its own test commands.
+
+@see start, journal, fellowship, voting, multiplayer, story.ch1, commands, config
+
+=== page: story.ch1
+title: Chapter 1: The Oath
+category: The Story / Book I
+icon: heroesexpansion:space_stone
+summary: The first chapter: pieces of a distant place fall across your world, and the trail leads to a village and what it keeps.
+tags: oath, tesseract, space stone, ragna, hrafn, barrow, draugr, village, leaks, stranger
+order: 10
+spoiler: true
+model: eternity:norse setLook=3
+---
+Pieces of a Norse village's land start falling across your world, because the ward on the Tesseract it keeps for Odin is failing. Follow the pieces to the village, help Hrafn open the barrow under its burial mound, give the oath at the inner door in the right order, and carry the cube out. You end the chapter holding the **Space Stone**.
+
+# How it starts
+
+1. About **2 in-game days** into a new world (`story.leakStartDays`), the leaks begin.
+2. Every **4 to 9 minutes** (`story.leakMinutesMin` to `leakMinutesMax`), a "piece of the north" lands near someone who is out under the sky: a disc of snowed-over turf and podzol set into whatever is there, with a thump you can hear from far off and snow still falling on it.
+3. Some pieces carry things: a spruce boat and a wet cod, a door standing in its posts with no house, a carved bowl, a split shield with a raven on it, a grave-stone. The second one always carries a grave-stone.
+
+?> Each piece skids as it lands. Its tail of torn turf and snow points **away** from where it was thrown from. Read two or three together and they point back at the village. Pieces also land more often the nearer you are.
+
+!> Ignore it long enough (`story.leaksReachHome`, 5 more pieces after Ragna) and the leaks reach your home: blocks round your bed turn to snow and podzol, a villager near it vanishes, an animal is gone from its pen. **Nothing taken comes back.** Pets are never taken.
+
+# Where to go
+
+The village is the nearest **Norse village** generated by HeroesExpansion. Its Tesseract is not in the hall: it is under the burial mound just outside the village, a grassy hill with a carved stone door in its side.
+
+# Walkthrough
+
+## Ragna
+
+1. Once you have smelted iron or been to the Nether, and at least 3 pieces have landed (`story.ragnaAfterLeaks`), a person is caught in one. It comes down behind you, out of sight. The journal says "Something came down with the last piece of the north" and gives the distance.
+2. Go to it. A woman lies half inside a disc of northern ground, her legs fused into the stone she arrived with, a washing line beside her. A woman in mourning kneels with her, holding her hand. Come close and your view eases over to them.
+3. Ragna dies. The woman in mourning closes her eyes and talks to you. **Everything she tells you is true**, including the direction of the village, which she gives as a real compass direction from where Ragna fell.
+4. She walks away. The journal now keeps the direction and Ragna's coordinates.
+
+?> If you reach the village (within about 100 blocks) before anyone has found Ragna, she was taken anyway, somewhere nobody saw. Her stone is already standing, and Hrafn is at it.
+
+## The village and Hrafn
+
+5. Find **Hrafn**, Ragna's brother, at her new grave-stone beside the path to the mound. The woman in mourning is among the stones too.
+6. Tell him about Ragna (or hold out her grave-stone, if you carried one off). He explains the oath: the cube stays under the mound until Odin asks for it back, the doors open only to his family's blood, and the dead who guard it are his ancestors.
+7. On the way to the mound he stops and asks about the woman at the graves.
+
+?> **Read every stone.** Right-click a grave-stone to read it. Each keeper of the oath cut their own line of it on their stone. Carry one off and it remembers whose it was.
+
+## The barrow
+
+8. Stand with Hrafn at the barrow door and use it. He cuts his palm and lays it on the stone: the **outer door** opens.
+9. Inside, a stair goes down to a long hall: four graves cut into each wall, the dead lying in them, and the stones of the first keepers at the heads of three.
+10. Read the keepers' stones in the hall. The journal lists every line you have read, under each keeper's whole name.
+11. At the end of the hall is the **inner door**, carved with the oath. Stand with Hrafn and use it, then tell him which line comes next, **oldest first**.
+
+### Solving the oath
+
+The oath has five lines, one per keeper. The order is in their names: each keeper after the first was the child of the one before.
+
++++ The full answer
+| Order | Keeper | Line | Stone |
+| 1 | Ulf | "What the One-Eyed gave into our hands, we keep." | Barrow, deepest grave |
+| 2 | Asgerd Ulfsdottir | "Under the earth, under the stone, out of the light." | Barrow |
+| 3 | Bjorn Asgerdsson | "We do not open it. We do not sell it. We do not ask what it is." | Barrow |
+| 4 | Sigrid Bjornsdottir | "Until the One-Eyed comes himself and asks for it back." | Beside the path, near Ragna's |
+| 5 | Eirik Sigridsson | "And whoever of us breaks it, our dead will take." | Thrown out into the world by the second leak |
++++
+
+- The answers at the door name each keeper in full, but they are listed alphabetically, which gives nothing away.
+- **"How does it go?"** is always an answer. Hrafn states the rule. After one wrong line he spells out the first link; after two he simply tells you whose line is next.
+- *(Step back.)* leaves the door as it is.
+
+!> A wrong line wakes the keeper whose words should have come (or one of their kin). That draugr gets up and hunts whoever is in its barrow. **Draugr can't be killed:** knock one down and it lies there a while, then gets up. It lies back down once it has been knocked down or has hunted long enough.
+
+## The cube
+
+12. Past the inner door the Tesseract hangs over an altar in a ring of failing ward-light. Hrafn won't touch it ("Don't let me touch it."). Take it.
+13. The oath breaks. Every draugr in the barrow wakes and turns on Hrafn. He tells you to go.
+14. **Get out.** The barrow seals behind you, and the fight goes on below.
+
++++ Choice: what you say to Hrafn as the dead rise
+| Answer | What happens |
+| "Come with me." | "If I go up, they follow me up. Into the village." He stays. |
+| "I'll hold them." | "They're not yours to hold." He stays. |
+| *(Go.)* | You go. |
+
+Whatever you say, he stays below: if he ran, the dead would follow him into the village.
+
+If you stay in the barrow instead of leaving, the fight goes on until Hrafn falls in front of you, and the woman in mourning comes down the stair behind you and kneels by him. The falling action then plays right there.
++++
+
+## Afterwards
+
+15. The leaks stop. The barrow stays shut until **dawn**.
+16. Go back down. Hrafn lies among his ancestors, and the woman in mourning is kneeling by him. She admits she knew what would happen.
+17. She tells you the cube was kept in Odin's treasure room long before it came here, that there is another one in there, and that Odin is asleep but won't sleep for ever.
+
+# The way on
+
+Hold the cube. Every half a minute or so it flickers with a vision of where it was kept: a tall hall, treasures in bays, a wall of light. **Right-click it while the vision is showing** and it takes you there. At any other time it works as a normal Tesseract. This leads into [[story.ch2]].
+
+# What you earn
+
+- The **Space Stone** (the Tesseract), the true relic. See [[stones.space]] and [[relics]].
+
++++ Test commands (operators)
+@cmd /eternity story begin
+
+@cmd /eternity story leak [0-5]
+
+@cmd /eternity story ragna
+
+@cmd /eternity story village
+
+@cmd /eternity story goto <ragna, mound, step, graves, hall, door, ward>
+
+- `begin`: the ward starts failing now (the village is found and the leaks start).
+- `leak`: a piece lands in front of you (turf, boat, door, bowl, shield, stone). `home`: the north takes from round your bed.
+- `village`: puts up the mound if needed and sends you to its door. `dress`: rebuilds the mound and barrow.
+- `words`, `open`, `inner`: every line known; outer door open; inner door open.
+- `lift`: the cube out of the ward with you in front of it. `fall`, `reopen`: Hrafn falls now; the barrow opens now.
+- `vision`: the cube shows you the vault next, if you're holding it.
++++
+
+@see story, story.ch2, stones.space, tracker, journal, story.choices
+
+=== page: story.ch2
+title: Chapter 2: The Vault
+category: The Story / Book I
+icon: infinity:reality_stone
+summary: The second chapter, in Odin's treasure room: what sits on the cube's old stand, who wakes when you touch it, and who else came for it.
+tags: vault, aether, reality stone, eternal flame, destroyer, einherjar, warlock, death, truce, rival
+order: 20
+spoiler: true
+model: eternity:destroyer
+---
+The Tesseract takes you into Odin's Vault, where the cube's old stand now holds the **Aether**. Take it and it pours into you and wakes the Destroyer. Adam Warlock arrives for the same thing, and the woman in mourning finally shows you what she is. Set the Aether at the Eternal Flame and it becomes the **Reality Stone**.
+
+# How it starts
+
+Right-click the Tesseract while it shows you the vision of the vault (see [[story.ch1]]). You arrive in [[vault|Odin's Vault]].
+
+# Walkthrough
+
+1. **The guards.** The Einherjar fight you as usual (see [[einherjar]]). When one falls, he stays where he fell, and the woman in mourning comes up the steps behind you, out of your sight, and kneels by each of them in turn.
+2. **Find the stand.** In a bay on the right, where the Tesseract used to sit, is a lantern of old bronze and black stone with red light folding slowly through a slit round its middle. That is the Aether.
+3. **Use it.** The lantern breaks, the Aether pours into you, and the [[destroyer]] wakes.
+4. **Beat the Destroyer**, or make for the doors.
+5. **Warlock comes.** Adam Warlock comes up the steps once the Destroyer falls, or meets you on the steps if you reach the doors with the Aether before that (the vault stands still while you talk). See "The reveal" below.
+6. **The Eternal Flame.** Bring the Aether to the Chalice of Muspelheim, in the deepest bay on the right, and use it. The Flame draws the Aether out of you in a red stream, flares white, and sets it into the **Reality Stone**. The chalice is dark from then on.
+
+?> The red veins at the edge of your screen lean toward the Eternal Flame while you are in the vault: the side facing it grows longer and brighter.
+
+## With the Aether in you
+
+- Red veins grow in from the edges of your sight, beating slowly.
+- Blocks near you flicker into red sandstone, bone or nether wart for a moment.
+- About two creatures in five that try to target you lose interest for a while.
+- **In the overworld, a block or three round your home is rewritten into its red twin every half a minute, for good** (`story.aetherChangesWorld`).
+- If you leave the vault with it, the vault flickers in front of you every half a minute or so. Right-click (with the cube or an empty hand) while it does to go back.
+
+!> Don't carry the Aether around longer than you need to. The changes to your home are permanent.
+
+# The reveal
+
+Warlock sees what nobody else in the room can: the souls of the dead guards going into the woman in mourning. He names her: **Death**. She admits it, and changes in front of you into a different shape, the one she wears for people she wants something from. She tells you she has sent you back every time you died, and what she wants: ||all six stones on one hand, yours, and then the snap: half of everything that breathes, gone at once||. See [[death]].
+
++++ Choice 1: Death's first question
+| Answer | What happens |
+| "Why?" | "Because I want something only living hands can do." |
+| "What do you want?" | "The stones. All six of them, on one hand. Yours." |
+| "Get away from me." | She laughs and steps closer. Devotion -1. |
++++
+
++++ Choice 2: after she explains
+| Answer | What happens |
+| "Never." | She smiles as if you'd said yes. Devotion -1. |
+| "What would I get?" | Devotion +2. |
+| *(Say nothing.)* | "The quiet ones are my favourite." Devotion +1. |
+
+Devotion is how far you have fallen for her. It changes how she looks and how she treats you later. See [[death]].
++++
+
++++ Choice 3: Warlock's offer (the big one)
+Warlock asks you to give him the stones so he can take them where she can't reach. You can ask "Where?" ("Where I'm from. The Sovereign keep what's theirs."), "To your mother." ("...Yes."), or "Why should I trust you?" first. Then:
+
+| Answer | Warlock's stance | Notes |
+| "All right." | **Truce** | "Then stop. Don't take another one. If you do, I'll know." Devotion -1. |
+| "No." | **Rival** | He'll try to take them from you. An honest no earns +1 trust. Devotion +1. |
+| *(Say nothing.)* (10 s) | **Rival** | He reads it in your face. No trust gained. |
+
+!> **Breaking a truce.** If you promised and then take any stone you didn't hold when you promised, Warlock comes one to three minutes later, already evolved, and fights you. His stance becomes **Betrayed**.
++++
+
++++ Choice 4: "Were you?"
+Death: "He was made to obey someone. He thinks you were too. Were you?"
+
+| Answer | What happens |
+| "Yes." | "Then obey me." Devotion +2. |
+| "No." | "Then it's your hand, and your choice." |
+| *(Say nothing.)* | She only smiles. Devotion +1. |
+
+She never answers it, but your answer is remembered.
++++
+
+# The way on
+
+After the vault, the next time something living dies at your hand under an open sky, Death is standing over it. She turns her face to the sky, past the last blue world, and raises a fist as if holding up a belt. That points to [[story.ch3]].
+
+# What you earn
+
+- The **Reality Stone**, the true relic. See [[stones.reality]].
+- Warlock's stance toward you: truce or rival.
+
++++ Test commands (operators)
+@cmd /eternity story vault
+
+- `vault`: into the vault. `aether`: the Aether into you. `flame`: the Flame sets it. `warlock`: Warlock comes up the steps.
+- `betray`: Warlock comes for a broken promise. `relight`: the Flame burns and the Aether is back in its lantern.
++++
+
+@see story.ch1, story.ch3, vault, destroyer, einherjar, warlock, death, stones.reality
+
+=== page: story.ch3
+title: Chapter 3: The Champion
+category: The Story / Book I
+icon: infinity:power_stone
+summary: The third chapter, far out past the planets: a fighter who has never lost, a rival who wants the same prize, and someone watching from the stands.
+tags: champion, tamarata, power stone, colosseum, planet breaker, warlock, galacticraft
+order: 30
+spoiler: true
+model: eternity:champion
+---
+Fly a tier-3 rocket to **Tamarata**, past Neptune, and face the Champion of the Universe in his Colosseum. If Warlock is your rival he joins the fight, and when the planet breaks he may tear the Power Stone out of the Champion and use it against you. Win, trade the stranded Champion a rocket, and he pays his debt with the way to the next stone.
+
+# How it starts
+
+After [[story.ch2]], kill something living under an open sky. Death stands over it, turns her face up past the moon, past the red planet, to the last blue world and beyond, and raises a fist like a championship belt.
+
+- **Told:** past the last blue world; a fighter; a belt.
+- **Found:** Galacticraft's map shows [[tamarata|Tamarata]] just past Neptune.
+- **Felt:** in space, the [[tracker]] swings toward it.
+
+# Where to go
+
+Tamarata needs a **tier-3 rocket** (`champion.tierRequired`). Bring fuel and oxygen. See [[champion]] for the fight itself and [[tamarata]] for the planet.
+
+# Walkthrough
+
+1. Land on Tamarata and find the Colosseum. The journal gives its distance once you are there.
+2. Death sits in the stands. She has been at every fight the Champion has ever had, waiting for him to lose. He has noticed.
+3. **A word before the bell.** The first call-out holds everyone: the Champion squares up, and if Warlock is your **rival** or **betrayed**, he streaks down and hangs between you. They talk, then a bell starts the fight.
+4. **Fight.** The Champion can't be knocked down. The bar over him is his **temper**, not his health: every blow you land and every one of his you make miss makes him angrier. See [[champion]].
+5. **Planet Breaker.** Make him angry enough and he breaks his own world. Everything stops while Tamarata comes apart.
+6. The Champion is left adrift in the wreck. He wants a **rocket**: right-click him with one and the stone in his brow is yours.
+7. **The debt.** Once he has his rocket and you have his stone, he pays what he owes: where the next stone is ("a thing in a glass jar, where all the worlds touch") and a warning about Death.
+
+## If Warlock is in the ring
+
+The fight is a real free-for-all: Warlock picks a target each move and goes for the Champion as often as for you.
+
+- The Champion's blows can wear Warlock down but stop at 30% of his health. **Only a player can beat Warlock.**
+- Beaten by you, Warlock cocoons, hatches and leaves: "Ask her what balance means."
+- If you die before the planet breaks, Warlock and the Champion keep fighting each other until you walk back in.
+
+### When the planet breaks with Warlock still in the fight
+
+If Warlock is still there (not beaten, not gone) when Tamarata breaks, he swoops onto the drifting Champion, tears the Power Stone out of his brow and sets it in his own. He bursts with it, throwing everyone back, and the fight in the wreck is his and yours alone.
+
+| With the stone in him | |
+| Your blows | count a third (`warlock.stoneToughness`), and no single blow takes as much |
+| His blows | 1.6x heavier (`warlock.stoneDamage`) |
+| Pace | twice as fast, more fly-bys, nine-bolt volleys, the beam far more often, no cocoon |
+| Look | purple gem burning on his brow, purple lightning, boss bar "Adam Warlock (Power Stone)" |
+
++++ Outcome: you beat him
+The stone tears out of his brow and flies to the nearest of you, yours and claimed. The Champion is still robbed and still wants his rocket. His debt line changes: "And you took it off him, with it burning in him."
++++
+
++++ Outcome: you fall
+If anyone falls, or nobody is left to fight him, Warlock goes home with the stone: "Mother will have something to show for me after all." This opens the **Sovereign branch**: see [[story.sovereign]].
++++
+
+!> In a [[fellowship]], one of you falling isn't the party losing. Warlock only leaves with the stone once nobody is left standing.
+
+# The way on
+
+The Champion's debt points you to the Nexus: see [[story.ch4]]. If he never tells you (he left in someone else's rocket, or you got the stone some other way), Death tells you herself at your next kill.
+
+# What you earn
+
+- The **Power Stone**. See [[stones.power]].
+- If you helped the robbed Champion home, his **ticket**, which calls him to your side later (see [[story.sovereign]] and [[story.ch5]]).
+
++++ Test commands (operators)
+@cmd /eternity story champion
+
+`champion` replays the chapter from arrival: the Champion and his world whole, the stone back in his brow, and nobody yet called out, robbed or owed. If Warlock only carried the stone home, that is undone too. `arena` and `debt` play the call-out or the debt scene with the nearest Champion. Set Warlock's stance with `/eternity story stance <rival>` (or truce, betrayed, refused, ally).
++++
+
+@see story.ch2, story.sovereign, story.ch4, champion, tamarata, warlock, stones.power
+
+=== page: story.sovereign
+title: Chapter 3 Branch: The Sovereign
+category: The Story / Book I
+icon: infinity:power_stone
+summary: What happens if you fall after the planet breaks and your rival takes the prize home: a golden station in orbit, and something waiting there.
+tags: sovereign, ayesha, magus, warlock, station, moon, branch, power stone, ally
+order: 35
+spoiler: true
+model: eternity:norse setLook=6
+---
+If Warlock leaves Tamarata with the Power Stone, you follow him to the **Sovereign**, a golden station in orbit beside your own world. You walk its halls, learn what his mother was making of him, and witness the arrival of **the Magus**. You don't get the Power Stone here: the Magus takes it. But Warlock becomes your **ally**, and the rest of the story runs on a different road.
+
+# How it starts
+
+You fall in the wreck of Tamarata while Warlock has the Power Stone (see [[story.ch3]]). When you wake, Death is standing near. She looks back at your own world, and just beside it, then cups her hands round nothing and opens them empty.
+
+# Where to go
+
+The [[sovereign|Sovereign station]] is a Galacticraft moon of the Earth: a **tier-1 rocket** reaches it (`sovereign.tierRequired`). Gold everywhere, and nobody comes to meet you.
+
+?> Falling off the station puts you back on the landing ring.
+
+# Walkthrough
+
+The station's iris doors light once you have seen enough of the hall before them. The journal tracks each step.
+
+1. **The landing ring**, then the **atrium**: her statue with its face cut away. Start at the console beside it. Her recorded voice plays from the consoles.
+2. **The Hall of Cocoons.** Walk to the great one at the end: his, split open.
+3. **The vats.** What the vats rejected gets up when you walk in among them. Put them down.
+4. **The archive.** Read at least three of her records.
+5. **The Gallery of the Ascended.** Look into at least two of the capsules. Touch one: the frost clears, and a sleeper with Warlock's face, older and violet, opens his eyes and looks at you.
+6. **The Sanctum**, at the end of the station. Two voices under the dome. Go in.
+
+## The Sanctum
+
+7. Warlock and his mother, Ayesha, argue on her dais. She wants the stone, and him back in his cocoon.
+8. Time stops. Lord Chaos steps out of a mirror and shows what Warlock is becoming. The window tears open.
+9. **The Magus** steps through: what Warlock would become. He kills Ayesha from across the room.
+10. **Warlock's fight.** Everything goes into one furious duel between Warlock and the Magus. It is Warlock's fight, not yours. It ends with the Magus lifting Warlock by the throat, taking the Power Stone into his own brow, and folding away.
+11. Warlock kneels over his mother. Then he goes up out of the Sanctum into space, gold, taking most of the station with him, and the title comes up across the sky.
+
+!> You cannot beat the Magus here and aren't meant to. Watch. See [[magus]].
+
+# What changes
+
+- Warlock's stance becomes **Ally**. He never says so; he simply shows up and backs you up from now on.
+- The **Magus** holds the Power Stone. He will want the rest.
+- If the Champion never told you about the Nexus, you are pointed there now.
+- The Mind Stone chapter comes with **four** stones instead of five, and the Magus plays you for it: see [[story.ch6]] and [[story.magusfight]].
+
+## The robbed Champion
+
+The Champion is still adrift on Tamarata without his stone. Bring him a rocket anyway and he gives you the Nexus pointer, a tip ("Hit him low. He never guards low.") and his **ticket**. Using the ticket calls him down beside you as a companion: no stone and no boss bar, just a strong Elder who fights whatever comes for you (blows capped at 40, never hits a person). Use it again to send him off. He is one way through the hedge in [[story.ch5]].
+
++++ Test commands (operators)
+@cmd /eternity story sovereign status
+
+`sovereign` takes `status`, `visit`, `stage` (rebuilds the Sanctum), `open [door]`, `seen <beat>`, `duel [death]` (straight to the fight, or to her death) and `ascent` (straight to Warlock's going). `/eternity story companion <ticket, call, dismiss>` handles the Champion companion.
++++
+
+@see sovereign, story.ch3, story.ch4, magus, warlock, story.magusfight, story.choices
+
+=== page: story.ch4
+title: Chapter 4: The Nexus
+category: The Story / Book I
+icon: infinity:soul_stone
+summary: The fourth chapter, where all the worlds touch: a prisoner in a glass jar, and the truth about what you are carrying.
+tags: nexus, in-betweener, soul stone, order, chaos, imbalance, glass, rift
+order: 40
+spoiler: true
+model: eternity:inbetweener
+---
+With the Champion's debt paid and two stones on you, the air in the overworld starts tearing open onto the **Nexus of All Realities**. Walk through, win the **Soul Stone** from the In-Betweener in his glass, and hear plainly what the stones are for.
+
+# How it starts
+
+You need both:
+
+- the Champion's debt (or Death's word about the glass jar), and
+- at least **2 stones** on you.
+
+Then, in the overworld, stand on open ground. About half a minute later a great rift tears open a few blocks in front of you onto the edge of the grey disc ("Where all the worlds touch. It won't stay open long."). It closes soon. **Walk through.** If you miss it, another opens every five minutes or so. The rifts stop once you have been through, and stop pulling at you once you hold the Soul Stone.
+
+# Where to go
+
+The In-Betweener sits in his glass at the heart of the grey disc. See [[nexus]] and [[inbetweener]] for the place and his game.
+
+# Walkthrough
+
+1. Go through a rift onto the [[nexus|Nexus]].
+2. **If Warlock has met you** (any stance, ally included), he got to the glass first. As you come within 30 blocks, the In-Betweener mocks him for being a made thing. See "Two made things".
+3. **Talk to the In-Betweener.** He has been in that glass ten thousand years and is bored. He likes to play. See [[inbetweener]].
+4. **Imbalance.** From the second round of his game on, if Death has marked you, he stops: "Oh, she's right behind you." He tells you what she is using you for, in plain words. This happens once per player.
+5. **Order and Chaos**, if they come, warn you first: at six stones, Eternity comes for you, and killing him ends everything. See [[order_chaos]].
+6. Win the **Soul Stone**.
+
++++ Choice: "Two made things" (Warlock at the glass)
+After "What's your excuse?", you answer for yourself:
+
+| Answer | What happens |
+| "Leave him alone." | +1 trust with Warlock. The In-Betweener calls it sweet. |
+| "He's got a point." | -1 trust. "You'd know." |
+| *(Say nothing.)* | Nothing changes. |
+
+A rival Warlock then leaves. A **betrayed** Warlock fights you. The In-Betweener's own conversation waits until the scene is over.
++++
+
++++ Choice: Imbalance
+He asks whether she has told you what you are doing. Your three answers all lead to the same truth: "One hand for the living. One for the dead." and "Your hand. Her idea." Then his game goes on where it was.
++++
+
+# The way on
+
+After you hold the Soul Stone, the next time something living dies at your hand, Death is there. She looks at the sky as if waiting for something to cross it, points straight up, and closes her hands round something small: **the Comet, and something to hold what it carries**. That is the [[regulator|Astral Regulator]]. Within a minute or so of your next time in the overworld, the Comet crosses your sky.
+
+Strange blooms then start coming up near you, leading into [[story.ch5]].
+
+# What you earn
+
+- The **Soul Stone**. See [[stones.soul]].
+- The knowledge of what the snap means. Every stone after this you take knowingly.
+
++++ Test commands (operators)
+@cmd /eternity story rift
+
+`rift` opens a rift onto the Nexus in front of you. `glass [betrayed]` puts Warlock at the glass (use it in the Nexus). `/eternity nexus [player]` drops a player straight into the Nexus. `/eternity story death regulator` makes Death show you the Comet.
++++
+
+@see story.ch3, story.ch5, nexus, inbetweener, order_chaos, regulator, stones.soul
+
+=== page: story.ch5
+title: Chapter 5: The Garden
+category: The Story / Book I
+icon: infinity:time_stone
+summary: The fifth chapter, on the red planet: impossible plants, a gentle gardener, and a stone that costs more than it should.
+tags: garden, gardener, time stone, mars, hedge, blooms, thorns, champion ticket, casket
+order: 50
+spoiler: true
+model: eternity:norse setLook=5
+---
+Plants that don't exist start coming up near you, and Death points you to **Mars**. There you find the Gardener tending a garden on the red plain. He is kind, he talks while he works, and then he tries to kill you. Get through the hedge he grows, and he binds the **Time Stone** into himself: take it out of him, or leave.
+
+# How it starts
+
+1. **Blooms.** Once you hold the Soul Stone and have been shown the Comet, every few minutes in the overworld a strange plant comes up within thirty blocks of you, in bare stone, sand, gravel or grass: glass bells, ember-ferns, lantern-heads and blackleaf. Each gives a little light. Their tooltip says *"Not from here."* The first one comes with a line saying which way it is.
+2. **Death points.** At your next kill after she showed you the Comet, she crouches and lays her palm on the ground. The grass under her hand really dies. Then she points low in the east, at the red planet.
+
+!> Death won't send you to the Garden until the Champion (or the Magus) is behind you.
+
+# Where to go
+
+**Galacticraft's Mars**, by a **tier-2 rocket**. Land anywhere: the garden takes its place about 110 blocks from where you come down ("Off to the west, against all that red: green."). A thread of green light stands over it, and the journal gives its coordinates. While it's yours to find, the stones you carry tick softly on Mars like a clock, faster as you get closer.
+
+Without Galacticraft's Mars, the garden appears in the overworld instead.
+
+# Walkthrough
+
+1. Walk into the garden: a round lawn, a pond, beds of grain and roots, rows of flowers, old trees and a bench by the water. The **Gardener** is kneeling at a bed, working.
+2. Talk to him. He'll answer your questions while he works.
+3. Then he raises his arms and the ground opens under everyone inside the garden (or within 28 blocks of him): a pit with walls of roots that close on you. **You die.** Armour doesn't help, and moving doesn't get you out.
+4. You wake at home: "She won't have you. Not yet." Everything you carried was pushed out through the hedge onto the plain outside it. Go back and pick it up.
+5. **The hedge** now stands round the lawn, two blocks thick and five high. No blade or fire gets through it, it tears whoever pushes into it, and while it stands whole his roots throw back anyone who comes into the garden, flyers included.
+6. **Get through the hedge** (see below). Once anything has got through, the gap stays, and the roots stop throwing anyone out.
+7. Walk within nine blocks of him. He is kneeling, and everything round him goes grey as you come. What he says first depends on how you got in.
+8. He presses the Time Stone into his own chest. Then the choice.
+
++++ Choice: talking to him
+| Answer | What he says |
+| "I can make you." | "Everyone who's come here has thought that." |
+| "She'll find another way." | "She always does. That's never been a reason to help her." |
+| "What would you do?" | "I'd put them down. Every one. I'd go home and grow something." |
+
+If Warlock is your rival, he stands at the Gardener's shoulder. Whatever you answer, the roots come next.
++++
+
+## Ways through the hedge
+
+The journal lists each way you actually have.
+
+| Way | How |
+| **The Power Stone** | Hold it in your hand and strike the hedge. It comes apart for three blocks round the blow. Holding it, his roots break before they close. |
+| **The Champion** | Use his ticket to call him, then walk him within nine blocks of the hedge. It snares him, he strains against the vines, then tears free and leaves a gap eight blocks wide. |
+| **The Casket of Ancient Winters** | Its gale or burst freezes the hedge. Frozen through, it's "only wood": break it by hand like glass. |
+| **The Reality Stone** | Hold it within 16 blocks of the hedge: **Rewrite** appears on the ability bar. Use it and the hedge was never there. |
+| **The Soul Stone** | Hold it there: **Reap** appears. For about five seconds everything living in the garden gives up its life to you. The hedge goes to grey husks you can walk through. You come out with absorption and regeneration; animals in the garden die. |
+
+?> On the [[story.sovereign]] road you won't have the Power Stone. Use one of the other four.
+
+# The choice
+
++++ (Take it.)
+He takes your wrist and puts your hand where the stone is.
+
+- The true **Time Stone** is yours.
+- He goes down, and Death is kneeling by him before he has finished falling.
+- Warlock, if there, says nothing and goes.
+- Over the next minute, the whole garden dies.
++++
+
++++ (Leave.)
+"Then go home." The hedge comes down and he goes back to his work, the stone still lit in his chest.
+
+- At your next kill Death stands over it and only waits. She doesn't point anywhere.
+- **The story doesn't move on until you go back.** Return and speak to him to be offered the choice again: "You came back. It's still here."
++++
+
+# The way on
+
+With the Time Stone you normally hold five stones and not the Mind Stone. That is exactly when the last Elder comes to you, at the next dawn: [[story.ch6]].
+
+# What you earn
+
+- The **Time Stone**. See [[stones.time]].
+
++++ Test commands (operators)
+@cmd /eternity story garden [here, hedge, bound, spared]
+
+`garden` grows the garden 26 blocks in front of you (or puts it in that state: `hedge` puts the hedge back up whole). `bloom` makes a bloom come up near you. `roots` opens the ground under you; `price` plays the binding scene. `/eternity story death garden` makes Death point you at Mars. `/eternity story companion <ticket, call, dismiss>` handles the Champion.
++++
+
+@see story.ch4, story.ch6, stones.time, stones.power, stones.reality, stones.soul, vault
+
+=== page: story.ch6
+title: Chapter 6: The Game
+category: The Story / Book I
+icon: infinity:mind_stone
+summary: The sixth chapter: the last Elder brings his board to you, and plays for the last stone with everything you have on the table.
+tags: grandmaster, mind stone, hnefatafl, king's table, board, stake, cheat, warlock, refused
+order: 60
+spoiler: true
+model: eternity:grandmaster
+---
+Hold five stones and the **Grandmaster** comes to you at dawn, raising his game board around you. He plays you for the **Mind Stone**, with Warlock on the other side of the table and your stones (or the Regulator) as your stake. The game is rigged. The way to win isn't on the board: **it is the board**.
+
+# How it starts
+
+Hold **five stones** without the Mind Stone (`grandmaster.stonesToCome`; four on the Magus's road). The next time you wake, or at the next dawn, his board rises out of the ground around you in rings, gold and blue. Whatever it covers is kept and put back exactly when he is done, chests and all.
+
+# Walkthrough
+
+1. **The board rises.** He names your stones, and his brothers the other Elders.
+2. **Warlock arrives** at the far side of the board, promised the stone for his mother if he wins.
+3. **The stakes.** Lay your stake on the pedestal at the board's edge: **every stone you carry, or the Astral Regulator**. It turns in the air for the rest of the game. If he takes your king, it is his.
+4. **The rules.** A cutscene flies over the pieces while the board demonstrates each rule. Hold **jump** to skip it. You get the rules in a book afterwards.
+5. **Play.** You are the king and four guards; eight raiders hunt you. Right-click one of your pieces, then a lit square. Get the king to a corner to win. Full rules: [[grandmaster]].
+6. **He cheats.** Whenever your king has an open road to a corner, the board shifts under his hand. While Warlock plays, your king is never taken either: it steps aside on its own.
+7. **Warlock walks.** After the second cheat, Warlock stops: "It doesn't matter who wins. He decides who wins. That's what Mother does." He steps off the board and forfeits. The Grandmaster plays you himself, harder, and keeps cheating.
+8. **Break the board.** Strike its squares. They crack, the stone stutters and he flinches. A square struck three times falls in with whatever stands on it, and a blow on the Mind Stone's own square counts four times. Break enough (`grandmaster.boardStrength`, 16) and the whole board gives way, and him with it.
+9. **"Best game in a million years."** He comes apart into cards. Your stake comes back, and the Mind Stone lies still where its square was.
+
+?> You can break the board at any time, even before you've made a move.
+
+## What Warlock does
+
+| When you break the board | Warlock |
+| After he has walked | Stance becomes **Refused**. He comes down and says one thing: "She'll ask you, at the end. She won't be able to make you. Answer her as yourself." |
+| Before he walks | He leaves without a word and stays your **rival** into the finale. |
+
+# On the Magus's road
+
+If you went through [[story.sovereign]], the chapter is different:
+
+- He comes with **four** stones. The Grandmaster announces a challenger who asked for the game by name: the **Magus** comes down to play the raiders.
+- Warlock lands beside you as your ally and **coaches** you every other move: he lights a sound move on the board (your piece in blue, its square in pale gold, anything it takes in red) and says why.
+- From his third move, the Magus cheats too, and the house cheats back. Squares he touches go white.
+- After enough cheating (`grandmaster.magusRivalry`, 8), the Magus decides the rules were never the game, seizes the board, and goes for the **Grandmaster**, not you. Nothing he does touches a player.
+- He lifts the Grandmaster by the throat, takes the Mind Stone, and drops him alive. Your stake comes back.
+- If you were ready (all your stones set in a gauntlet on you), he stays, and the fight for the gauntlet starts right there. Otherwise he comes for it later. See [[story.magusfight]].
+
+!> Don't hold the gauntlet in your hand during the game on this road: he comes down and takes it out of your hand.
+
+# Playing as a fellowship
+
+With more than one of a [[fellowship]] at the board, any of you can stake, and each stake goes back to whoever laid it down. Moves are voted: each of you lays a hand on a piece and a square, every choice is drawn on the board in its chooser's colour with their name over it, and the move most of you chose is made. A tie goes to whoever he is playing; the rest have thirty seconds after the first choice.
+
+# What you earn
+
+- The **Mind Stone**. See [[stones.mind]]. With six stones, the finale begins: [[story.reckoning]].
+
++++ Test commands (operators)
+@cmd /eternity grandmaster begin [player]
+
+@cmd /eternity grandmaster status
+
+More in [[grandmaster]]: `skip`, `rules`, `move`, `cheat`, `strike`, `end`, `forget`. On the Magus's road: `/eternity grandmaster magus`, `seize`, `seize lift`.
++++
+
+@see story.ch5, grandmaster, stones.mind, story.magusfight, story.reckoning, warlock
+
+=== page: story.magusfight
+title: The Struggle for the Gauntlet
+category: The Story / Book I
+icon: lucraftcore:infinity_gauntlet
+summary: The last fight on the Magus's road: keep the gauntlet out of his hand long enough to close yours.
+tags: magus, gauntlet, struggle, odin, warlock, snap, sovereign road
+order: 65
+spoiler: true
+model: eternity:magus
+---
+On the Magus's road you hold four stones and the Magus holds two. The finale can't come until all six are on one hand, so this fight decides whose hand. **Let him set his two stones in the gauntlet, take it off him, and snap.** If he snaps first, it is over.
+
+# How it starts
+
+"Ready" means an **Infinity Gauntlet on you with every stone you hold set in it**.
+
+- **Ready at the end of the Grandmaster's game:** he doesn't leave ("You brought it with you. Good.") and the fight starts on the broken board.
+- **Not ready:** he leaves and waits. The moment you are ready, in the overworld, he unfolds behind you ("You put it together for me. Thank you."). Warlock arrives about 15 seconds later.
+- **Gauntlet in your hand during the game:** he takes it from you and the fight starts with him holding it.
+
+# How it plays
+
+The holder of the gauntlet is the one the fight is about; if someone else picks it up, it becomes their fight.
+
+## When you have it
+
+He fights you from the air. His moves (full list on [[magus]]):
+
+- **Combo:** blinks in front of you, palm, backhand, a knee that throws you.
+- **Shards:** a fan of crystal shards, each with a thread of light along its aim. Loosed one at a time; each can be dodged.
+- **Orb:** a slow crackling sphere that bursts into a dome 5 blocks across.
+- **Meteor:** a violet ring marks the ground under you and a white ring closes on it. Get out before it meets.
+- **Grasp:** lightning lifts you off your feet and slams you down. Breaking line of sight makes it close on nothing. 18-second cooldown.
+
+Every two to four attacks, or right after a heavy hit lands, he appears in front of you with his hand out. Get clear within a second and a half, or **the struggle** starts.
+
+## The struggle
+
+Neither of you can move. Your view locks onto the gauntlet between your hand and his. **Press jump again and again** to pull against a bar he drags his way.
+
+- **Win:** the gauntlet is yours and he is thrown 20 blocks.
+- **Lose:** you are thrown, and he flies off with it.
+
+## When he has it
+
+1. **Flee:** he flies 30 to 50 blocks away holding it to his chest. Chasers meet volleys of shards.
+2. **Land and slot:** each of his stones is drawn into its socket.
+3. **Don:** he puts it on.
+4. **Power:** twenty seconds of the stones' light pouring out of his fist. Get to him and struggle for it now.
+5. **Snap:** he has won.
+
+## Hurting him
+
+He has real health (`magus.health`, 1000), and no blow takes more than 3% of it (`magus.maxHitFraction`). Running it out never kills him: he **reels**, staggers for about four seconds while it refills to 55%, and comes back faster. If he was holding the gauntlet, he drops it, his stones and all. **Grab it.**
+
+?> He has to have set his two stones before the fight can be won. Let him slot them, then knock it out of his hands or win the struggle.
+
+## Warlock
+
+Warlock goes at the Magus whenever he can, and each clash is staged: Warlock is thrown off every time and never gets the gauntlet, but each clash forces the Magus to fly off again. **Warlock can die here** (`magus.warlockCanDie`). If the Magus beats him, the fight stops for a scene, and Warlock is gone for good: "Don't let him close his hand."
+
+## Odin
+
+The second time the Magus's health runs out, the sky goes dark, the Bifrost slams down, and **Odin**, woken from the Odinsleep, rides down it on Sleipnir: "I slept, and woke to an empty vault." From then on it is three ways: he wants the stones, and neither of you alive.
+
+- Nobody can kill Odin. Drive his health out and he is driven back, then comes again at half.
+- **Fall while Odin is in the fight** (`odin.canWin`) and the end is his: Gungnir goes through the Magus, and Odin takes the gauntlet with all six up the Bifrost. You are spared.
+- Turn off with `odin.enabled`.
+
+# How it ends
+
+| Ending | What happens |
+| **You snap** (all six on your hand) | Your snap is for him alone. He comes apart into dust: "I... was the hand." His two stones are yours. If Odin is there, he watches, says "So. You can close your hand.", and leaves. A minute later, the finale: [[story.reckoning]]. |
+| **He snaps** | Everything goes white. His arm is burned, the gauntlet cracked. He goes straight up and away with it, and then half of everything living around you turns to dust (pets, named creatures and the mod's characters spared). Odin, if there, turns to dust too. **No rematch, and Eternity never comes.** |
+| **Odin takes it** | All six go up the Bifrost with the Allfather. Nothing is coming for you now. **Eternity never comes.** |
+
+!> Dying in the fight on its own is not losing. The gauntlet is given back when you respawn, and he comes again once you are ready. Only his snap (or Odin's win) ends it.
+
++++ Test commands (operators)
+@cmd /eternity magusfight [start]
+
+Also `/eternity story magusfight <...>`. Takes `status`, `give`, `start`, `ambush`, `grab`, `land`, `power`, `reach`, `snap`, `look`, `stop`. `stop` also undoes a lost fight: the stones go back to you and Eternity can come again.
++++
+
+@see magus, story.sovereign, story.ch6, gauntlet, snap, story.reckoning, story.endings
+
+=== page: story.reckoning
+title: The Reckoning
+category: The Story / Book I
+icon: lucraftcore:infinity_gauntlet
+summary: The moment you hold all six: two voices over your hand, a short clock, and the choice of how to close it.
+tags: reckoning, finale, six stones, snap, destroy stones, cull, warlock, death, eternity
+order: 70
+spoiler: true
+model: eternity:eternity
+---
+When you hold all six stones, Warlock comes down to tell you to **break them**, and Death is already behind you, telling you to **close your hand on half of everything alive**. They argue over your head while Eternity holds off. You have about **90 seconds**. What you snap decides who stands with you when Eternity comes.
+
+# How it starts
+
+Someone holds all six stones, the Magus's fight is won (and a minute gone) or never began, and Eternity hasn't come yet. Eternity holds off while it is put to you, and for 90 seconds after.
+
+- Warlock comes if he is alive and hasn't left for good.
+- Death comes unless she is sealed in a Regulator (see [[story.betrayal]]).
+- Either can be missing; the other carries the scene alone.
+
+# Death's questions
+
+She is so close to what she wants that anything but listening sets her off. She takes three questions at most.
+
+| Answer | What happens |
+| *(Listen.)* | Calms her. |
+| "Why half?" | She flies into a rage, then pleads. |
+| "What happens to you, after?" | Tears, then suspicion: "Was it him?" |
+| "Why should I trust you (over him)?" | "I held you every single time you died." |
+| "What if I say no?" | "You won't say no. You love me." |
+
+# The choice
+
+The choice is made with the [[snap]] itself, in its two modes.
+
++++ Destroy the Stones (in time)
+- Death breaks down in the dust of them, and the act drops: none of the love was real. You were a hand with six stones on it.
+- Eternity is called 25 seconds later. When he comes, she says "Good fucking luck." and is gone for good.
+- **Warlock stands with you** against Eternity. Eternity turns on him now and then. If Warlock falls, he is dead for good.
+- With the stones broken, Eternity takes only 0.3 of anyone's blows, never regenerates, treats everyone as worthy, never ends a hunt, and comes back every 30 minutes.
++++
+
++++ Kill half (in time)
+- The dust passes over both of them. Death isn't grateful: she's impatient, takes the credit, puts the guilt on your hand ("I never touched a thing"), and is gone for good.
+- **Warlock fights you to the death.** Beaten, he is dead for good.
+- Eternity comes 4 minutes after the snap. If Warlock is still fighting you then, he says he told you so and leaves for good.
+- After the Tribunal, Death comes back once: [[story.aftermath]].
++++
+
++++ Hesitate
+- Every 10 seconds, she gets less patient ("Are you HESITATING?") and Warlock asks what there is to think about.
+- At 90 seconds Eternity is called (25 seconds out). A snap still counts until he arrives.
+- If he arrives first, **both leave**: Death for good, and Warlock ("You're on your own"). You fight Eternity alone.
++++
+
+# After Eternity
+
+- Warlock dead for good leaves his body where he fell.
+- If Eternity is caged in the Regulator and Warlock is at your side, he thanks you and blasts off, never seen again. Otherwise he is simply gone.
+
+See [[eternity.finale]] for the fight with Eternity, the Regulator and the Tribunal.
+
++++ Test commands (operators)
+@cmd /eternity story reckoning
+
+Puts it to you now, six stones or not.
++++
+
+@see story.ch6, story.magusfight, story.endings, story.aftermath, eternity, eternity.finale, snap, death, warlock
+
+=== page: story.aftermath
+title: The Aftermath
+category: The Story / Book I
+icon: eternity:astral_regulator
+summary: What happens after the Living Tribunal, if you gave Death what she asked for.
+tags: aftermath, death, tribunal, cull, thanos, ex
+order: 75
+spoiler: true
+model: eternity:living_tribunal
+---
+If you chose the cull in [[story.reckoning]], Death comes back **once**, when you get home from the Living Tribunal. She isn't grateful. She treats you like an ex she has moved on from. How it plays depends on how the Tribunal went.
+
+# How it starts
+
+Once per world, when someone comes home from the [[tribunal]] after the cull, as long as Death isn't sealed in a Regulator.
+
+# Stripped of everything (sentenced or beaten)
+
+1. You can **curse her name** or **say nothing**.
+2. **Cursed:** she comes, fresh and rested, and treats you like a weird, obsessive ex. She is seeing **Thanos**, and lists what he has that you don't.
+3. **Said nothing:** 90 seconds later she comes anyway, ego bruised ("I was passing"), and calls your silence stalkery. The same list follows.
+4. You get two call-outs or questions at most ("You used me.", "You said you loved me.", "What does he have that I don't?", "Come back."). Everything you say makes it weirder for her, and she leaves. *(Let her go.)* is the "first normal thing" you've done.
+
+# Absorbed the Tribunal, or acquitted
+
+1. She comes on her own and stands off for **75 seconds**.
+2. **Right-click her with the Regulator** and she is drawn in, sulking ("a matching set", "I'm not talking to you"). See [[story.betrayal]].
+3. Or walk within 4 blocks of her (or right-click her without the Regulator) to talk. You give her the ick: you are bigger than her now, and she likes being in charge.
+4. Trying to win her back is hopeless, and she admits Thanos. Lashing out makes you the stalker in her story.
+5. Walk off, or don't talk, and she goes.
+
++++ Test commands (operators)
+@cmd /eternity story aftermath [powerful, acquitted, ignored]
+
+No argument: stripped, cursed. `ignored`: stripped, said nothing. `powerful`: home with the Tribunal in the Regulator. `acquitted`: let go.
++++
+
+@see story.reckoning, story.endings, death, tribunal, regulator
+
+=== page: story.betrayal
+title: Betrayal
+category: The Story / Book I
+icon: eternity:astral_regulator
+summary: A hidden option: what the Astral Regulator can do to someone who thinks you are hers.
+tags: betrayal, regulator, death, contain, seal
+order: 78
+spoiler: true
+model: eternity:norse setLook=10
+---
+Once Death has torn off her disguise in front of you, you can **right-click her with the Astral Regulator** and draw her into it, the way the cosmic beings are drawn in. She doesn't go quietly. If she goes all the way in, she is gone from the story for good.
+
+# How to do it
+
+1. Death has to be in her **unveiled** form (see [[death]]): she tears off her skin once you have fallen far enough for her.
+2. Hold the [[regulator|Astral Regulator]] and right-click her.
+3. She is dragged toward it, clawing at the ground and screaming at you for it.
+4. **Keep holding it and stay close** until she is all the way in.
+
+!> Let go of the Regulator, or walk off, before she is all the way in, and she escapes, and comes back furious.
+
+# What it changes
+
+- No more visits, no whispers, no kill offerings.
+- **Nobody stands over what dies at your hand to show you the next stone.** You will have to find your own way using the journal, the [[tracker]] and the clues in the world.
+- In [[story.reckoning]], Warlock carries the scene alone.
+- After the cull, she can be drawn in during [[story.aftermath]] too, in a much pettier mood.
+
+@see death, regulator, story.reckoning, story.aftermath, story.choices
+
+=== page: story.endings
+title: Endings
+category: The Story / Book I
+icon: eternity:astral_regulator
+summary: Every way the story can end, and what each one leaves behind.
+tags: endings, finale, eternity, odin, magus, cull, tribunal, unmaking
+order: 80
+spoiler: true
+---
+The story ends with six stones on one hand and **Eternity** coming for it, unless the Magus or Odin gets there first. Which ending you reach depends on your road, what you snap, and whether you hold the Astral Regulator when Eternity falls.
+
+# Endings before Eternity (the Magus's road)
+
+| Ending | How | Result |
+| **The Magus wins** | He snaps in [[story.magusfight]] | Half of everything living near you turns to dust. All six are his. No rematch. Eternity never comes. |
+| **Odin wins** | You fall while Odin is in the fight | The Allfather kills the Magus and takes all six up the Bifrost. Eternity never comes. |
+| **You win** | You snap with all six | The Magus turns to dust. The [[story.reckoning]] follows a minute later. |
+
+# The Reckoning
+
+| Choice | Death | Warlock |
+| **Destroy the Stones** | Breaks down, then leaves for good when Eternity comes | Stands with you against Eternity; can die for good |
+| **Kill half** | Gone for good, takes the credit, blames you | Fights you to the death |
+| **Nothing** | Leaves when Eternity arrives | Leaves for good |
+
+Destroying the stones also makes Eternity much weaker but endless: he takes 0.3 of your blows, never regenerates, and returns every 30 minutes.
+
+# When Eternity falls
+
+These are Eternity's endings. Full detail is on [[eternity.finale]].
+
+- **With the Regulator:** you contain him in the crystal. Time recovers, the rifts seal, and the [[tribunal|Living Tribunal]] comes to judge you.
+- **Without it:** killing him unmakes the universe.
+- **Survive without killing him:** he comes back every 30 minutes, and the story waits.
+
+# After
+
+- Warlock at your side when Eternity is caged thanks you and leaves for good. Otherwise he is simply gone.
+- If you culled, Death comes back once after the Tribunal: [[story.aftermath]].
+
+@see story.reckoning, story.magusfight, story.aftermath, eternity.finale, tribunal, regulator, story.choices
+
+=== page: story.choices
+title: Every Choice and Branch
+category: The Story / Book I
+icon: minecraft:writable_book
+summary: A table of every major choice and branch in the story, and where each one leads.
+tags: choices, branches, consequences, stance, devotion, warlock, outcomes
+order: 90
+spoiler: true
+---
+This is the full map of the story's decisions. Most single answers only colour a scene, but the ones below change who comes for you, who stands with you, and how it ends. Two hidden scores run underneath everything: **Warlock's stance** (with trust) and **Death's devotion**.
+
+# Major choices
+
+| Chapter | Choice | Outcome |
+| 1 The Oath | Read the oath in the right order | Wrong lines wake draugr; right order opens the inner door |
+| 1 The Oath | Leave the barrow, or stay | Leaving: you mourn him at dawn. Staying: you see Hrafn fall |
+| 1 The Oath | Ignore the leaks | Pieces of your home, villagers and penned animals lost for good |
+| 2 The Vault | Carry the Aether long | Your home rewritten into red blocks, permanently |
+| 2 The Vault | Warlock's offer: "All right." | Stance **Truce** |
+| 2 The Vault | Warlock's offer: "No." or silence | Stance **Rival** (an honest no gains trust) |
+| 2 and later | Take a new stone during a truce | Stance **Betrayed**: he comes, evolved, and fights |
+| 3 The Champion | Beat Warlock with the stone in him | Power Stone yours |
+| 3 The Champion | Fall after Planet Breaker with Warlock holding it | **Sovereign branch**: Warlock becomes **Ally**, the Magus takes the Power Stone |
+| 3 The Champion | Bring the stranded Champion a rocket | Nexus pointer, and (if robbed) his ticket |
+| 4 The Nexus | "Leave him alone." / "He's got a point." | Warlock trust +1 / -1 |
+| 5 The Garden | How you break the hedge | Changes his first words; Reap kills the garden |
+| 5 The Garden | **(Take it.)** | Time Stone yours; he dies; the garden dies |
+| 5 The Garden | **(Leave.)** | He keeps it; the story waits until you return |
+| 6 The Game | Stake: all stones, or the Regulator | Lost to him if he takes your king |
+| 6 The Game | Break the board after Warlock walks | Stance **Refused** |
+| 6 The Game | Break the board before he walks | Warlock stays a **Rival** |
+| Magus road | Gauntlet fight | You snap: on to the Reckoning. He snaps or Odin wins: Eternity never comes |
+| Magus road | Warlock beaten by the Magus | Warlock dead for good |
+| Finale | Destroy the Stones | Warlock fights Eternity with you; Death gone |
+| Finale | Kill half | Warlock fights you to the death; Death gone; Aftermath later |
+| Finale | Hesitate past the clock | Both leave; you face Eternity alone |
+| Any time | Seal unveiled Death in the Regulator | Death gone from the story; no more guidance |
+
+# Warlock's stance
+
+| Stance | How you get it | What it means |
+| Unmet | Before the vault | - |
+| Truce | Promise to stop | He leaves you alone, unless you take another stone |
+| Rival | Refuse him | He fights you on Tamarata and turns up at the glass |
+| Betrayed | Break your promise | He comes for you, evolved from the start, and fights at the glass |
+| Refused | He walks off the Grandmaster's board | He gives you his last advice |
+| Ally | The Sovereign branch | He shows up and backs you up, without a word |
+
+In a [[fellowship]], Warlock makes one judgement of the whole party.
+
+# Death's devotion
+
+Every answer that leans toward her (taking her hand, asking what she'd give you, telling her you obey) raises devotion; every refusal lowers it. Kills feed it too. It changes how she looks and how she treats you. See [[death]].
+
+| Answer (examples) | Devotion |
+| "What would I get?" (vault) | +2 |
+| "Were you?" "Yes." | +2 |
+| *(Take her hand.)* | +2 |
+| *(Leave her hand where it is.)* | +1 |
+| "I'm not doing this for you." | -1 |
+| "Never." / "Get away from me." | -1 |
+| Unveiled: "Do you still want me?" "Yes." / *(Step back.)* | +3 / -2 |
+
+@see story, death, warlock, story.endings, story.reckoning, fellowship
+
+=== page: death
+title: Death
+category: Cosmic Beings
+icon: minecraft:skull
+summary: The woman in mourning who keeps turning up wherever someone dies, and what she wants from you.
+tags: death, stranger, temptress, unveiled, devotion, lady death, obsession, mourning
+order: 5
+spoiler: true
+model: eternity:norse setLook=9
+---
+Death is the story's guide and its real antagonist. She first appears as a quiet woman in mourning who is always there when someone dies. She never lies, she points you at every stone, and she has sent you back every time you died. ||She wants all six stones on your hand, and the snap.||
+
+# Who she is
+
+- She is there whenever someone is dying: at Ragna's side, at Hrafn's body, kneeling by each fallen guard in the vault.
+- **She doesn't lie.** Everything she tells you is true. What she does is make you want it.
+- She can't do what she wants herself. ||That is why she keeps sending you back.||
+- After [[story.ch2]], she shows you the way to each next stone, usually by standing over something you have just killed and pointing.
+
+?> She only cares for the living. Killing something undead gives her nothing, and she won't come to stand over it.
+
+# Her forms
+
+| Form | When |
+| **The woman in mourning** | Until the vault: dark hair, brooches, mourning clothes |
+| **The glamour** | From the vault on: the pretty one, a shape made for you and worn for anyone she wants something from |
+| **Unveiled** | Once you are far enough gone (see below) |
+
+Unveiled, she is ||a bare white skull in a black hood, a cape falling from her shoulders and wrists, her feet not quite touching the ground||.
+
+The glamour **rots** as your devotion grows: paler, then veined, then grey-green and splitting, in up to eight stages. It never happens in front of you. Each time you see her she comes as she was when you last saw her, at most one stage worse.
+
++++ The reveal (spoiler)
+Once your devotion reaches **20** and the glamour has rotted far enough, the next time she visits she tears it off of her own accord, glad to be out of it: "I don't think you need the pretty one any more." After that she never wears it again, and asks "Do you still want me?"
++++
+
+# Devotion
+
+Devotion is a hidden score, per player, from -5 to 30. It measures how far you have fallen for her.
+
+- **Answers:** leaning toward her raises it, refusing lowers it. See [[story.choices]] for examples.
+- **Her hand:** at the end of a visit she holds out her hand. *(Take her hand.)* +2, *(Leave her hand where it is.)* +1, "I'm not doing this for you." -1.
+- **Kills:** once she has her claws in you (devotion 2+), she feels every kill and whispers about it. Every 8 ordinary kills is +1. A villager, a tamed pet or a tamed horse is +1. Another player is +2.
+- In a [[fellowship]], she judges a party by whoever is furthest gone.
+
+| Devotion | What happens |
+| 2+ | She whispers in your ear about what you kill, wherever you are |
+| 5+ | The glamour visibly starts to go; Warlock notices |
+| 10+ | **She comes unasked**, from behind, every four to nine minutes. She makes demands. **The undead leave you alone.** |
+| 15+ | Her demands can be for something that loves you: a dog, a horse |
+| 20+ | She unveils (see above) |
+
+## Her demands
+
+Past 10, she asks for "so many dead by such a time" (4 to 8 kills in 5 minutes), or something that loves you (8 minutes). Do it and devotion goes up by 2. Refuse her, or run out the clock, and her lid comes off: she screams in your face and it hurts. Then she's sorry, so sorry, and it will never happen again. With more than one devoted fellow, she sets you racing ("First one to bring me...").
+
+!> She plays a fellowship against itself, whispering to each of you alone what you most need to hear about the others.
+
+# Getting rid of her
+
+- Right-click her with the [[regulator|Astral Regulator]] once she is unveiled: see [[story.betrayal]].
+- In the finale, ||destroying the stones or giving her the cull both end with her gone for good||. See [[story.reckoning]].
+
++++ Test commands (operators)
+@cmd /eternity story devotion <n>
+
+@cmd /eternity story visit [fury]
+
+`devotion` sets your devotion (and forgets that she has unveiled). `visit` makes her come now, furious with `fury`. `forms` shows her running through every shape; `tear` shows her about to unveil. `/eternity story death <champion, glass, regulator, garden, waiting>` makes her show you the way to that stone.
++++
+
+@see story, story.ch2, story.choices, story.betrayal, story.reckoning, story.aftermath, regulator
+
+=== page: magus
+title: The Magus
+category: Cosmic Beings
+icon: infinity:power_stone
+summary: What Adam Warlock could become: a violet god who remembers everything Warlock has done, and wants the gauntlet.
+tags: magus, warlock, sovereign, moveset, gauntlet, power stone, mind stone, villain
+order: 45
+spoiler: true
+model: eternity:magus
+---
+The Magus is what Adam Warlock would have become, come through a window from a possibility. He only appears if you take the **Sovereign** road (see [[story.sovereign]]). There he takes the Power Stone, later the Mind Stone, and then comes for your gauntlet. **Only the snap ends him.**
+
+# Who he is
+
+- Lavender skin, white hair swept high off a widow's peak, blank white eyes, a violet tunic with a white lightning bolt and great pointed shoulders, silver belt, wristbands and knee boots.
+- As his power rises, a cold corona, burning hands and violet afterimages come over him.
+- **He teleports by folding:** his body draws in to a line of white light and goes out. Unfolding is the same backwards, with a shock at the end.
+- Everything Warlock has done, he remembers doing. "I remember this. I threw this punch, a long time ago."
+- His theme, "Sovereign", plays whenever he is near and awake.
+
+# Where you meet him
+
+| Where | What he does |
+| [[story.sovereign]] | Kills Ayesha, beats Warlock, takes the Power Stone. Not beatable; you watch. |
+| [[story.ch6]] (his road) | Plays the Grandmaster's raiders, cheats, seizes the board, takes the Mind Stone. Never touches a player. |
+| [[story.magusfight]] | Fights you for the gauntlet. |
+
+# Moveset in the gauntlet fight
+
+He never uses the same attack twice running.
+
+| Move | What it is | How to deal with it |
+| **Combo** | Blinks in front of you: palm, backhand, a knee that throws you | Keep moving; the knee counts as a heavy hit |
+| **Shards** | Five or more crystal shards in a fan round his shoulders, each with a thread of light along its aim, loosed left, right, left | Watch the threads and sidestep each one |
+| **Orb** | The Power Stone's light thrown as a slow crackling sphere; bursts into a 5-block dome | Get out of its path; it is slow |
+| **Meteor** | Folds away; a violet ring marks the ground under you, a white ring closes on its centre; he comes down fists first | Leave the violet ring before the white one closes |
+| **Grasp** | Arcs of violet lightning lift you, then throw you down | Break line of sight. 18-second cooldown |
+| **The reach** | Appears in front of you, hand out, after 2 to 4 attacks or a heavy hit | Get clear within 1.5 s, or the struggle starts |
+
+## Who he goes for
+
+The gauntlet holder carries the most weight. Every other player within 40 blocks, and Warlock, count less, plus however hard each has been hitting him lately. Keep at him and you draw him off the holder. If the gauntlet is on the ground, he drops everything and goes for it.
+
+## Health
+
+- `magus.health` 1000; no blow takes more than 3% (`magus.maxHitFraction`); Warlock's blows count half (`magus.warlockShare`).
+- Emptying it makes him **reel**: thrown back, about four seconds of staggering, refilled to 55%, and faster afterwards. He drops the gauntlet if he was holding it.
+- Nothing touches him during a struggle, a clash with Warlock, or Warlock's death.
+
+# With the gauntlet
+
+He flies off with it, slots his stones, puts it on, powers up for twenty seconds, and snaps. Struggle for it before he gets that far. See [[story.magusfight]].
+
++++ Test commands (operators)
+@cmd /eternity magusfight [start]
+
+@cmd /eternity story sovereign duel
+
+`/eternity grandmaster magus` starts the Ch.6 game on his road. `/eternity story pose magus` puts him in front of you to look at.
++++
+
+@see story.sovereign, story.magusfight, story.ch6, warlock, gauntlet, snap
+
+=== page: multiplayer
+title: Multiplayer
+category: Multiplayer
+icon: minecraft:totem_of_undying
+summary: How the story behaves with several players: shared scenes, voting, fellowships, late joiners and deaths.
+tags: multiplayer, server, party, coop, together, late join
+order: 0
+---
+The story is written for one player and works for a party. Anyone standing in a conversation takes part in it, every answer becomes a [[voting|vote]], and players who quest together form a [[fellowship]] that shares one story, journal and all.
+
+# The short version
+
+- **Conversations are shared.** Anyone within 14 blocks when a scene plays is drawn in. Lines reach anyone within 32 blocks, and every member of your fellowship however far.
+- **Answers are votes.** See [[voting]].
+- **Fellowships share progress.** A scene that happens to one of you has happened to all of you. See [[fellowship]].
+- **Cutscenes play for the whole party.** A cutscene already playing is shown to whoever joins late.
+
+# Joining late
+
+- If someone in your fellowship missed a turn of the story entirely, they are caught up when they come back.
+- Joining a fellowship merges everything every member has seen. Whoever is furthest along carries the rest.
+- Someone who wanders off from a conversation drops out without ending it for the rest. If they were leading it, the lead passes to someone still there.
+
+?> In single player, if you log in under a new name (some launchers change the offline name every run) and the world holds exactly one other player's story, it is handed to you.
+
+# Deaths
+
+One fellow falling is not the party losing. The story's "you lost" moments only happen once nobody is left standing:
+
+- Warlock taking the Power Stone home from Tamarata ([[story.ch3]]).
+- The fight for the gauntlet ending ([[story.magusfight]]).
+- Odin's win.
+
+# What stays your own
+
+A few things are always personal, fellowship or not: dying to the Gardener's roots and being sent back, your own first sight of the garden and the Sovereign, the Champion companion at your own side, and the one-time fellowship prompt. Death's devotion is also per player (see [[death]]), though she judges a party by its most devoted member.
+
+# The Grandmaster's board
+
+With several of a fellowship at his board, any of you can stake and moves are voted. See [[story.ch6]].
+
+# Controls
+
+| Key | Does |
+| **J** | Open the story [[journal]] |
+| **K** | Open the [[fellowship]] menu |
+| **Enter** | Finish a line typing, then skip to the next. In a party the conversation moves on once everyone has pressed it. |
+| **1-9** / up, down, Enter | Pick an answer |
+| **Escape** | Answer with silence, where silence is an answer |
+
+All three bound keys can be changed under Controls, in the Eternity category.
+
+@see fellowship, voting, journal, story, start, config
+
+=== page: fellowship
+title: Fellowships
+category: Multiplayer
+icon: minecraft:golden_apple
+summary: Quest together: share one story, one journal and one rival, and manage it all from the K menu.
+tags: fellowship, party, group, team, invite, k menu, shared story
+order: 10
+---
+A fellowship is a group of players who quest together. **Whatever any of you sees in the story has happened to all of you:** the journal moves on for every member wherever they were, and the story's people treat you as one. Open the fellowship menu with **K**.
+
+# How a fellowship forms
+
+- **By playing together.** Players who answer a question together, or see a conversation through together, become fellows automatically (`story.fellowships`, on by default).
+- **By invitation.** Ask someone along from the menu or with `/fellowship invite <player>`. They get a chat message with a clickable accept button. Invitations last two minutes.
+- **The prompt.** Once the story has found you and others are in the world, you are asked once, in chat, whether you'd quest together, with an **[Open Fellowship]** button.
+
+With `story.fellowships` set to `false` in the [[config]], fellowships only form by invitation.
+
+# What you share
+
+- **One record of the story.** When fellows join up, everything each of you had seen is merged.
+- **The journal.** It says who you are questing with.
+- **Warlock's opinion.** Whatever Warlock comes to make of one of you (truce, rival, betrayed, ally), he makes of you all. When a fellowship first forms, it takes the stance of whoever is furthest along with him.
+- **Scenes.** The story draws in everyone near enough, and lines reach every member however far away.
+
+What stays your own is listed on [[multiplayer]].
+
+# The menu (K)
+
+The fellowship menu shows:
+
+- **Your fellowship:** each member's face, whether they are online, and how far into the story they are.
+- **Who has asked you along,** with buttons to accept or decline.
+- **Everyone else in the world,** each with an **Ask along** button.
+- A button to **leave**.
+
+# Leaving
+
+Leaving keeps everything you have seen; you simply stop sharing from then on. If only one person is left in a fellowship, it ends. Accepting an invitation from someone outside your fellowship leaves your old one.
+
+# Commands
+
+Everyone can use these; no operator level needed.
+
+@cmd /fellowship
+
+@cmd /fellowship menu
+
+@cmd /fellowship invite <player>
+
+@cmd /fellowship accept [player]
+
+@cmd /fellowship decline [player]
+
+@cmd /fellowship leave
+
+With no argument, `/fellowship` tells you who you quest with.
+
+@see multiplayer, voting, journal, story
+
+=== page: voting
+title: Voting on Choices
+category: Multiplayer
+icon: minecraft:paper
+summary: How a party answers the story's questions together: faces on cards, a short window, and the majority decides for everyone.
+tags: vote, voting, choice, party, majority, tie, phantoms
+order: 20
+---
+When several players are in a conversation, every answer is a **vote**. Each voter's face sits on the card they picked, you can change your mind until it settles, and the answer chosen is decided for **everyone who voted**.
+
+# How a vote works
+
+1. A question goes to everyone in the conversation. The answer cards rise above the speaker panel.
+2. Pick a card (click, number key, or up/down and Enter). Your face appears on it, alongside everyone else who chose it (up to five faces per card).
+3. A strip over the cards shows how many have voted and, once someone has, how long the rest have.
+4. Change your vote as often as you like until it settles.
+
+## When it settles
+
+The vote settles as soon as any of these is true:
+
+- **everyone** has voted;
+- one answer has **more than half** of all possible votes;
+- **15 seconds** have passed since the first vote.
+
+The most votes wins. **A tie goes to whoever started the conversation** (the lead); failing that, to whichever tied answer was picked first.
+
+## The result
+
+- The winning card is stamped with its count (for example "CHOSEN · 2 of 3") while the others fall away.
+- The answer is then said in the speaker panel as **YOUR PARTY**, with the face of someone who chose it.
+- Whatever it decides, it decides for everyone who voted: Warlock's stance, trust, Death's devotion, which beats happen.
+
+!> Silence can be an answer. If nobody answers in time, many questions take silence for the answer.
+
+# Who counts
+
+- Anyone who comes within **14 blocks** of a conversation while it plays is drawn into it.
+- Whoever wanders off drops out without ending it for the rest.
+- The lead passes to someone still there if the lead leaves.
+
+# The Grandmaster's board
+
+Moves in the Grandmaster's game are voted too, on the board itself: each choice is drawn in its chooser's colour with their name over it, and the rest have thirty seconds after the first choice. See [[story.ch6]].
+
++++ Testing a vote alone (operators)
+@cmd /eternity story phantoms <n> [answer]
+
+Adds *n* make-believe voters to every vote, optionally all voting for one answer, so a party vote can be tested with one client. `/eternity story answer <n>` casts your own vote.
++++
+
+@see multiplayer, fellowship, story, story.choices
+
+=== page: journal
+title: The Story Journal
+category: Multiplayer
+icon: minecraft:writable_book
+summary: Press J to see your chapter, what to do now, and every clue the story has given you.
+tags: journal, quest log, goal, objective, j key, notes, clues
+order: 30
+---
+The journal keeps everything the story has told you, for anyone who skimmed a conversation. Press **J** to open it: the chapter you are in, what to do now, and the lines and directions that bear on it.
+
+# Opening it
+
+- Press **J** (rebindable: Controls, Eternity, "Journal"). Press J or Escape again to close it.
+- It doesn't pause the game.
+- Scroll with the mouse wheel if it runs long.
+- Before the story has found you, it says "Nothing has found you yet."
+
+# What it shows
+
+- **The chapter**, as a title.
+- **The goal:** what to do now, in one line.
+- **What you know:** the clues that matter right now. For example, every line of the oath you have read, under its keeper's whole name, with the rule for ordering them; where Death pointed; Warlock's stance toward you; who you are questing with.
+
+## The note when the goal changes
+
+When your goal moves on, a note slides in at the top left for a few seconds with the new goal and a soft sound.
+
+?> When you reach six stones, the journal changes without a note. It is there when you look.
+
+# What it won't do
+
+The journal never knows more than the scenes have told you.
+
+- Where Death pointed, it says where she pointed, not where to go.
+- It only gives distances and coordinates for things the story has already put in front of you, like where Ragna fell or the green on Mars.
+
+# In a fellowship
+
+The journal moves on for every member of a [[fellowship]] together, wherever each of you is, and lists who you are questing with.
+
++++ For operators
+@cmd /eternity story journal
+
+Prints your journal as text, along with every story beat you have seen.
++++
+
+@see story, fellowship, multiplayer, tracker

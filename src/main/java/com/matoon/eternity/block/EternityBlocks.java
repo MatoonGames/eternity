@@ -3,6 +3,7 @@ package com.matoon.eternity.block;
 import com.matoon.eternity.Eternity;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemBlock;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -46,7 +47,27 @@ public final class EternityBlocks {
     public static final ItemBlock RUNE_STONE_ITEM = new ItemBlock(RUNE_STONE);
     public static final ItemStrangeBloom STRANGE_BLOOM_ITEM = new ItemStrangeBloom(STRANGE_BLOOM);
 
+    /** Synthezoids: where they are built, where they sleep and charge, and where their chips are programmed. */
+    public static final BlockRegenerationCradle REGENERATION_CRADLE = new BlockRegenerationCradle();
+    public static final BlockSynthChamber SYNTH_CHAMBER = new BlockSynthChamber();
+    public static final BlockSynthTerminal SYNTH_TERMINAL = new BlockSynthTerminal();
+    public static final ItemBlock REGENERATION_CRADLE_ITEM = rare(REGENERATION_CRADLE, EnumRarity.EPIC, 1);
+    public static final ItemBlock SYNTH_CHAMBER_ITEM = rare(SYNTH_CHAMBER, EnumRarity.RARE, 16);
+    public static final ItemBlock SYNTH_TERMINAL_ITEM = rare(SYNTH_TERMINAL, EnumRarity.RARE, 64);
+
     private EternityBlocks() {
+    }
+
+    /** An item for a block, of a rarity, stacking so far. */
+    private static ItemBlock rare(Block block, EnumRarity rarity, int stack) {
+        ItemBlock item = new ItemBlock(block) {
+            @Override
+            public EnumRarity getRarity(net.minecraft.item.ItemStack itemStack) {
+                return rarity;
+            }
+        };
+        item.setMaxStackSize(stack);
+        return item;
     }
 
     @SubscribeEvent
@@ -59,7 +80,11 @@ public final class EternityBlocks {
         event.getRegistry().register(THORN_HUSK);
         event.getRegistry().registerAll(SOVEREIGN_HULL, SOVEREIGN_LIGHT, SOVEREIGN_GLASS, SOVEREIGN_DOOR, COCOON, COCOON_SEALED, VAT, POD, CONSOLE);
         event.getRegistry().registerAll(VAULT_STONE, VAULT_LIGHT, VAULT_RUNES, VAULT_GATE, VAULT_BRAZIER, VAULT_TREAD);
+        event.getRegistry().registerAll(REGENERATION_CRADLE, SYNTH_CHAMBER, SYNTH_TERMINAL);
         GameRegistry.registerTileEntity(TileRuneStone.class, RUNE_STONE.getRegistryName());
+        GameRegistry.registerTileEntity(TileRegenerationCradle.class, REGENERATION_CRADLE.getRegistryName());
+        GameRegistry.registerTileEntity(TileSynthChamber.class, SYNTH_CHAMBER.getRegistryName());
+        GameRegistry.registerTileEntity(TileSynthTerminal.class, SYNTH_TERMINAL.getRegistryName());
     }
 
     @SubscribeEvent
@@ -68,5 +93,9 @@ public final class EternityBlocks {
         event.getRegistry().register(RUNE_STONE_ITEM);
         STRANGE_BLOOM_ITEM.setRegistryName(STRANGE_BLOOM.getRegistryName());
         event.getRegistry().register(STRANGE_BLOOM_ITEM);
+        for (ItemBlock item : new ItemBlock[]{REGENERATION_CRADLE_ITEM, SYNTH_CHAMBER_ITEM, SYNTH_TERMINAL_ITEM}) {
+            item.setRegistryName(item.getBlock().getRegistryName());
+            event.getRegistry().register(item);
+        }
     }
 }

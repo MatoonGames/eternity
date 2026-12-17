@@ -1,0 +1,24 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "eternity:blocks/synth_chamber_panel",
+    "panel": "eternity:blocks/synth_chamber_panel",
+    "trim": "eternity:blocks/synth_chamber_trim",
+    "lamp": "eternity:blocks/synth_chamber_lamp",
+    "glass": "eternity:blocks/synth_chamber_glass"
+  },
+  "elements": [
+    {"from": [0, 11, 0], "to": [1, 11, 7], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [0, 11, 7], "to": [16, 11, 9], "faces": {"down": {"texture": "#lamp"}}},
+    {"from": [0, 11, 9], "to": [1, 11, 16], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [1, 11, 0], "to": [16, 11, 1], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [1, 11, 1], "to": [15, 11, 3], "faces": {"down": {"texture": "#lamp"}}},
+    {"from": [1, 11, 3], "to": [16, 11, 7], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [1, 11, 9], "to": [16, 11, 13], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [1, 11, 13], "to": [15, 11, 15], "faces": {"down": {"texture": "#lamp"}}},
+    {"from": [1, 11, 15], "to": [16, 11, 16], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [15, 11, 1], "to": [16, 11, 3], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [15, 11, 13], "to": [16, 11, 15], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [0, 16, 0], "to": [16, 16, 16], "faces": {"up": {"texture": "#panel"}}}
+  ]
+}

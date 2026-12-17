@@ -448,6 +448,17 @@ public final class RelicTracker {
     // ------------------------------------------------------------------ pointing
 
     private void point(MinecraftServer server) {
+        if (!com.matoon.eternity.EternityConfig.relicTracker) {
+            // Switched off: every needle that was pointing is let go, once.
+            for (UUID id : lastSent.keySet()) {
+                EntityPlayerMP player = server.getPlayerList().getPlayerByUUID(id);
+                if (player != null) {
+                    EternityNetwork.send(new MsgRelicTarget(), player);
+                }
+            }
+            lastSent.clear();
+            return;
+        }
         for (EntityPlayerMP player : server.getPlayerList().getPlayers()) {
             if (!holdsTracker(player)) {
                 lastSent.remove(player.getUniqueID());

@@ -1,0 +1,12 @@
+{
+    "variants": {
+        "facing=east,head=false": { "model": "eternity:regeneration_cradle" },
+        "facing=east,head=true": { "model": "eternity:regeneration_cradle" },
+        "facing=north,head=false": { "model": "eternity:regeneration_cradle" },
+        "facing=north,head=true": { "model": "eternity:regeneration_cradle" },
+        "facing=south,head=false": { "model": "eternity:regeneration_cradle" },
+        "facing=south,head=true": { "model": "eternity:regeneration_cradle" },
+        "facing=west,head=false": { "model": "eternity:regeneration_cradle" },
+        "facing=west,head=true": { "model": "eternity:regeneration_cradle" }
+    }
+}

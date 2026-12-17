@@ -1,0 +1,33 @@
+{
+  "ambientocclusion": false,
+  "textures": {
+    "particle": "eternity:blocks/synth_chamber_panel",
+    "panel": "eternity:blocks/synth_chamber_panel",
+    "trim": "eternity:blocks/synth_chamber_trim",
+    "lamp": "eternity:blocks/synth_chamber_lamp",
+    "glass": "eternity:blocks/synth_chamber_glass"
+  },
+  "elements": [
+    {"from": [0, 11, 12], "to": [0, 12, 13], "faces": {"west": {"texture": "#trim"}}},
+    {"from": [0, 12, 14], "to": [0, 16, 15], "faces": {"west": {"texture": "#panel"}}},
+    {"from": [3, 11, 13], "to": [3, 12, 14], "faces": {"west": {"texture": "#trim"}}},
+    {"from": [3, 12, 15], "to": [3, 16, 16], "faces": {"west": {"texture": "#panel"}}},
+    {"from": [13, 11, 13], "to": [13, 12, 14], "faces": {"east": {"texture": "#trim"}}},
+    {"from": [13, 12, 15], "to": [13, 16, 16], "faces": {"east": {"texture": "#panel"}}},
+    {"from": [16, 11, 12], "to": [16, 12, 13], "faces": {"east": {"texture": "#trim"}}},
+    {"from": [16, 12, 14], "to": [16, 16, 15], "faces": {"east": {"texture": "#panel"}}},
+    {"from": [0, 11, 0], "to": [16, 11, 13], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [3, 11, 13], "to": [13, 11, 14], "faces": {"down": {"texture": "#trim"}}},
+    {"from": [0, 12, 13], "to": [3, 12, 15], "faces": {"down": {"texture": "#panel"}}},
+    {"from": [3, 12, 14], "to": [13, 12, 16], "faces": {"down": {"texture": "#panel"}}},
+    {"from": [13, 12, 13], "to": [16, 12, 15], "faces": {"down": {"texture": "#panel"}}},
+    {"from": [0, 16, 0], "to": [16, 16, 15], "faces": {"up": {"texture": "#panel"}}},
+    {"from": [3, 16, 15], "to": [13, 16, 16], "faces": {"up": {"texture": "#panel"}}},
+    {"from": [0, 11, 13], "to": [3, 12, 13], "faces": {"south": {"texture": "#trim"}}},
+    {"from": [13, 11, 13], "to": [16, 12, 13], "faces": {"south": {"texture": "#trim"}}},
+    {"from": [3, 11, 14], "to": [13, 12, 14], "faces": {"south": {"texture": "#trim"}}},
+    {"from": [0, 12, 15], "to": [3, 16, 15], "faces": {"south": {"texture": "#panel"}}},
+    {"from": [13, 12, 15], "to": [16, 16, 15], "faces": {"south": {"texture": "#panel"}}},
+    {"from": [3, 12, 16], "to": [13, 16, 16], "faces": {"south": {"texture": "#panel"}}}
+  ]
+}

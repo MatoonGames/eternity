@@ -14,6 +14,7 @@ import com.matoon.eternity.entity.EntityEternity;
 import com.matoon.eternity.entity.EntityGrandmaster;
 import com.matoon.eternity.network.EternityNetwork;
 import com.matoon.eternity.network.MsgOmen;
+import com.matoon.eternity.network.MsgOpenGuide;
 import com.matoon.eternity.world.ChampionData;
 import com.matoon.eternity.world.ChampionDirector;
 import com.matoon.eternity.world.CometData;
@@ -57,7 +58,7 @@ import java.util.UUID;
 /** Operator tools for testing and running servers. Eternity himself never speaks in chat. */
 public class CommandEternity extends CommandBase {
 
-    private static final String[] SUBCOMMANDS = {"status", "summon", "travel", "hunt", "release", "omen", "stones", "relics", "wound", "slay", "doom", "restore", "recover", "reset", "comet", "tribunal", "nexus", "inbetweener", "warlock", "champion", "vault", "grandmaster", "story", "magusfight"};
+    private static final String[] SUBCOMMANDS = {"guide", "config", "status", "summon", "travel", "hunt", "release", "omen", "stones", "relics", "wound", "slay", "doom", "restore", "recover", "reset", "comet", "tribunal", "nexus", "inbetweener", "warlock", "champion", "vault", "grandmaster", "story", "magusfight", "synths", "synthbeam", "synthprojection", "synthdensity", "synthmenu", "synth"};
 
     @Override
     public String getName() {
@@ -66,7 +67,7 @@ public class CommandEternity extends CommandBase {
 
     @Override
     public String getUsage(ICommandSender sender) {
-        return "/eternity <status|summon|travel <dim>|hunt [player]|release|omen <1-6> [player]|stones [player]|relics [release <kind>]|wound <percent>|slay|doom [0-1]|restore|recover|reset|comet ...|tribunal ...|nexus [player]|inbetweener ...|warlock ...|champion ...|vault ...|grandmaster ...|story ...>";
+        return "/eternity <guide [page|save]|config reload|status|summon|travel <dim>|hunt [player]|release|omen <1-6> [player]|stones [player]|relics [release <kind>]|wound <percent>|slay|doom [0-1]|restore|recover|reset|comet ...|tribunal ...|nexus [player]|inbetweener ...|warlock ...|champion ...|vault ...|grandmaster ...|story ...|synths [slot]|synthbeam [start|stop]|synthprojection|synthdensity <phase|dense>|synthmenu|synth <become <body> [stone]|leave|chip|status>>";
     }
 
     @Override
@@ -74,14 +75,39 @@ public class CommandEternity extends CommandBase {
         return 2;
     }
 
+    /** Anyone may open the guide; everything else is for operators, checked in {@link #execute}. */
+    @Override
+    public boolean checkPermission(MinecraftServer server, ICommandSender sender) {
+        return true;
+    }
+
     @Override
     public void execute(MinecraftServer server, ICommandSender sender, String[] args) throws CommandException {
         if (args.length == 0) {
             throw new WrongUsageException(getUsage(sender));
         }
+        if ("guide".equals(args[0])) {
+            EternityNetwork.send(new MsgOpenGuide(args.length > 1 ? String.join(" ", java.util.Arrays.copyOfRange(args, 1, args.length)) : ""), getCommandSenderAsPlayer(sender));
+            return;
+        }
+        if (!sender.canUseCommand(getRequiredPermissionLevel(), getName())) {
+            throw new CommandException("commands.generic.permission");
+        }
         Director director = Director.INSTANCE;
         EternityData data = director.data();
         switch (args[0]) {
+            case "config": {
+                if (args.length < 2 || !"reload".equals(args[1])) {
+                    throw new WrongUsageException("/eternity config reload");
+                }
+                try {
+                    com.matoon.eternity.ConfigSync.reload();
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    throw new CommandException("Couldn't read config/eternity.cfg again: " + e);
+                }
+                reply(sender, "Read config/eternity.cfg again and sent it to everyone here. Dimension ids still need a restart.");
+                break;
+            }
             case "status": {
                 EntityEternity body = director.body();
                 reply(sender, "Phase " + data.phase + " in dimension " + data.dimension
@@ -221,6 +247,33 @@ public class CommandEternity extends CommandBase {
             case "story":
                 story(sender, args);
                 break;
+            case "synths":
+                // The link glasses' ability (1.20's synth_link power ran this): its slots name which of them.
+                com.matoon.eternity.entity.SynthLink.open(getCommandSenderAsPlayer(sender), args.length > 1 ? parseInt(args[1], 1, 64) - 1 : -1);
+                break;
+            case "synthbeam":
+                // The powers of someone living in a synthezoid (ability.SynthAbilities runs the same).
+                // Held: "start" as the key goes down (or nothing), "stop" as it comes up.
+                if (args.length > 1 && "stop".equals(args[1])) {
+                    com.matoon.eternity.entity.SynthPlayer.release(getCommandSenderAsPlayer(sender));
+                } else {
+                    com.matoon.eternity.entity.SynthPlayer.fire(getCommandSenderAsPlayer(sender));
+                }
+                break;
+            case "synthprojection":
+                com.matoon.eternity.entity.SynthPlayer.toggleProjection(getCommandSenderAsPlayer(sender));
+                break;
+            case "synthdensity":
+                // Out of phase, or dense, or back to solid from either.
+                com.matoon.eternity.entity.SynthDensity.toggle(getCommandSenderAsPlayer(sender), args.length > 1 && "dense".equals(args[1])
+                        ? com.matoon.eternity.entity.SynthDensity.Mode.DENSE : com.matoon.eternity.entity.SynthDensity.Mode.PHASED);
+                break;
+            case "synthmenu":
+                com.matoon.eternity.entity.SynthPlayer.openMenu(getCommandSenderAsPlayer(sender));
+                break;
+            case "synth":
+                synth(sender, args);
+                break;
             case "magusfight": {
                 // The Magus's last fight, at once: /eternity magusfight [start|ambush|grab|power|snap|stop|...]
                 String[] rest = args.length > 1 ? java.util.Arrays.copyOfRange(args, 1, args.length) : new String[]{"start"};
@@ -249,6 +302,71 @@ public class CommandEternity extends CommandBase {
             }
             default:
                 throw new WrongUsageException(getUsage(sender));
+        }
+    }
+
+
+    /**
+     * Dev helpers for living in a synthezoid: /eternity synth become <vision|white_vision|ultron> [solar|power|space|...]
+     * (a body holding your mind is built where you stand and you wake in it), leave (your own body back), chip (a Mind
+     * Chip of yours), status.
+     */
+    private static void synth(ICommandSender sender, String[] args) throws CommandException {
+        EntityPlayerMP player = getCommandSenderAsPlayer(sender);
+        String action = args.length > 1 ? args[1] : "status";
+        switch (action) {
+            case "become": {
+                com.matoon.eternity.entity.EntitySynthezoid.Variant variant = com.matoon.eternity.entity.EntitySynthezoid.Variant.VISION;
+                if (args.length > 2) {
+                    try {
+                        variant = com.matoon.eternity.entity.EntitySynthezoid.Variant.valueOf(args[2].toUpperCase(java.util.Locale.ROOT));
+                    } catch (IllegalArgumentException e) {
+                        throw new WrongUsageException("/eternity synth become <vision|white_vision|ultron> [solar|<stone>]");
+                    }
+                }
+                net.minecraft.item.ItemStack stone = net.minecraft.item.ItemStack.EMPTY;
+                if (args.length > 3) {
+                    if ("solar".equals(args[3])) {
+                        stone = new net.minecraft.item.ItemStack(com.matoon.eternity.item.EternityItems.SOLAR_GEM);
+                    } else {
+                        net.minecraft.item.Item item = net.minecraft.item.Item.REGISTRY.getObject(new net.minecraft.util.ResourceLocation(
+                                args[3].contains(":") ? args[3] : "infinity:" + args[3] + "_stone"));
+                        if (item == null) {
+                            throw new WrongUsageException("No stone " + args[3]);
+                        }
+                        stone = new net.minecraft.item.ItemStack(item);
+                    }
+                }
+                if (com.matoon.eternity.soul.Bodies.inSynth(player)) {
+                    com.matoon.eternity.soul.Bodies.leave(player);
+                }
+                com.matoon.eternity.entity.EntitySynthezoid synth = com.matoon.eternity.entity.EntitySynthezoid.build(player.world, variant,
+                        com.matoon.eternity.item.ItemMindChip.of(player), stone);
+                synth.setLocationAndAngles(player.posX, player.posY, player.posZ, player.rotationYaw, 0F);
+                player.world.spawnEntity(synth);
+                com.matoon.eternity.soul.MindUploads.wake(player, synth);
+                reply(sender, "You wake in " + variant.title + ".");
+                break;
+            }
+            case "leave":
+                com.matoon.eternity.soul.Bodies.leave(player);
+                reply(sender, "You are in your own body again.");
+                break;
+            case "chip":
+                if (!player.inventory.addItemStackToInventory(com.matoon.eternity.item.ItemMindChip.of(player))) {
+                    throw new WrongUsageException("No room for a chip.");
+                }
+                reply(sender, "A Mind Chip of yours.");
+                break;
+            case "status": {
+                net.minecraft.nbt.NBTTagCompound look = com.matoon.eternity.soul.Bodies.look(player);
+                reply(sender, look == null ? "You live in your own body." : "You live in " + look.getString(com.matoon.eternity.entity.SynthPlayer.NAME)
+                        + " (" + look.getString("Variant") + "): " + com.matoon.eternity.entity.SynthDensity.mode(player)
+                        + (look.getBoolean(com.matoon.eternity.entity.SynthPlayer.PROJECTING) ? ", projecting" : ""));
+                break;
+            }
+            default:
+                throw new WrongUsageException("/eternity synth <become <body> [solar|<stone>]|leave|chip|status>");
         }
     }
 
@@ -916,7 +1034,16 @@ public class CommandEternity extends CommandBase {
     @Override
     public List<String> getTabCompletions(MinecraftServer server, ICommandSender sender, String[] args, @Nullable BlockPos targetPos) {
         if (args.length == 1) {
-            return getListOfStringsMatchingLastWord(args, SUBCOMMANDS);
+            return getListOfStringsMatchingLastWord(args, sender.canUseCommand(getRequiredPermissionLevel(), getName()) ? SUBCOMMANDS : new String[]{"guide"});
+        }
+        if (args.length == 2 && "guide".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "save", "home", "start", "eternity", "stones", "story", "commands", "config", "faq");
+        }
+        if (!sender.canUseCommand(getRequiredPermissionLevel(), getName())) {
+            return Collections.emptyList();
+        }
+        if (args.length == 2 && "config".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "reload");
         }
         if (args.length == 2 && "tribunal".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, "status", "summon", "pardon");
@@ -929,6 +1056,21 @@ public class CommandEternity extends CommandBase {
         }
         if (args.length == 3 && "inbetweener".equals(args[0]) && "visit".equals(args[1])) {
             return getListOfStringsMatchingLastWord(args, server.getOnlinePlayerNames());
+        }
+        if (args.length == 2 && "synth".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "become", "leave", "chip", "status");
+        }
+        if (args.length == 3 && "synth".equals(args[0]) && "become".equals(args[1])) {
+            return getListOfStringsMatchingLastWord(args, "vision", "white_vision", "ultron");
+        }
+        if (args.length == 4 && "synth".equals(args[0]) && "become".equals(args[1])) {
+            return getListOfStringsMatchingLastWord(args, "solar", "power", "space", "time", "reality", "soul", "mind");
+        }
+        if (args.length == 2 && "synthdensity".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "phase", "dense");
+        }
+        if (args.length == 2 && "synthbeam".equals(args[0])) {
+            return getListOfStringsMatchingLastWord(args, "start", "stop");
         }
         if (args.length == 2 && "warlock".equals(args[0])) {
             return getListOfStringsMatchingLastWord(args, "status", "summon", "showcase", "fight", "calm", "move", "wound", "dismiss");

@@ -90,6 +90,20 @@ public final class EternitySounds {
     public static final SoundEvent STONES_SNAP_2 = create("stones.snap2");
     public static final SoundEvent STONES_SNAP_3 = create("stones.snap3");
 
+    // The synthezoids' beams (split from one recording: mono, so they carry by distance): a zap for a beam fired, and longer
+    // ones for a beam held.
+    public static final SoundEvent SYNTH_LASER = create("synthezoid.laser");
+    public static final SoundEvent SYNTH_LASER_LONG = create("synthezoid.laser_long");
+    // A beam held (tools/BeamLoop.java in the 1.20.1 project, from the same recording): its onset, a seamless loop, its
+    // dying away. Played on whoever fires it by the client (SynthClient), so it goes where they go.
+    public static final SoundEvent SYNTH_BEAM_START = create("synthezoid.beam_start");
+    public static final SoundEvent SYNTH_BEAM_LOOP = create("synthezoid.beam_loop");
+    public static final SoundEvent SYNTH_BEAM_END = create("synthezoid.beam_end");
+    // The Mind Stone's own ray, held.
+    public static final SoundEvent SYNTH_BEAM_MIND_START = create("synthezoid.beam_mind_start");
+    public static final SoundEvent SYNTH_BEAM_MIND_LOOP = create("synthezoid.beam_mind_loop");
+    public static final SoundEvent SYNTH_BEAM_MIND_END = create("synthezoid.beam_mind_end");
+
     private EternitySounds() {
     }
 

@@ -80,6 +80,11 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerEntityRenderingHandler(EntityDraugr.class, RenderNorse::new);
         RenderingRegistry.registerEntityRenderingHandler(com.matoon.eternity.entity.EntityMagus.class, com.matoon.eternity.client.render.RenderMagus::new);
         RenderingRegistry.registerEntityRenderingHandler(com.matoon.eternity.entity.EntityOdin.class, com.matoon.eternity.client.render.RenderOdin::new);
+        RenderingRegistry.registerEntityRenderingHandler(com.matoon.eternity.entity.EntitySynthezoid.class, com.matoon.eternity.client.render.RenderSynthezoid::new);
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.matoon.eternity.block.TileRegenerationCradle.class,
+                new com.matoon.eternity.client.render.RenderRegenerationCradle());
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(com.matoon.eternity.block.TileSynthChamber.class,
+                new com.matoon.eternity.client.render.RenderSynthChamber());
         EternityItems.ASTRAL_REGULATOR.setTileEntityItemStackRenderer(new RegulatorItemRenderer());
         EternityItems.CASKET.setTileEntityItemStackRenderer(CasketRenderer.INSTANCE);
         EinherjarItemRenderer gear = new EinherjarItemRenderer();
@@ -96,6 +101,8 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(FightMusic.INSTANCE);
         MinecraftForge.EVENT_BUS.register(TesseractClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(WarlockClient.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(SynthClient.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(com.matoon.eternity.soul.client.SoulRender.INSTANCE);
         MinecraftForge.EVENT_BUS.register(OdinClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(GauntletFightClient.INSTANCE);
         MinecraftForge.EVENT_BUS.register(ChampionClient.INSTANCE);
@@ -118,6 +125,13 @@ public class ClientProxy extends CommonProxy {
         EternityItems.RELIC_TRACKER.addPropertyOverride(new ResourceLocation("angle"), new RelicTrackerAngle());
     }
 
+    /** The renderers exist now: what is worn on a head goes on every biped's and on the players'. */
+    @Override
+    public void init() {
+        com.matoon.eternity.client.render.GlassesRender.addLayers();
+        com.matoon.eternity.client.render.NeuralRender.addLayers();
+    }
+
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
         ModelLoader.setCustomModelResourceLocation(EternityItems.RELIC_TRACKER, 0,
@@ -129,6 +143,14 @@ public class ClientProxy extends CommonProxy {
         ModelLoader.setCustomModelResourceLocation(EternityItems.CHAMPION_TICKET, 0,
                 new ModelResourceLocation(EternityItems.CHAMPION_TICKET.getRegistryName(), "inventory"));
         for (Item item : EternityItems.EINHERJAR_GEAR) {
+            ModelLoader.setCustomModelResourceLocation(item, 0, new ModelResourceLocation(item.getRegistryName(), "inventory"));
+        }
+        // Synthezoids: their items and machines' items (models/item/*.json).
+        for (Item item : EternityItems.SYNTH_ITEMS) {
+            ModelLoader.setCustomModelResourceLocation(item, 0, new ModelResourceLocation(item.getRegistryName(), "inventory"));
+        }
+        for (Item item : new Item[]{com.matoon.eternity.block.EternityBlocks.REGENERATION_CRADLE_ITEM,
+                com.matoon.eternity.block.EternityBlocks.SYNTH_CHAMBER_ITEM, com.matoon.eternity.block.EternityBlocks.SYNTH_TERMINAL_ITEM}) {
             ModelLoader.setCustomModelResourceLocation(item, 0, new ModelResourceLocation(item.getRegistryName(), "inventory"));
         }
         ModelLoader.setCustomModelResourceLocation(com.matoon.eternity.block.EternityBlocks.RUNE_STONE_ITEM, 0,
@@ -154,6 +176,27 @@ public class ClientProxy extends CommonProxy {
     /** Packets arrive on the network thread; everything visual happens on the client thread. */
     @Override
     public void receive(IMessage message) {
+        if (message instanceof com.matoon.eternity.network.MsgSynthBody) {
+            // Already on the client thread (its own handler): the body its player is drawn as follows.
+            com.matoon.eternity.soul.client.ClientSouls.receive((com.matoon.eternity.network.MsgSynthBody) message);
+            return;
+        }
+        if (message instanceof com.matoon.eternity.network.MsgSynthMenu) {
+            Minecraft.getMinecraft().addScheduledTask(() -> com.matoon.eternity.client.gui.GuiSynthControl.receive((com.matoon.eternity.network.MsgSynthMenu) message));
+            return;
+        }
+        if (message instanceof com.matoon.eternity.network.MsgConfig) {
+            Minecraft.getMinecraft().addScheduledTask(() -> ClientSettings.receive((com.matoon.eternity.network.MsgConfig) message));
+            return;
+        }
+        if (message instanceof com.matoon.eternity.network.MsgOpenGuide) {
+            Minecraft.getMinecraft().addScheduledTask(() -> com.matoon.eternity.client.gui.GuiGuide.open(((com.matoon.eternity.network.MsgOpenGuide) message).page));
+            return;
+        }
+        if (message instanceof com.matoon.eternity.network.MsgSynthSelf) {
+            Minecraft.getMinecraft().addScheduledTask(() -> com.matoon.eternity.client.gui.SynthSelf.receive((com.matoon.eternity.network.MsgSynthSelf) message));
+            return;
+        }
         if (message instanceof StoneMessage) {
             Minecraft.getMinecraft().addScheduledTask(() -> StonesClient.INSTANCE.handle((StoneMessage) message));
             return;
@@ -176,6 +219,8 @@ public class ClientProxy extends CommonProxy {
         }
         if (message instanceof MsgTribunal) {
             Minecraft.getMinecraft().addScheduledTask(() -> TribunalClient.INSTANCE.handle((MsgTribunal) message));
+        } else if (message instanceof MsgTribunalFx && ((MsgTribunalFx) message).type >= MsgTribunalFx.SYNTH_CHARGE) {
+            Minecraft.getMinecraft().addScheduledTask(() -> SynthClient.INSTANCE.effect((MsgTribunalFx) message));
         } else if (message instanceof MsgTribunalFx && ((MsgTribunalFx) message).type >= MsgTribunalFx.ODIN_BIFROST) {
             Minecraft.getMinecraft().addScheduledTask(() -> OdinClient.INSTANCE.effect((MsgTribunalFx) message));
         } else if (message instanceof MsgTribunalFx && ((MsgTribunalFx) message).type >= MsgTribunalFx.MAGUS_IMPACT) {
@@ -210,5 +255,14 @@ public class ClientProxy extends CommonProxy {
     @Override
     public Object armorMenu(EntityPlayer player, EntityDestroyerArmor armor) {
         return new GuiDestroyerArmor(player.inventory, armor);
+    }
+
+    @Override
+    public Object machineMenu(net.minecraft.inventory.Container container) {
+        if (container instanceof com.matoon.eternity.inventory.ContainerRegenerationCradle) {
+            return new com.matoon.eternity.client.gui.GuiRegenerationCradle((com.matoon.eternity.inventory.ContainerRegenerationCradle) container);
+        }
+        return container instanceof com.matoon.eternity.inventory.ContainerSynthTerminal
+                ? new com.matoon.eternity.client.gui.GuiSynthTerminal((com.matoon.eternity.inventory.ContainerSynthTerminal) container) : null;
     }
 }

@@ -1,0 +1,9 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "eternity:items/neural_transfer_device"
+    },
+    "overrides": [
+        { "predicate": { "eternity:loaded": 1 }, "model": "eternity:item/neural_transfer_device_loaded" }
+    ]
+}

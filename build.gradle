@@ -121,6 +121,14 @@ task apiJar(type: Jar) {
     classifier = 'api'
 }
 
+// The guide (docs/GUIDE_FORMAT.md) as one HTML file for players to download and keep: docs/eternity-guide.html.
+// Reports pages that link to pages that don't exist.
+task guideHtml(type: JavaExec, dependsOn: 'classes') {
+    classpath = sourceSets.main.output
+    main = 'com.matoon.eternity.guide.GuideHtml'
+    args file('src/main/resources').absolutePath, file('docs/eternity-guide.html').absolutePath
+}
+
 artifacts {
     archives deobfJar
     archives apiJar

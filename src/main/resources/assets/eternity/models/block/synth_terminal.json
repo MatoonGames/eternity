@@ -1,0 +1,104 @@
+{
+    "textures": {
+        "particle": "eternity:blocks/synth_terminal_side",
+        "side": "eternity:blocks/synth_terminal_side",
+        "front": "eternity:blocks/synth_terminal_front",
+        "top": "eternity:blocks/synth_terminal_top",
+        "keys": "eternity:blocks/synth_terminal_keys",
+        "screen": "eternity:blocks/synth_terminal_screen",
+        "light": "eternity:blocks/synth_terminal_light"
+    },
+    "elements": [
+        {
+            "name": "cabinet",
+            "from": [1, 0, 3], "to": [15, 8, 15],
+            "faces": {
+                "north": { "texture": "#front" },
+                "south": { "texture": "#side" },
+                "east": { "texture": "#side" },
+                "west": { "texture": "#side" },
+                "down": { "texture": "#side" }
+            }
+        },
+        {
+            "name": "desk",
+            "from": [0, 8, 2], "to": [16, 9.5, 16],
+            "faces": {
+                "north": { "texture": "#side", "uv": [0, 6, 16, 7.5] },
+                "south": { "texture": "#side", "uv": [0, 6, 16, 7.5] },
+                "east": { "texture": "#side", "uv": [2, 6, 16, 7.5] },
+                "west": { "texture": "#side", "uv": [2, 6, 16, 7.5] },
+                "up": { "texture": "#top" },
+                "down": { "texture": "#side" }
+            }
+        },
+        {
+            "name": "keyboard",
+            "from": [2.5, 9.5, 3.5], "to": [13.5, 10.5, 8.5],
+            "faces": {
+                "north": { "texture": "#side", "uv": [0, 0, 11, 1] },
+                "east": { "texture": "#side", "uv": [0, 0, 5, 1] },
+                "west": { "texture": "#side", "uv": [0, 0, 5, 1] },
+                "up": { "texture": "#keys" }
+            }
+        },
+        {
+            "name": "stand",
+            "from": [7, 9.5, 11.5], "to": [9, 12, 13.5],
+            "faces": {
+                "north": { "texture": "#side" },
+                "south": { "texture": "#side" },
+                "east": { "texture": "#side" },
+                "west": { "texture": "#side" }
+            }
+        },
+        {
+            "name": "monitor",
+            "from": [1, 11.5, 11], "to": [15, 21.5, 13],
+            "faces": {
+                "north": { "texture": "#side", "uv": [1, 1, 15, 11] },
+                "south": { "texture": "#side", "uv": [1, 1, 15, 11] },
+                "east": { "texture": "#side", "uv": [0, 1, 2, 11] },
+                "west": { "texture": "#side", "uv": [0, 1, 2, 11] },
+                "up": { "texture": "#side", "uv": [1, 0, 15, 2] },
+                "down": { "texture": "#side", "uv": [1, 0, 15, 2] }
+            }
+        },
+        {
+            "name": "screen",
+            "from": [2, 12.5, 10.95], "to": [14, 20.5, 11],
+            "faces": {
+                "north": { "texture": "#screen", "uv": [2, 4, 14, 12] }
+            }
+        },
+        {
+            "name": "emitter_left",
+            "from": [0.5, 9.5, 13.5], "to": [2.5, 15, 15.5],
+            "faces": {
+                "north": { "texture": "#side" },
+                "south": { "texture": "#side" },
+                "east": { "texture": "#side" },
+                "west": { "texture": "#side" },
+                "up": { "texture": "#light" }
+            }
+        },
+        {
+            "name": "emitter_right",
+            "from": [13.5, 9.5, 13.5], "to": [15.5, 15, 15.5],
+            "faces": {
+                "north": { "texture": "#side" },
+                "south": { "texture": "#side" },
+                "east": { "texture": "#side" },
+                "west": { "texture": "#side" },
+                "up": { "texture": "#light" }
+            }
+        }
+    ],
+    "display": {
+        "gui": { "rotation": [30, 225, 0], "translation": [0, -1, 0], "scale": [0.6, 0.6, 0.6] },
+        "ground": { "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25] },
+        "fixed": { "scale": [0.5, 0.5, 0.5] },
+        "thirdperson_righthand": { "rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375] },
+        "firstperson_righthand": { "rotation": [0, 45, 0], "scale": [0.4, 0.4, 0.4] }
+    }
+}

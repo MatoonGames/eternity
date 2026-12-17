@@ -188,17 +188,21 @@ final class Sovereign {
         if (world == null || world.playerEntities.isEmpty()) {
             return;
         }
+        flicker(world);
+        if (StoryDirector.now() % 20 == 0) {
+            lightDoors(world);
+        }
+        sleepers(world);
+        if (!StoryDirector.enabled()) {
+            // With the story off the station is only a place: nobody speaks, nothing gets up out of the vats.
+            return;
+        }
         for (EntityPlayer p : world.playerEntities) {
             if (p instanceof EntityPlayerMP && p.isEntityAlive()) {
                 arrived((EntityPlayerMP) p);
             }
         }
-        flicker(world);
-        if (StoryDirector.now() % 20 == 0) {
-            lightDoors(world);
-        }
         vats(world);
-        sleepers(world);
         sanctum(world);
     }
 

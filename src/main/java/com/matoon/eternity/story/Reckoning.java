@@ -256,7 +256,7 @@ final class Reckoning {
     private boolean settled() {
         SovereignData s = SovereignData.get();
         boolean magus = s.fight == SovereignData.Fight.NONE || s.fight == SovereignData.Fight.WON && StoryDirector.now() - s.fightSettled >= 20L * 60L;
-        return magus && Director.INSTANCE.data().phase == EternityData.Phase.ROAMING;
+        return magus && Director.INSTANCE.data().phase == EternityData.Phase.ROAMING && com.matoon.eternity.EternityConfig.roaming.enabled;
     }
 
     private boolean ready(EntityPlayerMP p) {

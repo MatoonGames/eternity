@@ -1,0 +1,1069 @@
+=== page: eternity
+title: Eternity
+category: Eternity
+icon: eternity:astral_regulator
+summary: The cosmic being at the heart of the mod: always somewhere in the worlds, drawn to the Infinity Stones, and the end of everything if he dies uncontained.
+tags: boss, cosmic, overview, eternity
+order: 10
+model: eternity:eternity
+---
+Eternity is not a mob you find in a cave. He is persistent world state: from the moment a world is created he is drifting somewhere, in any dimension he may enter, and every few minutes he tears open a rift and steps somewhere else. His body only exists while a player is close enough to see it.
+
+He ignores you until you start gathering the [[stones|Infinity Stones]]. Every new stone type makes him more restless and brings his rifts closer. Hold all six and he **will** come for you. Without the stones you cannot even touch him; with all six you can kill him, and that is when the real danger starts.
+
+# The shape of it
+
+1. **You feel him.** While he shares your dimension the world dims, fog closes in and sounds reach you from his direction. See [[eternity.presence]].
+2. **You see him move.** His rifts are cracks hundreds of blocks tall across the whole sky. You can follow him through them. See [[eternity.rifts]].
+3. **The stones call him.** Each new stone type plays a wordless omen; the sixth brings him to you. See [[eternity.omens]].
+4. **He hunts.** He stares, then attacks with cataclysms: an unmaking touch, black holes, void lances, starfall and shattering ground. See [[eternity.attacks]].
+5. **You can kill him.** Only with stones, and realistically only with all six. See [[eternity.fight]].
+6. **His death is the dangerous part.** Time slows toward a supernova across every dimension at once. Only the [[regulator|Astral Regulator]] can contain him. See [[eternity.finale]].
+7. **If nobody does, the world ends.** See [[eternity.unmaking]].
+
+# At a glance
+
+| Fact | Value |
+| Health | 1,024 |
+| Size | 1.8 x 7.2 blocks; 8x larger in Galacticraft space (`roaming.spaceScale`) |
+| Damage you deal | Scaled by stones held: 0 stones does nothing, 6 stones does full damage |
+| Largest single hit | 3.5% of his health (`combat.maxHitFraction`) |
+| His damage | Shares of your maximum health; ignores armour, enchantments, resistance and creative mode |
+| Regeneration | 1% of his health per second unless someone holding 5+ stones is near |
+| Rebirth after death | Never, by default (`roaming.rebirthMinutes = -1`) |
+
+!> Creative mode does not protect you from him. Only spectators are beneath his notice.
+
+?> The [[tracker|Relic Tracker]] is the best way to find stones, and finding stones is the only way to matter to him. Get the [[regulator|Astral Regulator]] from the [[comet|Cosmic Comet]] **before** you kill him.
+
+# Where he never goes
+
+He never enters the Star Chamber (the [[tribunal|Living Tribunal]]'s courtroom) or any dimension listed in `roaming.blacklistedDimensions`. He also keeps away during the Magus's last fight and for a minute after it is won, and while ||Death and Warlock put their question to whoever holds six|| (see [[story.ch6]] and [[magus]]).
+
+@see eternity.presence, eternity.attacks, eternity.fight, eternity.finale, regulator, stones, eternity.settings
+
+=== page: eternity.presence
+title: Sensing Eternity
+category: Eternity
+summary: How the world changes while Eternity shares your dimension, and how to read those signs to tell how close he is.
+tags: presence, fog, darkness, sounds, music, dread
+order: 20
+model: eternity:eternity
+---
+Whenever Eternity is in the same dimension as you, you will know it. The sky darkens, fog closes in, ambient drones rise, and distant sounds (thunder, groans, chains, horns) reach you **from his direction**. The closer he is, the stronger all of it becomes.
+
+# What you notice
+
+- **Darkness and fog.** The world dims and the view closes in.
+- **Sounds on the wind.** Thunder, groans, chains, far horns and reversed noises, carried from where he is. Turn toward them and you are facing him.
+- **A droning bed of sound.** A low drone, wind under open skies, and deeper abyssal tones once he is very close (always in space).
+- **The music stops.** Whatever Minecraft was playing fades out instead of playing underneath, and nothing new starts until a while after a fight is over.
+- **His rifts.** Any rift he opens anywhere in your dimension is visible from any distance, through terrain. A rift within 150 blocks hums; farther ones are heard as a distant tearing.
+
++++ How strength is worked out
+The effect strength depends on your horizontal distance to him:
+
+| Distance | Strength |
+| 150 blocks or less | Full |
+| 150 to 3,500 blocks | Fades smoothly from full to faint |
+| Beyond 3,500 blocks | A faint baseline (18%) while he shares your dimension |
+
+Each stone you are carrying adds 10% on top. If he is hunting you, the strength never drops below 75%. During the six-stone herald (see [[eternity.omens]]) and the finale it climbs to full. The client option `client.presenceStrength` (default 1.0, range 0 to 2) scales all of it.
++++
+
+# When he looks at you
+
+When he begins to hunt, he first **stares** at you for 4.5 seconds: the world falls silent, a vignette closes in, and your view is dragged toward him. Turn this camera pull off with `client.forcedGaze`. Meeting his gaze during the fight hurts; see [[eternity.attacks]].
+
+# Client options
+
+| Key | Default | Effect |
+| `client.presenceStrength` | 1.0 | Strength of the darkening, fog and dread |
+| `client.screenShake` | true | Camera shake in encounters and the finale |
+| `client.reduceFlashing` | false | Softens full-screen flashes |
+| `client.forcedGaze` | true | Lets him drag your view toward him when he stares |
+| `client.distortionShaders` | true | Chromatic split and desaturation at key moments |
+
+@see eternity, eternity.rifts, eternity.omens, config
+
+=== page: eternity.rifts
+title: Rifts and Following Eternity
+category: Eternity
+summary: How Eternity roams between dimensions, where his rifts land, and how to step through one and follow him.
+tags: rift, travel, roaming, follow, dimension
+order: 30
+---
+Every 6 to 15 minutes Eternity tears a rift in front of himself and steps through, either into another dimension or somewhere else in the same one. The departure rift stays open for about half a minute after he leaves. Step into its heart and you come out wherever he went.
+
+# How he roams
+
+While his body is not conjured he drifts slowly through the sky at a set altitude band and turns gradually. When the next rift is due he picks a destination:
+
+- **Toward a player.** Each player is weighted by `1 + (stone types ever held)²`, so stone-gatherers are picked far more often.
+- **Close, or far.** For the chosen player, there is an `8% + 10% per stone type` chance he lands around them, at a radius that shrinks from about 4,500 blocks (no stones) to about 300 blocks (five stones). Otherwise there is an even chance he lands 1,500 to 8,000 blocks from a random player, or anywhere at all in a random dimension.
+
+The more stone types anyone has ever held, the more restless he gets: the time between rifts is cut by 7% per stone type (up to 42%), counting the player with the most.
+
++++ Altitudes and appearing
+| Dimension | Altitude band |
+| Overworld and others | y 110 to 170 |
+| Nether | y 45 to 105 |
+| The End | y 70 to 120 |
+| Galacticraft space | y 90 to 170 |
+
+His body is conjured when a player comes within 112 blocks horizontally of where he is (and that chunk is loaded), and dissolves again once nobody is within 176 blocks. In space both ranges are 1.6x larger.
++++
+
+# The rifts
+
+A rift is a crack across the whole sky, 280 to 500 blocks tall (taller still in space), seen by everyone in that dimension at any distance. You get the **The Sky Opened** advancement the first time one opens within 4,000 blocks of you.
+
+When he travels:
+
+1. A departure rift tears open in front of his body and he steps back into it (about 3 seconds).
+2. An arrival rift opens at the destination and he emerges from it.
+3. The departure rift stays open for `roaming.riftLingerSeconds` (30 by default) plus a few seconds; the arrival rift closes a few seconds after he is out.
+
+# Following him
+
+Stand in the heart of a departure rift and you are pulled through to where he went, with a flash and a lurch.
+
+- The mouth is where his body was: **usually high in the sky**, at his altitude band. Bring a way to fly or build up.
+- You must be within 5 blocks of its centre horizontally (more in space) and within 10 blocks vertically.
+- After a traversal you cannot be pulled through again for 5 seconds.
+- Only departure rifts lead anywhere. Arrival rifts, finale rifts and sky fractures are just scenery.
+
+?> If you hold a charged [[regulator|Astral Regulator]], its **Rift Gate** power opens one of his rifts for you, to any dimension and coordinates you choose. See [[regulator.powers]].
+
+# When he is hunting
+
+If the player he is hunting changes dimension, he follows 8 seconds later and steps out about 52 blocks in front of them. When he first comes for a six-stone holder he steps out about 44 blocks in front of them.
+
+| Key | Default | Effect |
+| `roaming.enabled` | true | Master switch. False: he stops moving and never appears |
+| `roaming.minRiftMinutes` | 6 | Shortest time between rifts |
+| `roaming.maxRiftMinutes` | 15 | Longest time between rifts |
+| `roaming.riftLingerSeconds` | 30 | How long a departure rift stays open to follow him |
+| `roaming.blacklistedDimensions` | none | Dimension ids he never enters |
+| `roaming.spaceScale` | 8.0 | His size multiplier in Galacticraft space |
+
+@cmd /eternity status
+@cmd /eternity travel <dim>
+
+@see eternity, eternity.presence, eternity.omens, eternity.body, commands
+
+=== page: eternity.omens
+title: Stone Omens and the Hunt
+category: Eternity
+summary: What happens each time you take a new kind of Infinity Stone, how six stones bring Eternity to you, and how his hunts work.
+tags: omen, stones, hunt, encounter, herald, six stones
+order: 40
+---
+Eternity remembers every kind of [[stones|Infinity Stone]] you have **ever** carried. Each time you take a kind you have never held before, the world reacts without a word: an omen. Collect all six and, after a herald of about 100 seconds, he arrives in front of you and hunts you. Nothing is ever taken from you by this.
+
+# What counts as holding a stone
+
+A stone counts if it is anywhere in your inventory (main inventory, armour slots, offhand, the stack on your cursor) or socketed in a [[gauntlet]] you carry, or set in the chest of the [[destroyer_armor|Destroyer Armor]] you are piloting. Your ender chest does not count. Once a relic kind has been claimed, only the true copy counts; see [[relics]].
+
+He checks every two seconds. Losing a stone later does not make him forget it: the omen level and his restlessness are based on stone types ever held. Being convicted by the [[tribunal|Living Tribunal]] is the only thing that wipes this memory (besides `/eternity reset`).
+
+# The omens
+
+The omen you get is the number of stone types you have now ever held.
+
+| Types held | What happens |
+| 1 | Sound drains away for a few seconds, the world darkens a little, then a shimmer behind you |
+| 2 | Distant thunder from one direction, twice, then a far-off horn |
+| 3 | A reversed, sucking sound behind you, and the sky bleeds |
+| 4 | A rift on the horizon about 2,600 blocks away that **only you** see, and a distant groan |
+| 5 | A long silence, then something stares at you and the edges of your vision pulse |
+| 6 | A cosmic pulse and a noise behind you; then the herald begins |
+
+# The sixth stone: the herald
+
+When you complete all six, Eternity comes for you after `roaming.encounterDelaySeconds` (100 seconds by default). During the wait the presence climbs steadily toward full strength, four rounds of thunder, chains and groans roll in from random directions, and about 10 seconds before he arrives everything falls silent. Then he tears open a rift roughly 44 blocks in front of you and steps out.
+
+!> If you are travelling, in a blacklisted dimension or spectating when he is due, he waits and tries again 10 seconds later. He does not give up.
+
+# Hunts
+
+| How a hunt starts | Length |
+| You complete six stones (or still hold six when he is due again) | 20 minutes |
+| You strike him, or he notices you while drifting nearby | 3 minutes |
+| `/eternity summon` or `/eternity hunt` | 5 minutes |
+
++++ Hunt rules in detail
+- **Being noticed.** While his body drifts without a target, every second there is a 40% chance he notices the nearest player within 48 blocks (scaled with his size) who can see him or is very close. Striking him always provokes him, stones or not.
+- **Six keeps him here.** While the person he hunts holds all six stones, the hunt never runs out: it is always extended to at least a minute more.
+- **He comes back.** If you still hold all six after a hunt ends, he returns after `roaming.repeatEncounterMinutes` (30 by default), with another herald.
+- **If his target falls.** He turns on the nearest player within 96 blocks of him who fought him or is in his target's [[fellowship]]. If there is nobody, the hunt ends.
+- **Surviving.** Outlast a hunt in which you actually stood before him and you earn **Still Here**.
+- ||Once the stones have been broken in the story's Reckoning, whoever broke them (or held six) is still owed him: he keeps coming back and does not leave until it is done.||
++++
+
+@cmd /eternity omen <1-6> [player]
+@cmd /eternity stones [player]
+
+@see stones, eternity.presence, eternity.fight, relics, tracker
+
+=== page: eternity.body
+title: Eternity's Body
+category: Eternity
+summary: What Eternity looks like, how big he gets, and how his size changes in space and when he is enraged.
+tags: appearance, colossus, space, size, scale, enraged
+order: 50
+model: eternity:eternity
+---
+Eternity is a gaunt giant whose body is a window onto deep space, stars moving inside it and twinkling on it. In normal dimensions he is 7.2 blocks tall; in Galacticraft space he is a colossus eight times that size, visible drifting through the void from thousands of blocks away.
+
+# Appearance
+
+- A blue mask of a face looks out of a tall, squared hood. Two great jointed crests curl out of it into hooks.
+- His fingers are long splinters, and stardust trails from them.
+- A pale, tattered cloak hangs down his back, with panels at each shoulder that lift with his arms like wings. Cloak, panels and crests all swing on springs, trailing a moment behind everything he does and streaming in the wind of his movement.
+- Splinters of broken reality turn in the air around him; portal wisps and points of light drift off his body.
+- His boss bar is purple, darkens the sky and adds fog. Now and then his name on it scrambles.
+
+# Reading his hands
+
+Every attack shows in his hands before it lands, so learn the poses:
+
+| Pose | Attack |
+| A hand drawn back, burning | Unmaking touch |
+| A black star cupped between his palms | Singularity |
+| Dark lances growing around a raised hand | Void lances |
+| Columns of light climbing from both palms | Starfall |
+| Fists brought down like a forge | Shatter |
+
+See [[eternity.attacks]] for what each does.
+
+# Size
+
+| Situation | Scale | Height | Touch reach |
+| Normal dimensions | 1x | 7.2 blocks | 5 blocks |
+| Galacticraft space | 8x (`roaming.spaceScale`) | 57.6 blocks | 29.5 blocks |
+| Enraged (below 20% health) | a further 1.35x | 9.7 blocks (77.8 in space) | larger |
+
+In space almost everything about him grows with him: his reach, the spread of his attacks, his black holes, his rifts, and the distances at which he appears, notices you and blinks. His touch reach is `3.5 x scale + 1.5` blocks.
+
+# What he ignores
+
+He flies through terrain (no collision), cannot be pushed or knocked back, is immune to fire, falling, drowning, suffocation, explosions and all potion effects, and never breathes. `/kill` does not slay him; it only dissolves his body, and he carries on as world state.
+
+@see eternity, eternity.attacks, eternity.rifts, eternity.fight
+
+=== page: eternity.attacks
+title: Eternity's Attacks
+category: Eternity
+summary: Every attack Eternity uses, how to spot it coming, how hard it hits and how to survive it.
+tags: attacks, unmake, singularity, black hole, lances, starfall, shatter, gaze, blink, damage
+order: 60
+model: eternity:eternity
+---
+Eternity's attacks deal **shares of your maximum health**, not fixed damage, so extra hearts do not dilute them. His damage ignores armour, enchantments, Resistance and creative mode. Every attack hits far harder if you are **unworthy**, meaning you do not hold all six stones: that alone is the difference between surviving and being erased.
+
+!> "Worthy" means holding all six stones right now. Five is not enough. ||Once the stones have been broken in the Reckoning, everyone counts as worthy.||
+
+# Summary
+
+| Attack | Wind-up | Worthy | Unworthy | Cooldown |
+| Unmaking touch | 0.7 s | 30% | 100% | 1.7 s between attacks |
+| Touch shockwave | with touch | 10% | 40% | with touch |
+| Singularity, inside horizon | 2.25 s | 8% per 0.5 s | 35% per 0.5 s | 55 s |
+| Singularity, detonation | after 21 s | 25% | 100% | with singularity |
+| Void lances | 1.3 s | 22% per lance | 80% per lance | 9 s |
+| Starfall | 1.5 s | 30% per star | 85% per star | 16 s |
+| Shatter | 1.5 s | 20% per eruption | 60% per eruption | 14 s |
+| Gaze | 2.5 s of eye contact | 10% (at least 1 heart) | same | none |
+
+Percentages are of your maximum health. Cooldowns shrink as he weakens: to 72% below half health and to 50% below a fifth. After every attack there is also a short general pause.
+
+# How he picks
+
+When you are inside his touch reach, he always uses the touch. Otherwise he picks at random among the ranged attacks that are ready and in range, with the singularity weighted 3 and the others 2 each. In space every range below grows with the square root of his scale.
+
++++ Unmaking touch
+**Wind-up:** 14 ticks (0.7 s), a hand drawn back burning.
+
+**Range:** you must be within his touch reach (5 blocks normally) when he starts, and still within 1.35x that when it lands.
+
+**Effect:** removes `combat.unmakeFraction` (30%) of your maximum health if you hold all six, or `combat.unmakeFractionUnworthy` (100%) if not, and hurls you away. Everyone else within 6 blocks of you is hit by the shockwave for 10% (worthy) or 40% (unworthy) and thrown.
+
+**Counter:** do not stand still in front of him. Backing out of reach during the 0.7 s wind-up makes it miss. Death message: *was unmade*.
++++
+
++++ Singularity (black hole)
+**Wind-up:** 45 ticks (2.25 s), a black star cupped between his palms, and he roars.
+
+**When:** you are more than 8 and less than 70 blocks from him, and there is no other black hole within 200 blocks.
+
+**Effect:** a black hole opens 2.5 blocks above where you stand. Its event horizon swells over 16 seconds to `combat.singularityRadius` (40 blocks; half his scale times that in space; 30% larger if he is enraged), holds for 5 seconds, collapses in under a second and detonates.
+
+- **Pull.** Everything within `3.5 x radius + 8` blocks is dragged toward the centre, harder the closer it is. Falling damage is cancelled while you are pulled.
+- **Inside the horizon.** Every half second, living things take 8% (worthy) or 35% (unworthy) of their maximum health. Anything not alive within 60% of the radius is simply deleted (dropped items, minecarts, arrows), except relics: stones and Regulators are never swallowed.
+- **Terrain.** While it grows and holds, it devours the ground shell by shell, nearest blocks first, up to `combat.singularityBlocksPerTick` (700) blocks per tick, out to 64 blocks at most. Some blocks tear loose and spiral in.
+- **Detonation.** An explosion (power 5 + radius/5, at most 14), everything within 4x the radius flung outward, and everything living within 1.5x the radius takes 25% (worthy) or 100% (unworthy).
+
+**Counter:** run perpendicular to the pull the moment you see the black star, and keep running. Get well beyond 1.5x the radius before it detonates, about 21 seconds after it opens. Death message: *collapsed into nothing*.
++++
+
++++ Void lances
+**Wind-up:** 26 ticks (1.3 s), dark lances growing around a raised hand.
+
+**When:** you are more than 10 blocks away.
+
+**Effect:** 4 rifts open 10 to 20 blocks around you and 6 to 18 blocks up (7 below half health, 11 below a fifth). Each shows its line as a warning, then fires a lance through where you will be (it leads your movement) 1.5 s later, the next 0.2 s after that, and so on. A lance hits everything along its line for 22% (worthy) or 80% (unworthy) and carves a tube 1.6 blocks in radius through the ground (up to 500 blocks per lance).
+
+**Counter:** watch the warning lines and change direction once they appear; lances aim where your current movement would take you. Death message: *was pierced by a tear in reality*.
++++
+
++++ Starfall
+**Wind-up:** 30 ticks (1.5 s), columns of light climbing from both palms.
+
+**When:** you are within 90 blocks.
+
+**Effect:** 12 stars (18 below half health, 26 below a fifth). The first three land within 2 blocks of you, the rest within 22 blocks. Each spot is marked on the ground with a rift opening in the sky above it. They land from 1.5 s onward, about one every 0.2 s. Each explodes (power 4.5) and hits everything within 5 blocks for 30% (worthy) or 85% (unworthy), hurling it upward.
+
+**Counter:** move immediately; the first three are aimed at your feet. Then keep clear of the ground marks. Death message: *was struck by a falling star*.
++++
+
++++ Shatter
+**Wind-up:** 30 ticks (1.5 s), fists brought down like a forge, and he roars.
+
+**When:** you are within 36 blocks.
+
+**Effect:** rings of eruptions race outward from where you stand: 4 rings (6 when enraged) at radii 3, 9, 15, 21 (27, 33) blocks, with 6, 9, 12, 15 (18, 21) eruptions each. The first ring bursts 0.5 s after he loosens it and each next ring 0.35 s later. Each eruption explodes (power 3.5) and hits everything within 4 blocks for 20% (worthy) or 60% (unworthy), throwing it high into the air.
+
+**Counter:** the inner rings come first. Moving outward is moving into the later rings; slip between eruption points instead, or get out of range before he starts. Death message: *was thrown into the sky by a breaking world*.
++++
+
++++ Gaze
+While hunting, he checks every quarter second whether you are looking straight at his chest (within about 13 degrees) with a clear line of sight. Looking at him builds up a count; looking away bleeds it off. After 2.5 seconds of eye contact in total: Blindness for 2 s, Slowness II for 3 s, and 10% of your maximum health (at least 1 heart), worthy or not.
+
+**Counter:** fight him from slightly off-centre, aim at his body rather than his face, and glance away between swings. Death message: *looked into Eternity*.
++++
+
++++ Blink
+If you are more than 60 blocks from his chest, he steps through a rift and reappears behind you: opposite the way you are looking, about 15 blocks back, with a flash at both ends. It recharges in 8.5 s (shorter as he weakens). Running away in a straight line does not work.
++++
+
++++ Enraged
+When he drops below 20% health he roars and grows 35% larger. Every reach and spread grows with him, his black holes are 30% larger, shatter gains two extra rings, lances and stars are at their most numerous, and cooldowns are halved.
++++
+
+# Terrain damage
+
+Black holes, lance trenches and explosion craters only touch blocks if both `destroyBlocks` (the global switch, see [[griefing]]) and `combat.destroyTerrain` are true. Turn either off and his attacks still hurt you, but leave the world alone.
+
+| Key | Default | Effect |
+| `combat.unmakeFraction` | 0.3 | Touch damage, worthy, as share of max health |
+| `combat.unmakeFractionUnworthy` | 1.0 | Touch damage, unworthy |
+| `combat.destroyTerrain` | true | His attacks break terrain |
+| `combat.singularityRadius` | 40 | Black hole event horizon, in blocks |
+| `combat.singularityBlocksPerTick` | 700 | How fast black holes eat terrain |
+
+@see eternity.fight, eternity.body, griefing, destroyer_armor, regulator
+
+=== page: eternity.fight
+title: Fighting Eternity
+category: Eternity
+summary: How damage against Eternity actually works, what you need before you fight him, and a strategy for bringing him down.
+tags: strategy, damage, stones, worthy, fight, kill
+order: 70
+model: eternity:eternity
+---
+Without stones your blows pass straight through him. With stones, his damage scaling makes anything short of all six close to pointless, and only all six makes his attacks survivable. Fight him with all six stones on you, the [[regulator|Astral Regulator]] in your inventory, and a plan for his death.
+
+# Damage you deal
+
+Every blow is multiplied by a factor from `combat.stoneDamageScale`, indexed by how many stone types you are carrying at that moment, then capped at `combat.maxHitFraction` (3.5%) of his 1,024 health, which is 35.8 damage.
+
+| Stones carried | Damage multiplier |
+| 0 | 0 (blows pass through him) |
+| 1 | 0.01 |
+| 2 | 0.03 |
+| 3 | 0.07 |
+| 4 | 0.14 |
+| 5 | 0.3 |
+| 6 | 1.0 |
+
+With all six, killing him takes at least 29 capped hits. Stones count anywhere in your inventory, as for omens.
+
++++ Other damage rules
+- He ignores fire, falling, drowning, suffocation and every explosion. Arrows, thrown weapons and powers that credit you as the attacker work, scaled the same way.
+- **Regeneration.** Every second he heals `combat.regenPerSecond` (1%, about 10 health) unless a player carrying at least five stones is within 96 blocks of him (more in space). Someone with five or six must stay close or he undoes your work.
+- [[warlock|Adam Warlock]]'s blows count at 0.25, whatever he holds. When Warlock fights at your side, Eternity sometimes turns on him instead of you.
+- ||Once the stones are broken in the Reckoning, every blow counts at least 0.3, and he stops regenerating.||
+- Every successful hit marks you as having fought him: you count toward the finale's advancements and his retargeting if his quarry falls.
+- His health is remembered when his body dissolves; walking away and coming back does not reset it (though he regenerates while nobody worthy is near).
++++
+
+# Before the fight
+
+1. **All six stones on you.** It is the difference between his touch taking 30% of your health and taking all of it. See [[stones]] and the [[tracker|Relic Tracker]].
+2. **The Astral Regulator.** If he dies and nobody contains him, the world ends. Break open the [[comet|Cosmic Comet]] first. One player with the Regulator is enough.
+3. **Mobility.** He floats at chest height above you, blinks behind you if you run, and his attacks punish standing still. Flight, speed and Rift Step (from a charged Regulator) all help.
+4. **Healing and absorption.** His damage scales with your maximum health, so absorption and fast healing matter more than raw hearts.
+5. **A safe place.** With terrain damage on, the fight will leave craters, trenches and 40-block spheres of nothing. Do not fight him over your base.
+
+# During the fight
+
+- Stay close enough to hit him but **never stand still in his reach**: the touch has only a 0.7 s wind-up.
+- Never stare at his face. The gaze punishes eye contact regardless of stones.
+- When you see the black star, stop attacking and run sideways out of the pull.
+- When lance warnings appear, change direction.
+- Below half health he gets faster and more violent; below a fifth he enrages, grows and halves his cooldowns. Save burst for the end.
+
+?> Inside the [[destroyer_armor|Destroyer Armor]], his attacks hit the armour's integrity instead of you, and stones set in its chest count as carried.
+
+# Testing the fight
+
+@cmd /eternity summon
+@cmd /eternity wound <percent>
+@cmd /eternity slay
+
+`summon` makes him tear open a rift in front of you and hunt you for 5 minutes. `wound` takes a percentage of his maximum health. `slay` starts the finale at once (he must have a body nearby).
+
+| Key | Default | Effect |
+| `combat.stoneDamageScale` | 0, 0.01, 0.03, 0.07, 0.14, 0.3, 1.0 | Damage multiplier by stones carried |
+| `combat.maxHitFraction` | 0.035 | Largest share of his health one hit can take |
+| `combat.regenPerSecond` | 0.01 | Health share he regains per second without a worthy foe near |
+
+@see eternity.attacks, eternity.finale, regulator, comet, stones, gauntlet
+
+=== page: eternity.finale
+title: Eternity's Death and the Supernova
+category: Eternity
+summary: What happens across every dimension when Eternity dies, and how to contain him with the Astral Regulator before the supernova.
+tags: finale, death, supernova, containment, tickrate, regulator
+order: 80
+---
+Killing Eternity does not end him at once. The finale plays for every player in every dimension: reality fractures, rifts tear open across every sky and time itself slows toward a stop as he collapses toward a supernova. You have roughly 50 seconds of real time to raise the [[regulator|Astral Regulator]] at his heart. If nobody does, the world begins to end.
+
+# The stages
+
+Time is measured in game ticks, but the finale slows the server itself (through Tickrate Changer), so real time stretches. Approximate real times are shown.
+
+| Stage | Real time | What happens |
+| Fracture | 0 s | He stops, turns slowly in place, boss bar empty. Glitches, cracks in your view and growing shake |
+| Unravel | about 11 s | Rifts tear open around every player in every dimension, more and more often; the sky splits with light; cries carry from all directions; lightning falls (harmless, effect only) |
+| Collapse | about 38 s | All finale rifts close; your view is pulled in toward him |
+| Supernova | about 52 s | The blast. His body is gone, time snaps back to full speed, 12,000 XP bursts out where he died. Containment is no longer possible |
+| Silence | about 57 s | Nothing |
+| Unmaking | about 62 s | The end of the world begins. See [[eternity.unmaking]] |
+
+During the finale the tick rate slides from 20 down toward 3 ticks per second just before the supernova, so everything (including you) moves slower and slower.
+
+Everyone who struck him, plus everyone within 160 blocks at the supernova, earns **The Slayer of Eternity**.
+
+# Containing him
+
+Use the Astral Regulator (right-click) while looking at his chest, any time before the supernova.
+
++++ Exact requirements
+- He must be dying, and the supernova must not have happened yet.
+- You must be in his dimension, within `48 + 24 x scale` blocks of his chest (72 blocks normally, 240 in space), and looking toward it (within about 45 degrees).
+- The Regulator can be empty, or already hold other beings. It must not already hold Eternity.
+- It is used up from your hand (unless you are in creative mode) and flies into his heart.
++++
+
+What follows:
+
+1. The countdown stops where it is. The Regulator floats into his heart over 3.5 seconds and he cries out.
+2. It drinks back everything he is pouring out over the next 18 seconds. Time recovers toward 12 ticks per second and the rifts seal one by one.
+3. The **charged** Regulator falls where his heart was, as an indestructible Lucraft item, holding Eternity **and everything it held before**.
+4. Over the next 10 seconds time returns to normal, and a quiet aftermath settles.
+
+Everyone who took part, plus everyone within 200 blocks, earns **Keeper of Reality** (and The Slayer of Eternity).
+
+!> Whoever released the Regulator has drawn the attention of something greater. 8 to 15 minutes later, the [[tribunal|Living Tribunal]] comes for them.
+
+?> If the Regulator's chunk unloads mid-flight, containment still completes.
+
+# After he is gone
+
+Contained or not, Eternity is gone for good by default: `roaming.rebirthMinutes` is -1 (never). Set it to a number of minutes and he reforms that long after the finale ends, at full health, forgetting when he last visited anyone. An operator can bring him back with `/eternity reset`, which also forgets every player's stones.
+
+!> If the server shuts down during the finale, the containment window is lost: on the next start the world goes straight into the unmaking.
+
+| Key | Default | Effect |
+| `apocalypse.worldCanEnd` | true | False: an uncontained death simply heals after the supernova |
+| `roaming.rebirthMinutes` | -1 | Minutes after death before he reforms; -1 never |
+
+@see regulator, eternity.unmaking, tribunal, eternity.fight, comet
+
+=== page: eternity.unmaking
+title: The Unmaking
+category: Eternity
+summary: The end of the world that follows an uncontained death: 30 minutes of reality coming apart, a final collapse, and the void.
+tags: unmaking, apocalypse, end of the world, oblivion, void, recover, worldCanEnd
+order: 90
+---
+If Eternity dies and nobody contains him, reality comes apart for `apocalypse.unmakingMinutes` (30 by default): time lurches, gravity fails, the land turns into things it should not be, pieces of the world drift into the sky, holes open onto nothing and the sky shatters like glass. Then a final minute-long collapse erases the land around every player, and only the void remains. Every player becomes a spectator, permanently, until an operator restores reality.
+
+!> This is the default. Set `apocalypse.worldCanEnd` to false and an uncontained death simply heals after the supernova instead.
+
+# The thirty minutes
+
+Everything intensifies as progress runs from 0 to 1.
+
+| Effect | Starts | Details |
+| Corruption | at once | Every second, 4 rising to 64 solid blocks within 28 blocks of you (and 12 up or down) turn into obsidian, end stone, purpur, magma, soul sand, sea lanterns, or black, purple and magenta glass; a quarter simply vanish. Never within 3 blocks of you |
+| Sky fractures | at once | The sky cracks like glass, in the same place for everyone in that dimension, more often as it goes on (up to 14 visible) |
+| Time stutters | at once | The tick rate lurches to anywhere from 3 to 50 ticks per second for a few seconds, then snaps back |
+| The sky goes wrong | at once | Day and night jump forward unpredictably; rain and thunder flip on and off |
+| Gravity fails | 15% | Bursts of Levitation lift you; falling damage is cancelled for 20 seconds after each |
+| Floating land | 20% | Blocks under and around you break loose and drift up into the sky |
+| Holes onto nothing | 35% | Spheres of the world, up to about 11 blocks across, vanish 14 to 44 blocks from you |
+| Lightning | rising | Harmless lightning strikes around you |
+
+The music fades, a drone and abyssal tones build, and your view warps.
+
+# Oblivion
+
+When the thirty minutes run out, the final collapse lasts one minute. Time returns to normal, the sky shatters faster, and the world dissolves outward from every player: everything within a sphere growing to 64 blocks around where each player stood is erased, **bedrock included**.
+
+# The void
+
+Then nothing is left. Every player is put into spectator mode, and anyone who logs in later joins them. This lasts until an operator acts.
+
+# Undoing it
+
+@cmd /eternity restore
+@cmd /eternity recover
+
+- `/eternity restore` heals reality at once from the unmaking or the void, closes the fractures, restores the tick rate and gives everyone the server's game mode back. The land stays as it was left.
+- `/eternity recover` does the same, then puts back every block the end of the world turned or tore away (wherever nobody has built over it since), a few thousand per tick, clears the weather and lifts anyone stuck inside the ground back onto it. See [[griefing]] for the Scars ledger that makes this possible.
+- `/eternity doom [0-1]` skips straight into the unmaking at the given progress, for testing.
+
+# Protecting your world
+
+| Key | Default | Effect |
+| `apocalypse.worldCanEnd` | true | Whether an uncontained death ends the world at all |
+| `apocalypse.unmakingMinutes` | 30 | Minutes of unmaking before the final collapse |
+| `apocalypse.corruptTerrain` | true | Whether the unmaking corrupts and tears terrain |
+| `apocalypse.oblivionErasesTerrain` | true | Whether the final collapse erases land |
+| `destroyBlocks` | true | Global switch; false stops all block changes above, whatever the others say |
+
+With `destroyBlocks` false (see [[griefing]]) the time, gravity, sky and void effects still happen, but no block is touched.
+
+@see eternity.finale, griefing, regulator, config, commands
+
+=== page: eternity.settings
+title: Eternity Settings and Commands
+category: Eternity
+summary: Every config key and operator command that controls Eternity, his attacks, his death and the end of the world.
+tags: config, commands, op, settings, roaming, combat, apocalypse
+order: 100
+---
+All of Eternity's behaviour lives in `config/eternity.cfg`, under the `roaming`, `combat` and `apocalypse` categories, plus the global `destroyBlocks` switch. Operators (level 2) can drive him with `/eternity`. See [[config]] and [[commands]] for everything else in the mod.
+
+# Roaming
+
+| Key | Default | Effect |
+| `roaming.enabled` | true | Master switch. False: he stops moving and never appears |
+| `roaming.minRiftMinutes` | 6 | Shortest time between rifts (1 to 600) |
+| `roaming.maxRiftMinutes` | 15 | Longest time between rifts (1 to 600) |
+| `roaming.encounterDelaySeconds` | 100 | Delay between completing six stones and his arrival |
+| `roaming.repeatEncounterMinutes` | 30 | Before he returns to someone who still holds six |
+| `roaming.rebirthMinutes` | -1 | Minutes after death before he reforms; -1 never |
+| `roaming.blacklistedDimensions` | none | Dimension ids he never enters |
+| `roaming.riftLingerSeconds` | 30 | How long a departure rift stays open to follow him |
+| `roaming.spaceScale` | 8.0 | His size in Galacticraft space (1 to 20) |
+
+# Combat
+
+| Key | Default | Effect |
+| `combat.stoneDamageScale` | 0, 0.01, 0.03, 0.07, 0.14, 0.3, 1.0 | Damage he takes, by stones the attacker carries |
+| `combat.maxHitFraction` | 0.035 | Largest share of his health one hit can take; also the cap for a charged Regulator's holder |
+| `combat.unmakeFraction` | 0.3 | His touch, against someone with all six |
+| `combat.unmakeFractionUnworthy` | 1.0 | His touch, against anyone else |
+| `combat.destroyTerrain` | true | Black holes, lances and impacts break terrain |
+| `combat.singularityRadius` | 40.0 | Black hole radius in blocks (4 to 64) |
+| `combat.singularityBlocksPerTick` | 700 | Blocks a black hole may eat per tick; lower if it lags |
+| `combat.regenPerSecond` | 0.01 | Health share regained per second without a worthy foe near |
+
+# Apocalypse
+
+| Key | Default | Effect |
+| `apocalypse.worldCanEnd` | true | Whether an uncontained death ends the world |
+| `apocalypse.unmakingMinutes` | 30 | Minutes of unmaking before the final collapse |
+| `apocalypse.corruptTerrain` | true | Whether the unmaking corrupts terrain |
+| `apocalypse.oblivionErasesTerrain` | true | Whether the final collapse erases land |
+
+`destroyBlocks` (default true) overrides every terrain option above when false. See [[griefing]].
+
+# Operator commands
+
+@cmd /eternity status
+Where he is, his phase, health, whether his body is present, when the next rift is due, whom he is hunting, and every player's stone types.
+
+@cmd /eternity summon
+He tears open a rift in front of you and hunts you for 5 minutes.
+
+@cmd /eternity travel <dim>
+Sends him to another dimension.
+
+@cmd /eternity hunt [player]
+Starts a 5-minute hunt on a player.
+
+@cmd /eternity release
+Ends the current hunt.
+
+@cmd /eternity omen <1-6> [player]
+Plays a stone omen; 6 includes a 20-second herald.
+
+@cmd /eternity stones [player]
+Lists the stones a player is carrying right now.
+
+@cmd /eternity wound <percent>
+Damages him by a percentage of his maximum health.
+
+@cmd /eternity slay
+Starts the finale immediately (his body must be nearby).
+
+@cmd /eternity doom [0-1]
+Skips into the end of the world at the given progress.
+
+@cmd /eternity restore
+Heals reality from the unmaking or the void and gives players their game mode back.
+
+@cmd /eternity recover
+As restore, then puts back every block the end of the world took.
+
+@cmd /eternity reset
+Brings him back to roaming at full health and forgets every player's stones.
+
+@see eternity, config, commands, griefing, comet, tribunal
+
+=== page: tracker
+title: Relic Tracker
+category: Relics
+icon: eternity:relic_tracker
+summary: A golden compass whose needle points to the nearest Infinity Stone or Astral Regulator in your dimension, wherever it is hidden.
+tags: compass, stone finder, find stones, relic, tracker, recipe
+order: 10
+---
+The Relic Tracker is a golden compass whose needle points at the nearest relic in your dimension: any [[stones|Infinity Stone]] (the Tesseract included) or an [[regulator|Astral Regulator]]. It is the main tool for gathering the stones. Its tooltip names what the needle is drawn to, and with nothing to find, the needle spins.
+
+# Recipe
+
+Shaped crafting:
+
+| Left | Middle | Right |
+| Gold Ingot | Gold Ingot | Gold Ingot |
+| Gold Ingot | Compass | Gold Ingot |
+| Gold Ingot | Eye of Ender | Gold Ingot |
+
+@items minecraft:gold_ingot, minecraft:compass, minecraft:ender_eye, eternity:relic_tracker
+
+Stone Finders from older worlds turn into Relic Trackers.
+
+# Using it
+
+Keep it in your **hotbar or offhand**; it only updates while it is there. The needle points horizontally toward the nearest relic in your current dimension and updates twice a second. Relics you carry yourself are ignored, so it always points away from you.
+
+# What it finds
+
+The whole world is searched every three seconds. A relic is found:
+
+- In a chest, barrel, furnace, hopper or any other container block, or a container minecart.
+- In another player's inventory, armour, offhand or ender chest.
+- Dropped on the ground, including Lucraft's indestructible item entities.
+- In an item frame.
+- Held or worn by a mob.
+- In flight into Eternity's heart (a Regulator being used in the [[eternity.finale|finale]]).
+- Socketed in a [[gauntlet]] or packed in a shulker box, inside any of the above.
+
+Some relics are known even when nobody can see them:
+
+| Case | Where the needle points |
+| A relic in an unloaded area | Its last known location |
+| An InfinityCraft stone nobody has found yet (older worlds) | The temple it was generated in |
+| The Soul Gem on the [[inbetweener|In-Betweener]]'s brow | His junction in the [[nexus|Nexus]] (while you are there) |
+| The Power Stone in the [[champion|Champion]]'s brow | Wherever he is, on Tamarata or adrift |
+
+If a last known spot is loaded and the relic is not there any more, it is dropped from the list until it is seen again.
+
+?> Once a relic kind has been claimed, only the true copy is tracked. See [[relics]].
+
+> InfinityCraft's stone temples are turned off: new chunks never generate them. Temples already generated in existing worlds are left alone, and the tracker still points to their stones.
+
+@see relics, stones, regulator, comet, start
+
+=== page: relics
+title: One True Relic
+category: Relics
+summary: There is only one of each relic: the first copy taken becomes the true one, and the mod remembers who claimed it and where every relic was last seen.
+tags: claim, ledger, tesseract, true relic, indestructible, void
+order: 20
+---
+There is only one of each relic, and the mod remembers who has it. The first copy of a relic kind that any player carries is **claimed** as the true one: it is marked, and from then on the Relic Tracker, Eternity, and everything else that counts stones only recognises that copy. Other copies are just items.
+
+# Claimable relics
+
+| Kind | Where it usually comes from |
+| The Tesseract | A HeroesExpansion Norse village pedestal, or the story's mound; the Space Stone inside it once broken open |
+| The Soul Stone | The gem on the [[inbetweener|In-Betweener]]'s brow, or any found before it |
+| The Power Stone | The gem in the [[champion|Champion]]'s brow, or any found before it |
+| The Mind Stone | Kept in play on the [[grandmaster|Grandmaster]]'s board, or any found before it |
+| The Reality Stone | The Aether, set in the Eternal Flame, or any found before it |
+| The Time Stone | Bound into the Gardener, and taken out of him, or any found before it |
+
+A claim happens the moment the relic is in a player's inventory (checked twice a second). Until a kind is claimed, every copy counts.
+
+# The Tesseract
+
+- HeroesExpansion sets a Tesseract out on a pedestal in a Norse village. Once one has been claimed, no village sets out another, and any unclaimed one set out earlier vanishes the next time its village loads. While the [[story]] runs, villages set out none at all: the only cube is the one under the oath's mound (see [[story.ch1]]).
+- Punch the true Tesseract and it breaks open. The Tesseract is gone, and the Space Stone that falls out is the true relic from then on. The tracker forgets the empty Tesseract and follows the stone. See [[stones.space]].
+- The Tesseract is redrawn as a cube of clear glass with the Space Stone as a white star at its heart, deep blue and turquoise light clouding inside and flakes of light drifting out. Held in either hand it hums for you and anyone near; on the ground it hums more quietly.
+
+# Relics cannot be destroyed
+
+- Not by fire, lava or explosions (Lucraft already sees to that).
+- Not by Eternity's black holes, which delete everything else that is not alive.
+- Not by the void: a stone or Regulator that falls below the world is held at its edge, at y 0.
+
+# The ledger
+
+The mod keeps a ledger of every claim (who, and when) and of where every relic was last seen and who was carrying it.
+
+@cmd /eternity relics
+@cmd /eternity relics release <kind>
+
+`release` forgets a claim so the next copy someone takes becomes the true one. Kinds: `tesseract`, `soul_stone`, `power_stone`, `mind_stone`, `reality_stone`, `time_stone`.
+
+!> Releasing a claim does not unmark the old copy, but it stops being recognised as soon as a new copy is claimed.
+
+@see tracker, stones, regulator, eternity.omens, commands
+
+=== page: comet
+title: The Cosmic Comet
+category: Relics
+icon: eternity:astral_regulator
+summary: The single, rare comet that holds the only Astral Regulator: where it appears, how its heat burns you, and how to break it open.
+tags: comet, regulator, space, heat, absorption, starbreaker
+order: 30
+model: eternity:cosmic_comet
+---
+There is exactly one Cosmic Comet in each world, and it holds the only [[regulator|Astral Regulator]]. It appears rarely: a glowing blue rock crossing the overworld sky about 600 blocks up, or drifting slowly through Galacticraft space. Its heat burns through armour and scales with your maximum health, and only blows struck from close to it count. Break it open and the Regulator hangs where its heart was.
+
+# Where and when
+
+| | Overworld | Space (dimension -30) |
+| Average wait | 48 hours of players in the overworld | 8 hours of players in space |
+| Altitude | about y 600 | about y 180 |
+| Speed | 14 blocks per second | 2.5 blocks per second |
+| Seen from | your render distance | 2,500 blocks |
+| Heat range | 80 blocks from its surface | 240 blocks from its surface |
+| Heat strength | 60% | 100% |
+| Leaves when | out of everyone's sight for 3 minutes | out of sight for 3 minutes, or after 40 minutes if nobody is in its heat |
+
+Once a minute there is a small chance it appears. Space is rolled first if anyone is there. It arrives already crossing the sky, just inside the edge of a chosen player's view, with a message: *A light tears across the heavens...* (in space: *Something vast and burning drifts out of the dark...*).
+
+While anyone is inside its heat, it slows to a crawl (12% of its speed). If it escapes, it may come back one day, with all the damage you dealt it.
+
+?> ||In the story, [[death|Death]] can show you the comet: it then comes into your own overworld sky a little while later, with no waiting on chance.||
+
+# Its heat
+
+Inside its heat range, everything living burns twice a second, harder the closer it is.
+
++++ The heat formula
+Per second, at the surface: `(heatDamage + heatMaxHealthShare x your max health) x scale`, which is `(15 + half your max health) x 0.6` over the overworld or `x 1.0` in space.
+
+Farther out it falls off with the square of the distance: at a fraction `k` of the way in from the edge of its heat (0 at the edge, 1 at the surface), you take `k²` of the surface value. Within the inner 70% you are also set on fire. It ignores the usual invulnerability frames.
+
+**Example:** a 20-health player hitting it from about 18 blocks off its surface in the overworld is at `k = 0.78`, and takes about 9 health per second.
++++
+
+- Armour, Resistance, enchantments and Fire Resistance do nothing. Death message: *was burned to ash by the Cosmic Comet*.
+- Because it scales with your maximum health, extra hearts do not help. **Only absorption** soaks it up: bring a big pool of absorption hearts and fast healing.
+- Creative and spectating players are not burned.
+- Inside the [[destroyer_armor|Destroyer Armor]], the armour burns instead of you.
+
+# Breaking it
+
+| Stat | Value |
+| Health | 6,000 (`comet.health`) |
+| Largest single blow | 3% of its health, 180 damage (`comet.maxHitFraction`) |
+| Strike reach | 8 blocks from the edge of its hitbox (`comet.strikeReach`) |
+| Rock radius | 4 blocks (`comet.radius`) |
+
+- **Only close blows count.** You must be within 8 blocks of its hitbox, which reaches well past the rock (about 14 blocks from its centre). Anything thrown or fired from farther away burns up with a hiss.
+- At least 34 blows are needed.
+- **Flares.** Every tenth of its health it loses, it flares: a blast of heat that burns everything within half its heat range and hurls it back.
+- **Cracking open.** At zero it cracks for five seconds, burning 50% harder, then explodes. The blast reaches 52 blocks in the overworld (148 in space) from its centre, dealing up to 60% of your maximum health plus 20 and flinging everything away; armour does not help.
+
+!> Flying 600 blocks up to reach it, then holding position inside its heat for dozens of blows, is the whole challenge. Elytra and rockets get you there; flight from a superpower or the [[destroyer_armor|Destroyer Armor]] keeps you there.
+
+# The prize
+
+When it breaks, the Astral Regulator hangs in the air where its heart was, glowing, with a pillar of light that every player in that dimension can see from any distance until someone takes it. Whoever broke it is announced to the server and earns **Starbreaker**, and the comet never appears in that world again.
+
+| Key | Default | Effect |
+| `comet.enabled` | true | Master switch |
+| `comet.overworldMeanHours` | 48.0 | Average hours in the overworld between sightings |
+| `comet.spaceMeanHours` | 8.0 | Average hours in space between visits |
+| `comet.spaceDimension` | -30 | The space dimension it visits |
+| `comet.escapeSeconds` | 180 | Time beyond everyone's sight before it is gone |
+| `comet.overworldAltitude` | 600 | Its height over the overworld |
+| `comet.spaceAltitude` | 180 | Its height in space |
+| `comet.overworldSpeed` | 14.0 | Blocks per second over the overworld |
+| `comet.spaceSpeed` | 2.5 | Blocks per second in space |
+| `comet.spaceSightRange` | 2500 | How far it can be seen in space |
+| `comet.spaceVisitMinutes` | 40 | Minutes it lingers in space unless someone is close |
+| `comet.radius` | 4.0 | Radius of the rock |
+| `comet.overworldHeatRange` | 80.0 | Heat range over the overworld |
+| `comet.spaceHeatRange` | 240.0 | Heat range in space |
+| `comet.heatDamage` | 15.0 | Flat heat damage per second at its surface |
+| `comet.heatMaxHealthShare` | 0.5 | Share of max health burned per second at its surface |
+| `comet.overworldHeatScale` | 0.6 | Heat multiplier over the overworld |
+| `comet.strikeReach` | 8.0 | How close blows must be struck |
+| `comet.health` | 6000.0 | Damage before it cracks open |
+| `comet.maxHitFraction` | 0.03 | Largest share of its health one blow can take |
+
+@cmd /eternity comet status
+@cmd /eternity comet summon
+@cmd /eternity comet wound <percent>
+@cmd /eternity comet depart
+@cmd /eternity comet restore
+
+`summon` brings it into your sky (full size if you are in space); `restore` makes it whole and lets it return, even after it was broken open.
+
+@see regulator, eternity.finale, tracker, relics
+
+=== page: regulator
+title: The Astral Regulator
+category: Relics
+icon: eternity:astral_regulator
+summary: The crystal that can contain Eternity as he dies and absorb other cosmic beings, granting their powers, his endurance and endless Forge Energy.
+tags: regulator, containment, charged, powers, energy, FE, health
+order: 40
+---
+The Astral Regulator is a faceted crystal of pale light with a gold ring set inside it. It cannot be crafted: the only one in the world is inside the [[comet|Cosmic Comet]]. Raise it at Eternity as he dies and it saves the universe by drinking him in. Once it holds a being it is **charged**: its name burns purple, and holding it gives you that being's powers.
+
+Like the stones, it cannot be destroyed (see [[relics]]), and the [[tracker|Relic Tracker]] finds it.
+
+# Getting it
+
+Break open the [[comet|Cosmic Comet]]. The Regulator hangs where its heart was, with a pillar of light visible across the dimension, until someone takes it.
+
+# Using it
+
+Right-click while looking at a being it can absorb. It drinks in whichever one it can, empty or already charged, in any order:
+
+| Being | When | Where |
+| Eternity | While he dies, before the supernova | [[eternity.finale]] |
+| The Living Tribunal | While he kneels, beaten, in the Star Chamber | [[tribunal]] |
+| Master Order or Lord Chaos | While one lies beaten | [[order_chaos]] |
+| The In-Betweener | While he lies fallen outside his glass | [[inbetweener]] |
+| ||Death|| | ||In the story's own time, by betrayal|| | ||[[death]]|| |
+
+Absorbing Eternity uses up the Regulator from your hand: it flies into his heart and falls back out charged, holding him plus everything it held before.
+
+# What charged does
+
+Hold a charged Regulator in **either hand** (or set it in the chest of the [[destroyer_armor|Destroyer Armor]] you pilot) and:
+
+- **Powers.** Each being inside grants its powers as Lucraft abilities on your ability bar, framed in its colour: Eternity's magenta, the Living Tribunal's brown, Master Order's white, Lord Chaos's cyan, the In-Betweener's gray. Full list: [[regulator.powers]].
+- **His endurance** (with Eternity inside). His 1,024 health is added to both your maximum and your current health at once, and no single blow can take more than `combat.maxHitFraction` (3.5%) of your maximum. Put it away and the extra health goes with it.
+- **Worthiness.** Many cosmic foes respect it: your blows on the [[tribunal|Living Tribunal]] count in full instead of a tenth, and it counts as worthy against the [[destroyer|Destroyer]]'s armour.
+
+> Eternity's health alone would fill vanilla's 1,024 maximum-health cap, so the mod raises that cap to 1,000,000. Other sources of hearts (the gauntlet, a superpower) stack on top.
+
+Wielded powers ignore armour, but unlike his own power they do not reach into creative mode. Terrain damage from them follows `destroyBlocks` and `combat.destroyTerrain`.
+
+# Endless energy
+
+The Regulator is a Forge Energy source that never runs dry. Anything can draw from it, it can never be filled, and carried **anywhere** in your inventory it pushes energy into every other FE item there each tick.
+
+| Inside | FE per tick added |
+| Empty | 10,000 |
+| Eternity | 1,000,000 |
+| The Living Tribunal | 100,000,000 |
+| Master Order | 250,000,000 |
+| Lord Chaos | 250,000,000 |
+| The In-Betweener | 500,000,000 |
+| ||Death|| | ||500,000,000|| |
+
+Totals stop at about 2.1 billion FE/t (Java's integer limit).
+
+# How it looks
+
+Empty, it is pale and cold, with the tooltip *Built to hold what should never be released.* and its energy rate. With Eternity inside, its heart is a universe of violet stars. Once it has absorbed the Living Tribunal it warms to gold, a golden sun burns at its heart and three rings of gold, rays of light and motes circle it. A charged Regulator's tooltip is a window into the crystal: every being inside turning slowly, side by side, with the powers each grants listed beside them.
+
+?> The creative tab ([[creative_tab]]) holds an empty Regulator, one charged with Eternity, and the fullest one possible.
+
+@see regulator.powers, comet, eternity.finale, tribunal, api
+
+=== page: regulator.powers
+title: Regulator Powers
+category: Relics
+icon: eternity:astral_regulator
+summary: Every ability a charged Astral Regulator grants, by the being inside it, with cooldowns and damage.
+tags: abilities, powers, rift gate, rift step, singularity, starfall, gavel, cooldowns
+order: 50
+---
+A charged [[regulator|Astral Regulator]] in either hand puts the powers of every being inside it on your Lucraft ability bar. Use them with your ability keys like any superpower. All of them ignore armour, but none reaches into creative mode.
+
+# Eternity
+
+| Ability | Cooldown | Effect |
+| Unmake | 2 s | Tears apart the creature you look at, up to 14 blocks away (40 damage), hurls it, and hits everything within 5 blocks of it for 10 |
+| Void Lances | 5 s | Six rifts open 8 to 16 blocks around where you look (up to 80 blocks) and fire lances through it, 24 damage each, carving the ground |
+| Starfall | 15 s | Fourteen stars rain on where you look (up to 96 blocks); each explodes and hits within 4.5 blocks for 18 |
+| Shatter | 12 s | Four rings of eruptions race outward from where you look (up to 48 blocks); 14 damage each, flinging things upward |
+| Singularity | 60 s | A black hole at 60% of his size (24 blocks by default) where you look, up to 64 blocks and at least 12 blocks away from you |
+| Rift Step | 3 s | Step through a rift to wherever you are looking, up to 80 blocks, landing on safe ground |
+| Rift Gate | 60 s | Opens a screen for a dimension and coordinates, then tears one of his great rifts open 6 blocks in front of you leading there |
+
++++ Rift Gate in detail
+- The key only opens the screen. Closing it without choosing costs nothing; the cooldown starts when a gate actually opens.
+- The dimension must exist, and the coordinates must be within the world border (30 million). Height is clamped to 1 to 255.
+- An entrance rift opens in front of you and an exit rift at the destination. **Anyone** can walk through the entrance until both seal after `roaming.riftLingerSeconds` (at least 10 seconds).
+- Inside the [[destroyer_armor|Destroyer Armor]], Rift Step takes the armour with you.
++++
+
+# The Living Tribunal
+
+Granted once the Regulator has absorbed the [[tribunal|Living Tribunal]].
+
+| Ability | Cooldown | Effect |
+| The Gavel | 4 s | A golden sigil where you look, then a fist out of nowhere (40 damage, hurls) |
+| Equity's Gaze | 8 s | Twin beams of white fire from your eyes for two seconds, following your look |
+| Necessity's Storm | 10 s | Eight sigils around where you look, each struck by lightning |
+| The Scales of Balance | 15 s | Two pans of light crash down either side of where you look, one after the other |
+| Sentence | 20 s | A cage of light holds whatever you look at for two and a half seconds, then bursts (50 damage) |
+| Convergence | 15 s | Golden blades circle where you look and meet (45 damage) |
+| Pillars of Creation | 12 s | Twelve columns of light erupt in a line marching away from you |
+| Cosmic Verdict | 60 s | A ring of light bursts out 30 blocks from you, striking everything it crosses |
+
+# Master Order, Lord Chaos and the In-Betweener
+
+Their laws, whims and paradoxes join the bar once they are inside. Details are on [[order_chaos]] and [[inbetweener]].
+
+| Being | Abilities (cooldown) |
+| Master Order | Decree (6 s), Edict (20 s), Tessellation (15 s), Alignment (18 s) |
+| Lord Chaos | The Dice (10 s), The Maw (15 s), Wanderers (18 s), Disarray (30 s) |
+| The In-Betweener | ||Inversion (5 s), Equilibrium (45 s), Paradox (30 s)|| |
+
+||Death lends no powers, only the energy that pours out of her.||
+
+Addons can register further beings with their own powers; see [[api]].
+
+@see regulator, tribunal, order_chaos, inbetweener, eternity.attacks
+
+=== page: tribunal
+title: The Living Tribunal
+category: Cosmic Beings
+summary: The being above Eternity, who comes for whoever caged him: the abduction, the trial in the Star Chamber, the verdicts, and the choice to fight.
+tags: tribunal, star chamber, trial, judgement, verdict, banished, pardon
+order: 50
+model: eternity:living_tribunal
+---
+Cage Eternity in the [[regulator|Astral Regulator]] and you will have drawn the attention of the one being above him. Some minutes later (8 to 15 by default) the Living Tribunal comes for whoever released the Regulator, drags them to his courtroom outside every universe, and puts them on trial. Answer well and you go home. Answer badly and you lose everything, or are cast out of the world for good. Or refuse to be judged, and fight him.
+
+# The taking
+
+Without warning he is there in front of you: vast, filling the sky, a golden giant with a burning white void in his chest and a head of three faces floating under a purple hood. His hand closes over you and holds you fast for seven and a half seconds, then you are dragged through a wormhole between worlds.
+
+He comes `tribunal.minDelayMinutes` to `tribunal.maxDelayMinutes` (8 to 15) minutes after the containment, for whoever released the Regulator, as soon as they are alive and not spectating.
+
+# The Star Chamber
+
+A courtroom of obsidian veined with light, pillars of white stone and a golden dais, with the Tribunal sixty blocks tall on his throne at the far end. It is dimension `tribunal.chamberDimension` (-1931). See [[star_chamber]].
+
+- **There is no leaving.** No portal, command, death or edge gets you out; walking off puts you back on the dais. Log out and the trial starts again from the beginning when you return.
+- **Nothing can hurt you there**, until you choose to fight.
+- **Nothing can be built or broken** (except by creative players).
+- Eternity never enters it.
+
+# The trial
+
+He asks six questions, and the chamber shakes as he speaks; while he speaks your view turns up to his face. Each question has four answers, worth from -1 to 2 points, and a fifth in red: refuse to be judged (see [[tribunal.fight]]).
+
+- The best answers are humble but unbowed. Grovelling earns nothing, and defiance is remembered.
+- Acquittal needs `tribunal.acquittalScore` (11) of 12 points: at most one imperfect answer.
+
++++ The best answers (spoilers)
+| Question | Best answer (2 points) |
+| What you did | ||"Eternity came for me. I did what I had to, and then I held the universe together."|| |
+| The stones | ||"They were scattered and hunted. Better one careful hand than a thousand careless ones."|| |
+| His power | ||"Guard it. It must never be turned against the order of things."|| |
+| Are you a god? | ||"No. I was only the one standing there when it all fell apart."|| |
+| Again? | ||"My word. I never wanted this power. I only wanted to survive it."|| |
+| Last words | ||"Judge me fairly. That is all I ask."|| |
++++
+
+# The verdicts
+
+| Verdict | When | What happens |
+| Acquitted | 11+ points | Sent home through the wormhole to where you were taken |
+| Stripped | Under 11 points | Sent home with nothing (see below) |
+| Cast out | Under 11 points, after two or more defiant answers | Disconnected and banned from that world for good, and the server is told |
+
+**Stripped** means you lose your whole inventory and armour, your ender chest, Lucraft's extra slots, your superpower and all its abilities, every level, every potion effect and all absorption, and Eternity forgets every stone you ever held.
+
+!> Being cast out applies in singleplayer too: that means your own world. Only an operator running `/eternity tribunal pardon <player>` (from the console, if nobody else can) lets you back.
+
+# Settings and commands
+
+| Key | Default | Effect |
+| `tribunal.enabled` | true | Master switch; false and he never comes |
+| `tribunal.minDelayMinutes` | 8 | Fewest minutes after containment before he comes |
+| `tribunal.maxDelayMinutes` | 15 | Most minutes after containment before he comes |
+| `tribunal.chamberDimension` | -1931 | Dimension id of the Star Chamber |
+| `tribunal.acquittalScore` | 11 | Points out of 12 needed to be acquitted |
+| `tribunal.health` | 8000 | Damage he takes before he is beaten to his knees |
+| `tribunal.perWorld` | 1 | Tribunals per world; once that many are absorbed he never comes again (-1 no limit) |
+| `tribunal.downSeconds` | 12 | Seconds he stays down once beaten |
+
+@cmd /eternity tribunal status
+@cmd /eternity tribunal summon [player]
+@cmd /eternity tribunal pardon <player>
+
+@see tribunal.fight, regulator, eternity.finale, story
+
+=== page: tribunal.fight
+title: Fighting the Living Tribunal
+category: Cosmic Beings
+summary: Refusing the Tribunal's judgement: his ascensions and judgements, how to damage him, and how to absorb him into the Regulator.
+tags: tribunal, fight, ascension, judgements, absorb, boss
+order: 51
+model: eternity:living_tribunal
+---
+Every question in the trial has a fifth answer, marked in red: *"Enough. I will not be judged by you. Rise, and face me."* Choose it and he rises from his throne, nearly sixty blocks tall, and fights. He cannot die. Beat him to his knees and raise the [[regulator|Astral Regulator]] at him in the 12 seconds he stays down, and he streams into it. Miss the moment and he rises fully healed, one ascension stronger.
+
+# Ascensions
+
+Every time he gets back up he *ascends*: his judgements hit 25% harder per ascension, he acts faster, and new judgements unlock. The newest judgements come up most often.
+
+| Ascension | New judgements |
+| Start | **The Gavel**: a golden sigil where you stand, then his fist. **Equity's Gaze**: beams of white fire sweep the floor after you. **Necessity's Storm**: lightning falls on every spot a sigil marks. **The Scales of Balance**: two great pans of light crash down either side of you, one after the other |
+| I | **Sentence**: a cage of light holds you and bursts. **Edict of Exile**: the floor opens onto the void and drags you in. **Convergence**: golden blades circle you and close |
+| II | **Pillars of Creation**: columns of light march across the floor at you. **Cosmic Verdict**: a ring of light races across the whole hall; jump it or be struck. **Weight of Judgement**: crushing gravity pins you to the floor |
+| III | **Erasure**: a wall of light sweeps the length of the hall with a single gap to stand in. **Multiversal Echoes**: ghosts of him from other universes bring their fists down beside his |
+
+His blows take shares of your maximum health, ignore armour and reach into creative mode. Erasure, at 40% before ascension bonuses, and Cosmic Verdict, at 30%, are the heaviest.
+
+# Hurting him
+
+- Only blows struck from close to his body count: melee and short reach, within about 8 blocks of him. He is too big for normal reach, so the mod measures to his body for you.
+- Without a **charged** Regulator in your hand, your blows do a tenth as much.
+- No blow takes more than 2.5% of his health (`tribunal.health`, 8,000), so at least 40 hits per knockdown.
+- He cannot be hurt while kneeling, rising or being absorbed.
+
+# Absorbing him
+
+When he falls to his knees, you have `tribunal.downSeconds` (12) seconds. Raise a Regulator at him, looking toward his heart and within 120 blocks. He is drawn into it over 7 seconds, streaming into your hand, and you are sent home. The server is told you have absorbed the Living Tribunal, and his judgements become yours (see [[regulator.powers]]).
+
+There is only one Living Tribunal in each world (`tribunal.perWorld`): once he has been absorbed, he never comes for anyone again.
+
+# If he beats you
+
+You do not die. He stands over you and passes the only sentence left: you are stripped of everything, as with a guilty verdict, and sent home.
+
+?> Fight him with the charged Regulator from Eternity in hand: it gives you full damage, Eternity's 1,024 extra health, and the 3.5% cap on any blow you take.
+
+@see tribunal, regulator, regulator.powers, eternity.finale

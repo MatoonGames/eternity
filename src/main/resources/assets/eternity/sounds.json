@@ -63,5 +63,14 @@
   "stones.power_up": { "sounds": [ "eternity:stones/power_up" ] },
   "stones.snap1":    { "sounds": [ "eternity:stones/snap1" ] },
   "stones.snap2":    { "sounds": [ "eternity:stones/snap2" ] },
-  "stones.snap3":    { "sounds": [ "eternity:stones/snap3" ] }
+  "stones.snap3":    { "sounds": [ "eternity:stones/snap3" ] },
+
+  "synthezoid.laser":      { "sounds": [ "eternity:synthezoid/laser1", "eternity:synthezoid/laser2", "eternity:synthezoid/laser5", "eternity:synthezoid/laser7", "eternity:synthezoid/laser8", "eternity:synthezoid/laser10" ] },
+  "synthezoid.laser_long": { "sounds": [ "eternity:synthezoid/laser3", "eternity:synthezoid/laser4", "eternity:synthezoid/laser6", "eternity:synthezoid/laser9" ] },
+  "synthezoid.beam_start": { "subtitle": "eternity.subtitle.synth_beam", "sounds": [ "eternity:synthezoid/beam_start" ] },
+  "synthezoid.beam_loop":  { "subtitle": "eternity.subtitle.synth_beam", "sounds": [ "eternity:synthezoid/beam_loop" ] },
+  "synthezoid.beam_end":   { "sounds": [ "eternity:synthezoid/beam_end" ] },
+  "synthezoid.beam_mind_start": { "subtitle": "eternity.subtitle.synth_beam", "sounds": [ "eternity:synthezoid/beam_mind_start" ] },
+  "synthezoid.beam_mind_loop":  { "subtitle": "eternity.subtitle.synth_beam", "sounds": [ "eternity:synthezoid/beam_mind_loop" ] },
+  "synthezoid.beam_mind_end":   { "sounds": [ "eternity:synthezoid/beam_mind_end" ] }
 }

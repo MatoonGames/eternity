@@ -176,13 +176,20 @@ public final class VaultDirector {
         // Only once the head of the steps has loaded, or they would be posted into nothing.
         if (!posted && world.isBlockLoaded(new BlockPos(OdinsVault.POST_X, OdinsVault.POST_Y, OdinsVault.POST_Z))
                 && world.isBlockLoaded(new BlockPos(1D - OdinsVault.POST_X, OdinsVault.POST_Y, OdinsVault.POST_Z))) {
-            postGuards(world);
+            if (EternityConfig.vault.einherjar) {
+                postGuards(world);
+            }
             posted = true;
         }
         setOut(world, data);
         EntityDestroyer destroyer = destroyer(world);
+        if (!EternityConfig.vault.destroyer && destroyer != null && destroyer.getState() == EntityDestroyer.State.DORMANT) {
+            // Switched off: the niche stands empty. One already awake fights on until it falls.
+            destroyer.setDead();
+            destroyer = null;
+        }
         long now = DimensionManager.getWorld(0).getTotalWorldTime();
-        if (destroyer == null && now >= data.destroyerBack
+        if (destroyer == null && EternityConfig.vault.destroyer && now >= data.destroyerBack
                 && world.isBlockLoaded(new BlockPos(OdinsVault.NICHE_X, OdinsVault.NICHE_Y, OdinsVault.NICHE_Z))) {
             destroyer = new EntityDestroyer(world);
             destroyer.install(OdinsVault.NICHE_X, OdinsVault.NICHE_Y, OdinsVault.NICHE_Z, 0F);
@@ -274,7 +281,7 @@ public final class VaultDirector {
     }
 
     public void wake(EntityDestroyer destroyer) {
-        if (destroyer.getState() != EntityDestroyer.State.DORMANT) {
+        if (destroyer.getState() != EntityDestroyer.State.DORMANT || !EternityConfig.vault.destroyer) {
             return;
         }
         destroyer.wake();
@@ -295,6 +302,10 @@ public final class VaultDirector {
      * back open, the Destroyer Armor now. Odin's smiths make the vault another in its place.
      */
     public void claim(EntityDestroyer wreck, EntityPlayer player) {
+        if (!EternityConfig.vault.destroyerArmor) {
+            player.sendStatusMessage(new net.minecraft.util.text.TextComponentString(net.minecraft.util.text.TextFormatting.GRAY + "It is only metal now."), true);
+            return;
+        }
         EntityDestroyerArmor armor = new EntityDestroyerArmor(wreck.world);
         armor.rise(wreck.posX, wreck.posY, wreck.posZ, wreck.rotationYaw, armor.getMaxHealth() * (float) EternityConfig.vault.armorClaimedIntegrity);
         // Beaten as it was, it is barely holding together, and the fire in it all but out.

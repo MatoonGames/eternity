@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["PSP", "GKG", "PFP"],
+  "key": {
+    "P": { "item": "eternity:vibranium_plating" },
+    "S": { "item": "minecraft:sea_lantern" },
+    "G": { "item": "minecraft:stained_glass", "data": 15 },
+    "K": { "item": "minecraft:end_crystal" },
+    "F": { "item": "lucraftcore:hv_capacitor" }
+  },
+  "result": { "item": "eternity:synth_chamber" }
+}

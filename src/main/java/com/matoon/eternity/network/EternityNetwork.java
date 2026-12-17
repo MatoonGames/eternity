@@ -79,6 +79,16 @@ public final class EternityNetwork {
         CHANNEL.registerMessage(handler, MsgGauntletFight.class, id++, Side.CLIENT);
         CHANNEL.registerMessage(handler, MsgFellowship.class, id++, Side.CLIENT);
         CHANNEL.registerMessage(new MsgFellowshipAct.Handler(), MsgFellowshipAct.class, id++, Side.SERVER);
+        // Synthezoids. MsgSynthBody has its own handler (it files the body in soul.Bodies.CLIENT, then hands it to the
+        // proxy); the other client-bound ones go to the proxy, handled by the GUI agent.
+        CHANNEL.registerMessage(new MsgSynthBody.Handler(), MsgSynthBody.class, id++, Side.CLIENT);
+        CHANNEL.registerMessage(handler, MsgSynthMenu.class, id++, Side.CLIENT);
+        CHANNEL.registerMessage(new MsgSynthAct.Handler(), MsgSynthAct.class, id++, Side.SERVER);
+        CHANNEL.registerMessage(new MsgSynthProgram.Handler(), MsgSynthProgram.class, id++, Side.SERVER);
+        CHANNEL.registerMessage(handler, MsgSynthSelf.class, id++, Side.CLIENT);
+        CHANNEL.registerMessage(new MsgSynthSelfAct.Handler(), MsgSynthSelfAct.class, id++, Side.SERVER);
+        CHANNEL.registerMessage(handler, MsgOpenGuide.class, id++, Side.CLIENT);
+        CHANNEL.registerMessage(handler, MsgConfig.class, id++, Side.CLIENT);
     }
 
     public static void sendToServer(IMessage message) {

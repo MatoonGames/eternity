@@ -1,0 +1,879 @@
+=== page: synth
+title: Synthezoids
+category: Synthezoids
+icon: eternity:regeneration_cradle
+summary: Build vibranium androids in the Regeneration Cradle, program them, command them, and copy your mind into one so death becomes a body swap.
+tags: synthezoid, vision, white vision, ultron, android, mind upload
+order: 0
+model: eternity:synthezoid setVariant=VISION
+---
+A synthezoid is a flying vibranium android that you build yourself in the **Regeneration Cradle**. It can fight for you as a companion, or, if you copy your mind onto its chip first, it becomes a spare body: **die while it lives and you wake up inside it**, with its powers.
+
+# What you can do
+
+- **Build one** in the [[synth.cradle|Regeneration Cradle]], in one of three bodies: Vision, White Vision or Ultron. See [[synth.bodies]].
+- **Give it a mind.** A blank Advanced Circuit gives it a mind of its own (a rogue). A Mind Chip makes it yours. See [[synth.minds]].
+- **Program it** at the [[synth.terminal|Synthezoid Terminal]] with drag-and-drop WHEN / IF / DO blocks.
+- **Command it** from anywhere with the [[synth.link|Link Glasses]].
+- **Park it** in a [[synth.chamber|Synthezoid Chamber]] to sleep, heal and charge.
+- **Live in one.** Fly, phase through walls, turn dense, fire a beam from your brow, and wear a human face. See [[synth.living]] and [[synth.abilities]].
+- **Set a stone in its brow.** An Infinity Stone or the Solar Gem powers the body forever and changes its beam. See [[synth.stones]].
+
+# The road in brief
+
+1. Craft the parts: Vibranium Plating, Neural Lattice, Synthetic Tissue, Holographic Lens. See [[synth.crafting]].
+2. Craft the **Neural Transfer Device**, wear it, and copy your mind onto an Advanced Circuit. It comes out as your **Mind Chip**.
+3. Craft the **Regeneration Cradle**. Load the chip, 12 vibranium ingots and the body's material, then build.
+4. Your synthezoid climbs out and follows you. If you die while it lives, you wake in it.
+
+?> You need Lucraft: Core's vibranium (`ingotVibranium` / `blockVibranium`), Advanced Circuits and HV Capacitors for nearly every recipe here.
+
+@items eternity:regeneration_cradle, eternity:neural_transfer_device, eternity:mind_chip, eternity:synth_terminal, eternity:synth_chamber, eternity:synth_glasses, eternity:solar_gem
+
+@see synth.becoming, synth.crafting, synth.bodies, synth.abilities, stones.mind, home
+
+=== page: synth.crafting
+title: Synthezoid Parts and Machines
+category: Synthezoids
+icon: eternity:vibranium_plating
+summary: Every recipe in the synthezoid line, from Vibranium Plating to the Regeneration Cradle.
+tags: recipe, crafting, vibranium plating, neural lattice, synthetic tissue, holographic lens
+order: 5
+---
+Every synthezoid machine is built from four crafted parts. The parts do nothing by themselves. Vibranium, Advanced Circuits and HV Capacitors come from Lucraft: Core.
+
+# Parts
+
+| Part | Yield | Recipe (rows, top to bottom) |
+| Vibranium Plating | 2 | Iron, Vibranium Ingot, Iron / Vibranium Ingot, Obsidian, Vibranium Ingot / Iron, Vibranium Ingot, Iron |
+| Synthetic Tissue | 2 | Slimeball, Leather, Slimeball / Ghast Tear, Vibranium Ingot, Ghast Tear / Slimeball, Leather, Slimeball |
+| Neural Lattice | 1 | Lapis, Advanced Circuit, Lapis / Glowstone Dust, Observer, Glowstone Dust / Lapis, Eye of Ender, Lapis |
+| Holographic Lens | 1 | Quartz, Prismarine Crystals, Quartz / Prismarine Crystals, Diamond, Prismarine Crystals / Quartz, Prismarine Crystals, Quartz |
+
+@items eternity:vibranium_plating, eternity:synthetic_tissue, eternity:neural_lattice, eternity:holographic_lens
+
+# Machines and gear
+
+| Item | Recipe (rows, top to bottom) |
+| Regeneration Cradle | Plating, Neural Lattice, Plating / Synthetic Tissue, Totem of Undying, Synthetic Tissue / Vibranium Block, HV Capacitor, Vibranium Block |
+| Neural Transfer Device | End Rod, Eye of Ender, End Rod / Plating, Neural Lattice, Plating / Plating, Advanced Circuit, Plating |
+| Synthezoid Terminal | Lens, Lens, Lens / Plating, Neural Lattice, Plating / Plating, Comparator, Plating |
+| Synthezoid Chamber | Plating, Sea Lantern, Plating / Black Stained Glass, End Crystal, Black Stained Glass / Plating, HV Capacitor, Plating |
+| Link Glasses | Plating, Plating / Lens, Neural Lattice, Lens (2 rows) |
+| Solar Gem | Gold Block, Advanced Circuit, Gold Block / Vibranium Block, Nether Star, Vibranium Block / Gold Block, Beacon, Gold Block |
+
+"Plating" is Vibranium Plating and "Lens" is Holographic Lens.
+
+@items eternity:regeneration_cradle, eternity:neural_transfer_device, eternity:synth_terminal, eternity:synth_chamber, eternity:synth_glasses, eternity:solar_gem
+
+> There is no recipe for the **Mind Chip**. You make it from a blank `lucraftcore:advanced_circuit`, either with the [[synth.minds|Neural Transfer Device]] or by writing a program on it at the [[synth.terminal|Terminal]].
+
+# Building one body
+
+On top of the Cradle itself, every body costs:
+
+| Body | Vibranium Ingots | Extra material |
+| Vision | 12 | 8 Gold Ingots |
+| White Vision | 12 | 8 Nether Quartz |
+| Ultron | 12 | 4 Diamonds |
+
+The vibranium count comes from the `vibraniumCost` config key (default 12).
+
+@see synth.cradle, synth.bodies, synth.becoming, synth
+
+=== page: synth.becoming
+title: Becoming a Synthezoid
+category: Synthezoids
+icon: eternity:neural_transfer_device
+summary: Step by step, from copying your mind to waking up in a vibranium body.
+tags: mind upload, become, neural transfer, wake, how to
+order: 10
+model: eternity:synthezoid setVariant=VISION
+---
+You can't step into a synthezoid by choice. You **copy your mind onto a chip**, **build a body around that chip**, and the next time you die, you wake up in the body instead. Here is the full route.
+
+# Step by step
+
+1. **Craft the Neural Transfer Device** and put it on your head (helmet slot). See [[synth.crafting]].
+2. **Hold a blank Advanced Circuit** (or any chip from this mod) and **right-click**. Your hand reaches up and slots it into the device.
+3. **Keep the device on.** It boots, then copies your mind over `uploadSeconds` (default **10 seconds**). A readout at the top of your screen fills 20 segments. See [[synth.hud]].
+4. The chip ejects into your hand as your **Mind Chip**, and you feel briefly dizzy (nausea, 4 seconds).
+5. **Craft a Regeneration Cradle**, place it, and open it. Put the Mind Chip in the mind slot, 12 vibranium ingots, and the body's material. You can add an Infinity Stone or the Solar Gem too. See [[synth.cradle]].
+6. **Press Build.** After `buildSeconds` (default **90 seconds**) the body climbs out and follows you as your companion.
+7. **Die while it lives.** Instead of dying, you wake up inside it, wherever it is: "ONLINE, your mind wakes in Vision". You come back at full health with 3 seconds of Resistance V.
+
+!> If you take the device off before the copy finishes, the upload stops ("Neural transfer interrupted") and the chip stays inside the device. Right-click the device in your hand to pull the chip back out. Put the device back on and it starts again.
+
+?> You can build several bodies on copies of your mind. When you die, you wake in the **nearest** one in your own dimension first, then in any other dimension.
+
+# What changes when you wake
+
+- Your health becomes **120** (60 hearts), with **20 armour** and **12 toughness**. Attack damage becomes 9 and knockback resistance 0.8.
+- Your hitbox becomes the synthezoid's (0.6 x 1.95 blocks) and your name becomes the body's name.
+- You **never breathe**, and you **never eat**: food is refused and hunger stays full. You still heal slowly by yourself.
+- Common weapons ring off you. See [[synth.living]].
+- You get the synthezoid abilities on your Lucraft ability bar. See [[synth.abilities]].
+- If the body carried a stone, it goes into your brow socket.
+
+# Going back to being human
+
+There is no button for it. You leave a body when it is **destroyed**: you die in it, or it runs out of power (see [[synth.energy]]). Then:
+
+- The body falls apart where you were. Its chip, its brow stone, its cells and **half its materials** (6 vibranium ingots and half the extra material) drop on the ground.
+- If another body holds your mind, you wake up in that one.
+- If none does, you die normally and respawn as a human.
+
+> An operator can use `/eternity synth leave` to send you straight back to your own body. See [[synth.controls]].
+
+@see synth.minds, synth.cradle, synth.living, synth.energy, death
+
+=== page: synth.cradle
+title: The Regeneration Cradle
+category: Synthezoids
+icon: eternity:regeneration_cradle
+summary: The two-block vibranium bed where synthezoid bodies are built: slots, costs, build stages and what goes wrong.
+tags: cradle, build, regeneration, body
+order: 20
+---
+The Regeneration Cradle is a vibranium bed, two blocks long, where every synthezoid is built. Fill its four slots, pick a body, press Build, and about 90 seconds later a synthezoid climbs out of the dry ice.
+
+# Placing it
+
+- It places like a bed: the foot goes where you click and the head extends **one block in the direction you face**. If the head has no room, the block pops back into your inventory.
+- Building needs **two blocks of open air above both halves**, because the body rises out of it.
+- Breaking either half breaks the whole cradle. The foot holds the inventory.
+
+# The console
+
+Right-click either half to open it. It shows the body being built as a turning hologram, with arrows to cycle between the three bodies.
+
+| Slot | Takes | Needed? |
+| Mind | A Mind Chip, a Programmed Chip, or a blank `lucraftcore:advanced_circuit` | Yes |
+| Brow | An Infinity Stone or the Solar Gem | No |
+| Vibranium | Anything in the `ingotVibranium` ore dictionary | Yes, 12 by default |
+| Material | Gold Ingots, Nether Quartz or Diamonds, depending on the body | Yes |
+
+If something is missing, **Build** tells you what:
+
+- "It needs a mind: a Mind Chip, or a blank Advanced Circuit."
+- "It needs 12 vibranium ingots."
+- "Vision also takes 8 Gold Ingot."
+- "It needs open air above it."
+
+# The build
+
+The build lasts `buildSeconds` (default 90) and plays out in stages:
+
+| Stage | Share of the build | What you see |
+| Boot | 0 to 5% | Power comes up |
+| Lattice | 5 to 30% | A gantry sweeps foot to head, laying a lattice of light |
+| Muscle | 30 to 55% | The gantry sweeps back, laying muscle |
+| Skin | 55 to 80% | Skin and circuitry go on |
+| Mind | 80 to 95% | The mind lights up in its head |
+| Vent | 95 to 100% | Dry ice pours over the sides |
+
+When it finishes, everyone within 16 blocks sees "Vision is complete." The body sits up facing the foot of the cradle, leaps out and hovers.
+
+?> If you break the cradle partway through a build, you get **everything back**: the slots plus the chip, stone, vibranium and material it had already taken.
+
+# What the mind slot decides
+
+| Mind | Result |
+| Your Mind Chip | Your companion. It follows and defends you, and you wake in it if you die |
+| Someone else's Mind Chip | Theirs, not yours |
+| Programmed Chip | It answers to whoever wrote the program, and runs that program |
+| Blank Advanced Circuit | A **rogue** with a mind of its own. It avoids people, fights back when hit, and can be hunted for its stone |
+
+@see synth.bodies, synth.minds, synth.terminal, synth.crafting, synth.companions
+
+=== page: synth.bodies
+title: Bodies: Vision, White Vision, Ultron
+category: Synthezoids
+icon: eternity:synthetic_tissue
+summary: The three synthezoid bodies, their cost, stats and fighting styles, and the New Vision look.
+tags: vision, white vision, ultron, new vision, stats, variant
+order: 25
+model: eternity:synthezoid setVariant=WHITE_VISION
+---
+The Cradle builds three bodies. They share the same toughness, but each fights differently as a companion, and each has its own look when you live in it.
+
+| Body | Extra material | Cape | Can phase (as a companion) | Fighting style |
+| Vision | 8 Gold Ingots | Yes, with gold yoke | Yes | Balanced |
+| White Vision | 8 Nether Quartz | Yes | Yes, and dodges most often | Cold and exact; favours the phase strike |
+| Ultron | 4 Diamonds | No | No | Brute force; fires blasts from its palms |
+
+All three cost 12 vibranium ingots (`vibraniumCost`).
+
+# Companion stats
+
+| Stat | Value |
+| Health | 200 (`health` config, default 200) |
+| Armour / Toughness | 20 / 12 |
+| Attack damage | 9 |
+| Knockback resistance | 0.8 |
+| Flying speed / walking speed | 0.65 / 0.3 |
+| Follow range | 48 blocks |
+
+Its blows hit for a **share of a player's maximum health** (of 50 for other creatures), scaled by `damageScale` (default 1.0): the phase strike's backhand 16%, the combo up to 18% a blow, the density drop up to 30%. A stone in its brow adds 30% to every blow.
+
+# Your stats when you live in one
+
+When you live in a body, the stats are the same whatever body it is:
+
+| Stat | Value |
+| Max health | 120 |
+| Armour / Toughness | 20 / 12 |
+| Attack damage | 9 |
+| Knockback resistance | 0.8 |
+
+The body you are in changes your look, your default name and your power-menu icon. Every body gets the same abilities when you live in it, Ultron included.
+
+# New Vision
+
+While the **Solar Gem** is set in a body's brow, it is drawn as **New Vision**, gold-lit, whatever body it is. If you live in it, you can switch back to the body's own look from the Identity page of your power menu (the gem keeps powering you either way).
+
++++ How each body fights as a companion
+A companion never strikes first. Once hit, or once its owner is hit or attacks, it fights like Adam Warlock: choreographed moves with wind-ups and follow-through.
+
+- **Phase strike** (Vision, White Vision): it goes out of phase, flies straight through its foe, comes back behind it and spins into a backhand, two or three times.
+- **Combo**: palm, elbow, a fist that passes through the guard and solidifies under the chin, then a hammer blow made heavy.
+- **Density drop**: up out of reach, the ground marked, then down like a meteor; afterwards it kneels for a moment and is open.
+- **Volley** (Ultron): blasts from one palm, then the other.
+- **Beam**: Ultron always has a palm beam; Vision's bodies only beam with a stone in the brow.
+- **Hurl**: seizes its foe, carries it up and throws it down.
+- **Evade**: struck while ready, Vision's bodies may slip out of phase and counter (25%, White Vision 40%).
+- Hit hard enough at once, any of them staggers. While staggered or kneeling after a slam, it takes 50% more damage.
+- Shut down or booting, it takes **double** damage.
++++
+
+@see synth.cradle, synth.stones, synth.companions, synth.living
+
+=== page: synth.minds
+title: Minds, Chips and Death
+category: Synthezoids
+icon: eternity:neural_transfer_device
+summary: How Mind Chips work, how waking in a body works, what happens when a body dies, and how chips move between bodies.
+tags: mind chip, programmed chip, death, wake, upload, circuit, shutdown
+order: 30
+---
+Everything about who a synthezoid answers to is on its **chip**. Your mind on a chip makes a body yours. Dying while that body lives moves you into it. These are the rules.
+
+# Kinds of chip
+
+| Chip | How you get it | Whose the synthezoid is |
+| Blank Advanced Circuit | Lucraft: Core | Nobody's (a rogue) |
+| **Mind Chip** | Neural Transfer Device | The person whose mind it holds |
+| **Programmed Chip** | Write a program on a circuit at the Terminal | Whoever wrote the program |
+| **Programmed Mind Chip** | A program written onto a Mind Chip | The mind's owner; it runs the program too |
+
+The tooltip shows whose mind it holds and the program name with its rule count. All chips stack to 1.
+
+?> Copying your mind onto a chip that already holds someone else's mind **replaces** that mind but keeps the program.
+
+# Waking in a body
+
+When you die, the mod looks for a loaded synthezoid holding your mind:
+
+1. It picks the nearest one in your dimension, or else one in any dimension.
+2. The death is cancelled. You teleport to the body, which disappears, and you are now in it.
+3. You keep its name, its brow stone (moved to your brow socket), its cells and its stored power.
+4. You start at full health with Resistance V for 3 seconds.
+
+!> The body has to be **loaded**: either in a loaded chunk, or as a living entity the server knows about. A body asleep in a [[synth.chamber|chamber]] is stored inside the chamber block, not in the world, so you **can't wake in it** until it is let out.
+
+Set `wakeInSynthezoid` to false to turn this off entirely.
+
+# Dying in a body
+
+- The body falls apart: its chip, brow stone, installed cells, 6 vibranium ingots and half its extra material drop where you stood.
+- You move on to the next body holding your mind, if there is one. Otherwise you die as a human.
+- Running out of power counts as dying in it ("ran out of power and shut down for good"). See [[synth.energy]].
+
+# When a companion dies
+
+It drops its chip, half its body materials (the same as above) and, from its head slot, its stone. A self-destructing one throws its stone and chip clear before it explodes.
+
+# Shut-down bodies and swapping chips
+
+A synthezoid can be shut down from the [[synth.link|Link Glasses]] or by its own program. Shut down, it drops limp with its head panel open:
+
+- **Empty hand, right-click:** its owner (or anyone, if it answers to nobody) takes the chip out. "Its head panel is locked to its owner" means you're not the owner.
+- **Holding a chip, right-click an empty head:** anyone can slip a chip in. It boots up over 2 seconds and now belongs to whoever owns that chip.
+
+That is how you take over a rogue: shut it down (or wait until it is shut down), and put your own Mind Chip in. A rogue's head panel opens for anyone.
+
+@see synth.becoming, synth.cradle, synth.terminal, synth.link, death
+
+=== page: synth.living
+title: Living as a Synthezoid
+category: Synthezoids
+icon: eternity:synth_glasses
+summary: What your vibranium body shrugs off, what still hurts it, and how daily life changes.
+tags: vibranium, armor, immunity, food, breathing, weapons
+order: 35
+---
+In a synthezoid body you are very hard to kill with ordinary weapons, you don't eat or breathe, and you fly. In exchange, everything you do draws power (see [[synth.energy]]), and Uru, vibranium and this mod's creatures still hurt you badly.
+
+# Vibranium body
+
+The **Vibranium Body** ability is always on. It only judges **blows and shots**:
+
+| Attack | Effect |
+| Vanilla sword, axe, other vanilla item, bare fist | **Bounces off**: no damage, sparks |
+| Vanilla arrows and other vanilla projectiles | Bounce off |
+| Vanilla creatures' claws and teeth | 20% of the damage |
+| Another mod's ordinary weapon or projectile | 30% of the damage |
+| Uru (Mjolnir, Stormbreaker, Jarnbjorn), vibranium, the Gauntlet, anything with "uru" or "vibranium" in its ore name | Full damage |
+| Any item from this mod, any creature from this mod | Full damage |
+| Fire, falls, explosions, magic | Ordinary damage, reduced by your armour |
+
+# Daily life
+
+- **No air:** your air meter stays full underwater.
+- **No food:** you can't start eating food. Hunger is held full but with no saturation, so you heal slowly, never quickly.
+- **Flight:** see [[synth.abilities]].
+- **Your name** is the body's name above your head and in chat. You can rename yourself (up to 24 characters) in the power menu.
+- **Every melee hit** you land costs 250 RF.
+- Your body, stored power, cells and brow stone are saved on you, so they survive relogs and dimension changes.
+
+?> Wear the Link Glasses while living in a body and you get both ability sets: your own body's plus the Synthezoid Link.
+
+@see synth.abilities, synth.energy, synth.hud, synth.stones
+
+=== page: synth.abilities
+title: Synthezoid Abilities
+category: Synthezoids
+icon: eternity:solar_gem
+summary: Every power you have while living in a synthezoid: beam, phasing, density, flight, projection, with exact costs and numbers.
+tags: beam, phase, intangible, dense, flight, projection, ability
+order: 40
+model: eternity:synthezoid setVariant=VISION
+---
+Living in a synthezoid puts seven abilities on your Lucraft ability bar. None of them has a cooldown. Their only limit is **power**: each one draws RF from your stone, cells or reserve (see [[synth.energy]]). With a stone or the Solar Gem in your brow, power never runs out.
+
+| Ability | Type | Starts | Ongoing |
+| Synthezoid | Press | Opens your power menu | none |
+| Stone Beam | Hold | 1,200 RF | 110 RF per tick |
+| Human Projection | Toggle | none | 2 RF per tick |
+| Intangible | Toggle | 400 RF | 22 RF per tick |
+| Dense | Toggle | 400 RF | 14 RF per tick |
+| Flight | Toggle | none | 36 RF per tick, +30 while sprinting |
+| Vibranium Body | Always on | none | none |
+
+Just being awake costs 8 RF per tick, and sprinting on foot 6 more.
+
+# Stone Beam
+
+**Hold** the key to fire a beam from your brow, where you look. A tap still fires a short burst.
+
+- A short charge (8 ticks) first, then it burns as long as you hold it and have power for it.
+- Range is **32 blocks**. It stops at the first wall or the first body in its path.
+- Firing pushes you gently backwards and drops your human projection.
+- Your own companions, your own tamed pets, creative and spectator players, and players you can't attack (PvP off) are never hit.
+- Where it hits a flammable block, it can set it alight.
+
++++ Beam damage
+Every 4 ticks it deals `3 x strength` magic damage to what it hits, bypassing hit cooldown.
+
+| In your brow | Strength | Damage per hit | Per second |
+| Nothing | 1 | 3 | 15 |
+| Any stone, or the Solar Gem | 2.5 | 7.5 | 37.5 |
+| Power Stone | 4 | 12 | 60 |
+
+Each stone also adds its gift on every hit; see [[synth.stones]].
+
+The **Power Stone** beam is unstable: it wanders off its aim, arcs lightning that deals 3 damage and sets fire (2 seconds) to everything within 1.8 blocks of the beam, and pushes you back twice as hard. If it burned 12 ticks or longer, it ends in a **blast** of power 2.2 where it was burning. The blast doesn't break blocks.
++++
+
+If you don't have 1,200 RF, the beam just sputters ("Not enough power"). If you run dry while firing, it cuts out ("Power spent").
+
+# Intangible
+
+Shift out of phase, or back.
+
+- You walk through walls. Floors still hold you; **crouch** to sink through them.
+- Blows, projectiles, fire and falls pass through you. **Magic**, damage that can hurt creative players, and this mod's creatures still reach you.
+- Your own punches pass through too.
+- You can't be hit by synthezoid beams while phased.
+- If you turn it off inside a block, you stay phased ("Can't become solid inside something") until you are clear, then become solid on your own.
+
+# Dense
+
+Raise your density, or let it go. You turn to dark metal.
+
+| Effect | Value |
+| Walking speed | -60% |
+| Flight | Slowed to 40% horizontally and on the way up |
+| Armour / Toughness | +10 / +8 |
+| Knockback resistance | +1 (nothing knocks you back) |
+| Attack damage | +75%, and your punches knock targets back |
+| Hits under 12 damage (6 hearts) | Do nothing |
+| Hits of 12 or more | Half damage |
+
+You sink in water and lava, and your steps shake the ground.
+
++++ The dense landing slam
+Fall damage is cancelled while dense. A fall of 3 or more blocks becomes a slam:
+
+- Radius: `2.5 + 0.18 x fall distance`, at most 7 blocks.
+- Damage: `4 + 0.9 x fall distance`, at most 24, less toward the edge (down to 40% at the rim).
+- Everyone caught is thrown outward and up. It only hits things your beam could hit.
++++
+
+Intangible and Dense can't both be on. Switching one on turns the other off.
+
+# Flight
+
+Lucraft hero flight: laid out along your direction, banking into turns. **Sprint to boost.** Speed 1.1, sprint speed 2.5. Taking off drops your human projection. Flight cuts out when power fails, and you can't switch it back on until power returns.
+
+# Human Projection
+
+Put a human face on over your body, or drop it. By default the face is yours; set any player name on the Identity page to wear their face instead. You can only project while landed and solid ("Land first", "Become solid first"). Using the beam, flying, phasing or turning dense drops it.
+
+# Vibranium Body
+
+Always on. See [[synth.living]].
+
+@see synth.controls, synth.energy, synth.stones, synth.hud
+
+=== page: synth.energy
+title: Power, Cells and Shutdown
+category: Synthezoids
+icon: lucraftcore:hv_capacitor
+summary: How a synthezoid body is powered: the 60,000 RF reserve, up to four energy cells, stones as endless power, and the 10-second shutdown.
+tags: energy, rf, power, cells, reserve, battery, offline, charge
+order: 45
+---
+A body you live in runs on **RF** (Forge Energy). It drains from your cells first, then from the body's own reserve. If both run dry you have **10 seconds** to find power before the body dies. With an Infinity Stone or the Solar Gem in your brow, none of this matters: your power is limitless.
+
+# Sources
+
+| Source | Notes |
+| **Brow stone or Solar Gem** | Limitless. The reserve stays full and each cell is charged 500 RF per tick |
+| **Cells** (up to 4) | Any item that stores FE and lets it be extracted, such as Lucraft capacitors. They top up the reserve by up to 400 RF per tick |
+| **Reserve** | 60,000 RF held in the body itself. Used last |
+| **Synthezoid Chamber** | Step inside: 1,500 RF per tick, plus healing. See [[synth.chamber]] |
+
+Install and remove cells on the **Power** page of your power menu: click an energy item in your inventory to put it in the first free bay, and click a bay to take it out. Cells must come from your main inventory or offhand.
+
+# What it costs
+
+| Activity | RF |
+| Being awake | 8 per tick |
+| Sprinting on foot | +6 per tick |
+| Flying | +36 per tick |
+| Flight boost (sprinting while flying) | +30 more per tick |
+| Human Projection | +2 per tick |
+| Intangible / Dense held | +22 / +14 per tick |
+| Going intangible or dense | 400 once |
+| Every melee hit | 250 |
+| Lighting the beam | 1,200 |
+| Beam burning | 110 per tick |
+
+?> On the reserve alone, standing still, a full body lasts about 6 minutes (60,000 / 160 RF per second). Constant flight cuts that to under a minute and a half.
+
+# Warnings and failure
+
+- At **20%** stored: "Power low: 20%". At **5%**: "Power critical: 5%".
+- At **0**, with no source: **POWER FAILURE**. Flight cuts out, Intangible and Dense switch off, and you get Slowness IV, Weakness III and Mining Fatigue III. A countdown runs.
+- If no power reaches you within **200 ticks (10 seconds)**, the body dies and falls apart. You move on to your next body, or die. See [[synth.minds]].
+- Any power at all (a cell, a chamber, a stone set in your brow) brings you back: "Power restored".
+
+> Creative and spectator players are never drained.
+
+@see synth.abilities, synth.chamber, synth.hud, synth.stones
+
+=== page: synth.stones
+title: Stones and the Solar Gem
+category: Synthezoids
+icon: eternity:solar_gem
+summary: What each Infinity Stone or the Solar Gem does in a synthezoid's brow, for you and for your companions.
+tags: stone, brow, solar gem, mind stone, power stone, new vision, socket
+order: 50
+---
+A synthezoid has a **brow socket**. Set an Infinity Stone or the Solar Gem in it and the body runs on limitless power, its beam burns 2.5 times as hard, and every hit carries the stone's gift.
+
+# Getting a stone into your brow
+
+- **In the Cradle:** put it in the brow slot before building. When you wake in that body, the stone moves into your brow socket.
+- **Wear it:** a stone or the Solar Gem in your **helmet slot** counts as your brow stone. A worn stone overrides the socket.
+- **From the power menu:** on the Power page, click a stone in your inventory to set it in the socket; click the socket to take it out. Setting a new one hands the old one back.
+
+When your body falls apart, the socket's stone drops with it.
+
+# What it gives you
+
+| In your brow | Beam strength | Gift on every beam hit |
+| Nothing | x1 | none |
+| [[stones.power|Power]] | x4 | Unstable beam, lightning arcs, ends in a blast |
+| [[stones.space|Space]] | x2.5 | none |
+| [[stones.time|Time]] | x2.5 | Slowness IV for 3 s |
+| [[stones.reality|Reality]] | x2.5 | Blindness 3 s, Nausea 6 s |
+| [[stones.soul|Soul]] | x2.5 | Heals you half a heart |
+| [[stones.mind|Mind]] | x2.5 | Weakness II for 5 s |
+| Solar Gem | x2.5, gold | none |
+
+Any of them also makes your power limitless. See [[synth.energy]].
+
+# The Solar Gem
+
+The golden jewel Vision wore before the Mind Stone. It has none of a stone's own powers, but:
+
+- It powers the body without end, like a stone.
+- The beam and all the body's light burn gold.
+- The body is drawn as **New Vision**. On the Identity page you can keep your body's own look instead.
+- Right-click it to wear it on your head. It can only be worn in the helmet slot.
+
+@items eternity:solar_gem
+
++++ Stones in a companion
+A companion with a stone in its head slot gets a lot more than a beam. Each stone gives it a **signature** move (roughly every 13 seconds at most), a lesser **technique** used more often, and a **defence**:
+
+| Stone | Signature | Technique | Defence |
+| Power | Nova: gathers light and bursts, burning everything around it | Power fist that detonates on impact | A light burst throws the attacker and absorbs most of the blow |
+| Space | Opens the floor under its foe, who falls out of the sky into its fist | Punches through portals, fists coming out of others | Sends projectiles back through a portal; may blink behind its attacker (30%) |
+| Time | Freezes its foe and strikes from every side, then time resumes | An aging touch: weakness, hunger, withering, armour rot | Rewinds 5 seconds before a killing blow |
+| Reality | Aether coils round the foe, crushing, then bursts | Leaves an image behind and strikes unseen from behind | The blow passes through an image of it |
+| Soul | Tears at the foe's soul, draining life into itself | Soul fire from its brow at everyone it fights | Whoever hits it gives up some life |
+| Mind | Lifts the foe by the mind, turns nearby monsters on each other, throws the foe down | A psionic wave: knockback, daze, disarm | Projectiles never reach it; it foresees and dodges blows more often |
+
+Its beam carries the same gifts as yours, and a stone adds 30% to all its blows. A rogue with a stone can be found with the Relic Tracker.
++++
+
+@see stones, stones.mind, synth.abilities, synth.energy, gauntlet
+
+=== page: synth.controls
+title: Controls and Commands
+category: Synthezoids
+icon: minecraft:lever
+summary: Every key, click and command for synthezoids in one place.
+tags: keys, controls, keybind, commands, synthbeam, synthdensity
+order: 55
+---
+Synthezoid powers use the **Lucraft ability bar**, so they follow your Lucraft ability keys. Everything else is a right-click.
+
+# Abilities
+
+| Action | How |
+| Open power menu | Synthezoid ability (press) |
+| Fire beam | Stone Beam ability (hold; a tap fires a short burst) |
+| Toggle Human Projection | Human Projection ability |
+| Toggle Intangible | Intangible ability |
+| Toggle Dense | Dense ability |
+| Fly / boost | Flight ability; sprint while flying to boost |
+| Sink through the floor while intangible | Crouch |
+| Open the Synthezoid Link | Synthezoid Link ability (Link Glasses worn) |
+
+# Blocks and items
+
+| Action | How |
+| Copy your mind | Wear the Neural Transfer Device, right-click with a circuit or chip |
+| Pull a chip out of the device | Right-click the device in your hand |
+| Open the Cradle / Terminal | Right-click the block |
+| Charge in a chamber (living in a body) | Right-click it to open the glass, then step in |
+| Send your nearest companion to sleep | Right-click an empty chamber (as a human) |
+| Wake your sleeping companion | Right-click its chamber |
+| Stay / follow | Right-click your companion with an empty hand |
+| Take a chip out of a shut-down synthezoid | Right-click it with an empty hand |
+| Put a chip in a shut-down synthezoid | Right-click it holding the chip |
+| Wear the Solar Gem | Right-click it |
+
+# Operator commands
+
+All of these need permission level 2.
+
+@cmd /eternity synth become <vision|white_vision|ultron> [solar|<stone>]
+
+Builds a body on your own Mind Chip and wakes you in it at once. The optional last word sets the Solar Gem or a stone (for example `mind` or `power`) in its brow. If you're already in a body, you leave it first.
+
+@cmd /eternity synth leave
+
+Back to your own human body, without dying.
+
+@cmd /eternity synth chip
+
+Gives you a Mind Chip holding your mind, without using the device.
+
+@cmd /eternity synth status
+
+Tells you which body you are in, its density mode and whether you are projecting.
+
+@cmd /eternity synths [slot]
+
+Opens the Synthezoid Link, optionally on a numbered companion. You still need the glasses on.
+
+@cmd /eternity synthbeam [start|stop]
+
+@cmd /eternity synthprojection
+
+@cmd /eternity synthdensity <phase|dense>
+
+@cmd /eternity synthmenu
+
+These four do the same as the matching abilities.
+
+@see synth.abilities, synth.hud, commands, config
+
+=== page: synth.hud
+title: HUDs and Screens
+category: Synthezoids
+icon: eternity:holographic_lens
+summary: The integrity and power bars, the neural transfer readout, and the four pages of your synthezoid power menu.
+tags: hud, power menu, status, identity, integrity, neural readout, screen
+order: 60
+---
+Living in a synthezoid replaces your hearts, armour and hunger bars with two bars of its own, and your **Synthezoid** ability opens a full power menu. All synthezoid screens share the same dark glass style with glowing sockets.
+
+# The body HUD
+
+Above your hotbar, under a gem lit in your stone's colour (or the body's own colour):
+
+- **Integrity:** your health in 20 plates. A hit leaves a white ghost of what you lost, then drains. Healing sends a bright wave along the bar. White when healthy, amber under half, red under a quarter; then it flickers and the label blinks. Absorption shows in gold at the end.
+- **Power:** your stored energy. It flashes and drops when you fire, breathes when full (always, with a stone), blinks red when low and reads **FAIL** during a power failure.
+
+The hunger bar disappears, since you don't eat. Your view also changes slightly while you are intangible or dense.
+
+# The neural transfer readout
+
+While the [[synth.minds|Neural Transfer Device]] copies your mind:
+
+1. You see your hand raise the chip to the side of your head, a click, and the hand comes back down.
+2. The edges of your view flash, a scan line runs down the screen and brackets close in.
+3. A readout at the top shows **NEURAL TRANSFER**, a percentage, 20 filling segments and a brainwave trace.
+4. When it's done it reads **MIND COPIED**, then fades.
+
+# The power menu
+
+Opened by the Synthezoid ability. Pages run down the left:
+
+| Page | What's on it |
+| Status | Your body turning to follow the pointer; which body, integrity, energy, power level, the stone you carry |
+| Abilities | Your powers as nodes on a line of light, lit when ready, each with its state |
+| Power | Your core (brow socket: limitless with a stone, or the reserve ring), stored and drawn power and how long it will last, the four cell bays, and the cells and stones in your inventory. Click to install or remove |
+| Identity | Rename yourself (24 characters); set whose face your projection wears and toggle it; show or hide your armour on your body and on your projection; with the Solar Gem, New Vision or your own look |
+
+?> Hiding armour only changes how you look. Your armour still protects you.
+
+# Other screens
+
+- **Regeneration Cradle:** the body hologram, mind and stone slots on one side, vibranium and material on the other. See [[synth.cradle]].
+- **Synthezoid Terminal:** the block-code editor. See [[synth.terminal]].
+- **Synthezoid Link:** your companions roster. See [[synth.link]].
+
+@see synth.abilities, synth.energy, synth.link, synth.terminal
+
+=== page: synth.terminal
+title: The Synthezoid Terminal
+category: Synthezoids
+icon: eternity:synth_terminal
+summary: Write programs onto chips with drag-and-drop WHEN, IF and DO blocks, and every block explained.
+tags: terminal, program, programming, chip, block code, bodyguard
+order: 65
+---
+The Synthezoid Terminal writes **programs** onto chips with a block editor. A synthezoid built with (or booted from) a programmed chip runs its program **every half second**. A program can let it strike first, which an unprogrammed synthezoid never does.
+
+# Using the terminal
+
+1. Right-click the terminal and put a chip in its one slot: a blank Advanced Circuit, a Mind Chip or a Programmed Chip.
+2. Type the program's name in the header (up to 24 characters).
+3. Build rules in the workspace on the right:
+   - Drag a **WHEN** block from the palette onto empty space to start a new rule.
+   - Drag **IF** and **DO** blocks into a rule's clamp.
+   - Click a block's value to step it forward, right-click to step it back, or scroll on a number. Player names are typed in.
+   - Drag a block away, or right-click it, to remove it. Move a rule by dragging its WHEN, or with the arrows on its foot.
+4. Press **WRITE TO CHIP**.
+
+| Button | Effect |
+| Write to Chip | A blank circuit becomes a **Programmed Chip** owned by you. A Mind Chip keeps its mind and gains the program |
+| Erase | Wipes the program. A Mind Chip keeps its mind |
+| Template | Loads **Bodyguard**, a starter program |
+
+Limits: **24 rules** per program, **6 blocks** per IF or DO list.
+
+!> Whoever writes a program onto a blank circuit becomes the owner of any synthezoid built around it. A Mind Chip's owner stays the mind's owner.
+
+# How rules run
+
+Rules run top to bottom. A rule fires when its WHEN has happened **and all its IFs hold**; then its DOs run in order. Orders like IGNORE and PRIORITISE last as long as the rule keeps holding. Commands like ATTACK or RETURN happen when it fires.
+
+# WHEN blocks
+
+| Block | Value | Fires |
+| always | none | Every check (every half second) |
+| it powers on | none | Once, as it boots |
+| I am hurt | none | When you (its owner) were just hurt |
+| it is hurt | none | When it was just hurt |
+| a target is within N | 4 to 32 blocks (default 12) | A hostile is in range |
+| its health falls to N | 5 to 95% (default 30) | At or under that health |
+| I am farther than N | 8 to 96 blocks (default 24) | You are that far away |
+
+# IF blocks
+
+| Block | Value |
+| its health is under N / over N | 5 to 95% (default 50) |
+| N or more hostiles near | 1 to 12 (default 3) |
+| my health is under N | 5 to 95% (default 40) |
+| its target is ... | A target kind |
+| it is fighting | none |
+| it is night / it is day | none |
+
+# DO blocks
+
+| Block | Effect |
+| attack ... | Goes after the nearest of that kind. It may strike first |
+| go for ... first | Turns from its current fight to one of these |
+| never fight ... | It won't fight these while the rule holds |
+| use its ... | Its next move: phase strike, combo, density drop, beam or volley |
+| flee | Breaks off and flies to you, or away |
+| fly back to me | Flies back to you, fast |
+| stay here / follow me | Stay or follow |
+| shut down | Shuts itself down until a chip is put in (see [[synth.minds]]) |
+| self-destruct | 3 seconds of beeping, then a power 5 explosion that doesn't break blocks. Its stone and chip are thrown clear |
+
+**Target kinds:** hostile mobs, whoever hurts me, whoever hurts it, players, the player named (type a name), bosses, other synthezoids, the undead, anything.
+
+> A body that can't phase (Ultron) told to use its phase strike uses its combo instead.
+
++++ The Bodyguard template
+1. **WHEN** I am hurt **DO** attack whoever hurts me
+2. **WHEN** its health falls to 30% **DO** flee
+3. **WHEN** I am farther than 24 blocks **DO** fly back to me
++++
+
+@items eternity:synth_terminal, eternity:mind_chip
+
+@see synth.companions, synth.minds, synth.link, synth.cradle
+
+=== page: synth.companions
+title: Synthezoid Companions
+category: Synthezoids
+icon: eternity:synthetic_tissue
+summary: How an owned synthezoid follows, defends and obeys you, and how rogues behave.
+tags: companion, ally, follow, stay, rogue, pet, owner
+order: 70
+model: eternity:synthezoid setVariant=ULTRON
+---
+A synthezoid built around your chip is a permanent ally. It follows you, fights anyone who fights you, and never despawns. One built around a blank circuit is a **rogue** that keeps away from people.
+
+# Your companion
+
+- **Follows you.** It walks a few blocks from you when you walk and flies when you fly. If you get more than 28 blocks ahead, it flies back fast, phasing through anything in the way (Ultron climbs over instead). It never teleports.
+- **Stay / follow:** right-click it with an empty hand.
+- **Defends you.** It never strikes first, but it fights whoever hurts you and whoever you attack. Beasts you hunt and villagers you shove are left alone unless they come after you.
+- **Holds grudges.** It remembers anyone who hit you or it for a few minutes. A rogue remembers for three days.
+- **Chases** up to 96 blocks and gives up after 30 seconds out of sight.
+- **Ignores your hits.** Your own blows pass through it without a reaction.
+- Its blows never land on you, your other synthezoids or bystanders.
+- It can wear your face: toggle **Human Projection** from the [[synth.link|Link]]. With no mind on its chip, it wears a stranger's.
+
+# Rogues
+
+A synthezoid with a blank circuit has a mind of its own. It flies away from anyone who comes near, fights back when attacked, and can be hunted. Its head slot can hold a stone, which the Relic Tracker can find. If you shut it down, anyone can take its chip and put their own in.
+
+# Commanding from afar
+
+Wear the [[synth.link|Link Glasses]] to see and command every synthezoid that answers to you. To change its behaviour, give it a [[synth.terminal|program]].
+
+@see synth.link, synth.terminal, synth.chamber, synth.bodies
+
+=== page: synth.link
+title: Link Glasses
+category: Synthezoids
+icon: eternity:synth_glasses
+summary: The glasses that show every synthezoid you own, wherever it is, and let you recall, dock, wake, rename or shut it down.
+tags: glasses, edith, link, recall, roster, control
+order: 75
+---
+The Link Glasses give you the **Synthezoid Link** ability while worn in your helmet slot. It opens a live window onto every synthezoid that answers to you, including ones out of range or asleep in chambers.
+
+# The window
+
+- **Left rail:** each of your synthezoids as a gem in its body's colour with its health under it. Out-of-range ones are dimmed. Scroll if you have many. At the bottom is a button that recalls them all at once.
+- **Page:** the chosen synthezoid in a lit alcove, its integrity, what it's doing and to whom, how far away it is, its brow stone, whose mind or which program it runs, and its chip.
+
+| Order | Effect |
+| Follow / Stay | Toggles following |
+| Human Projection | Puts its human face on or off (not while it is shut down) |
+| Recall | It flies back to you fast, phasing through anything in the way, and joins your fight. Same dimension only |
+| Recall all | Every one of them at once |
+| Rename | Up to 24 characters |
+| Dock | Sends it to sleep in the nearest free chamber within 96 blocks of it ("No free chamber near it") |
+| Wake | Wakes one asleep in its chamber: it comes to you, even if the chamber's chunk isn't loaded. Same dimension only |
+| Shut down | Hold the button for a moment. It drops, defenceless, until a chip is put back in its head |
+
+The roster is saved with the world, so it remembers where each synthezoid was last seen.
+
+!> A shut-down synthezoid takes double damage and stays down until someone puts a chip in its head. If you take its chip out, anyone can put theirs in. See [[synth.minds]].
+
+@items eternity:synth_glasses
+
+@see synth.companions, synth.chamber, synth.terminal, synth.controls
+
+=== page: synth.chamber
+title: The Synthezoid Chamber
+category: Synthezoids
+icon: eternity:synth_chamber
+summary: A 3x3x3 glass charging tube where companions sleep, heal and power up, and where you recharge your own body.
+tags: chamber, charge, sleep, dock, multiblock, heal
+order: 80
+---
+The Synthezoid Chamber is a glass tube in a ringed vibranium frame, **3 blocks wide, deep and tall**. It is one crafted block that builds the whole frame by itself. A companion sleeps in it to heal and recharge; when you live in a body, you step in to charge yourself.
+
+# Placing it
+
+You don't build it piece by piece. Place the single item and it fills a 3x3x3 space:
+
+| Layer | Layout |
+| Bottom (y 0) | Plinth floor across all 9 blocks; the block you clicked becomes the centre of the floor |
+| Middle (y 1) | Curved walls on the sides and back, open in the centre column and the door block in front |
+| Top (y 2) | Same walls, with the roof across all 9 blocks |
+
+- The click spot is the **centre of the bottom layer**. The whole 3x3x3 space around and above it must be empty (replaceable blocks only).
+- The opening **faces you** when you place it.
+- Inside, the tube is two blocks across. The door is the glass in front, which swings open.
+- Breaking any block of it removes the whole chamber (one item drops) and wakes whoever was asleep inside.
+
+# Charging yourself
+
+If you live in a synthezoid, right-click the chamber: the glass opens ("Step in to charge"). Stand inside and each tick you get:
+
+| Per tick | Amount |
+| Power | 1,500 RF (reserve first, then cells) |
+| Healing | 0.12 health |
+
+Every second it reports "Charging: N%" until "Fully charged". Only an empty chamber charges people.
+
+# Sleeping companions
+
+- **Send one in:** right-click an empty chamber as a human, and your nearest companion within 64 blocks flies over and backs in. Or use **Dock** in the [[synth.link|Link]].
+- **While asleep** it is stored inside the chamber, not in the world. It heals from nothing to full in **1,200 ticks (60 seconds)**.
+- **Waking:** right-click the chamber (only its owner can: "It doesn't answer to you"), or use **Wake** in the Link from anywhere in the same dimension. If you're more than 96 blocks away, it comes down out of the sky toward you.
+- It wakes with every stone cooldown ready and all effects cleared. If it slept the full 60 seconds or more, it wakes **overcharged**, with absorption equal to a quarter of its max health.
+
+!> A sleeping body isn't in the world, so **you can't wake inside it when you die**. Leave at least one body holding your mind out in a loaded area. See [[synth.minds]].
+
+@items eternity:synth_chamber
+
+@see synth.energy, synth.link, synth.companions, synth.minds
+
+=== page: synth.config
+title: Synthezoid Settings
+category: Synthezoids
+icon: eternity:neural_lattice
+summary: The synthezoids config section: upload time, build time, vibranium cost, health, damage and waking in bodies.
+tags: config, settings, balance
+order: 90
+---
+Every synthezoid setting lives in the `synthezoids` section of the Eternity config. See [[config]] for where the file is.
+
+| Key | Default | Range | What it does |
+| `uploadSeconds` | 10 | 1 to 600 | Seconds the Neural Transfer Device takes to copy a mind |
+| `buildSeconds` | 90 | 5 to 3600 | Seconds the Regeneration Cradle takes to build a body |
+| `vibraniumCost` | 12 | 1 to 64 | Vibranium ingots per body (half drop back when a body dies) |
+| `health` | 200 | 1 to 1024 | A companion synthezoid's health. Doesn't change your health when you live in one (always 120) |
+| `damageScale` | 1.0 | 0 to 10 | Scales everything a companion does to whoever it fights |
+| `wakeInSynthezoid` | true | true / false | Whether dying while a body holds your Mind Chip wakes you in it |
+
+> A companion's beam only scorches blocks when the `mobGriefing` gamerule is on. Your own beam, when you live in a body, can set flammable blocks alight either way.
+
+@see config, synth, synth.becoming, griefing
